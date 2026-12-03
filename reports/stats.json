@@ -40,7 +40,7 @@
   "avg_shortest_path_sampled": 3.047,
   "diameter_sampled_lower_bound": 6,
   "louvain_communities": 10,
-  "modularity": 0.3985,
+  "modularity": 0.4029,
   "top_degree": [
     {
       "id": "Q30",
@@ -227,94 +227,94 @@
   ],
   "top_pagerank": [
     {
-      "id": "Q881",
-      "name": "Vietnam",
-      "type": "Country",
-      "value": 0.04748
-    },
-    {
-      "id": "Q801",
-      "name": "Israel",
-      "type": "Country",
-      "value": 0.03466
-    },
-    {
       "id": "Q30",
       "name": "United States",
       "type": "Country",
-      "value": 0.02819
+      "value": 0.02563
+    },
+    {
+      "id": "Q881",
+      "name": "Vietnam",
+      "type": "Country",
+      "value": 0.02529
     },
     {
       "id": "Q159",
       "name": "Russia",
       "type": "Country",
-      "value": 0.02489
+      "value": 0.01958
+    },
+    {
+      "id": "Q801",
+      "name": "Israel",
+      "type": "Country",
+      "value": 0.01704
     },
     {
       "id": "Q212",
       "name": "Ukraine",
       "type": "Country",
-      "value": 0.02298
-    },
-    {
-      "id": "Q794",
-      "name": "Iran",
-      "type": "Country",
-      "value": 0.02036
-    },
-    {
-      "id": "Q7747",
-      "name": "Vladimir Putin",
-      "type": "Person",
-      "value": 0.01504
-    },
-    {
-      "id": "Q458",
-      "name": "European Union",
-      "type": "Organization",
-      "value": 0.01051
-    },
-    {
-      "id": "Q145",
-      "name": "United Kingdom",
-      "type": "Country",
-      "value": 0.00914
-    },
-    {
-      "id": "Q851",
-      "name": "Saudi Arabia",
-      "type": "Country",
-      "value": 0.0082
-    },
-    {
-      "id": "Q38799",
-      "name": "Hamas",
-      "type": "Organization",
-      "value": 0.00809
-    },
-    {
-      "id": "Q148",
-      "name": "People's Republic of China",
-      "type": "Country",
-      "value": 0.008
-    },
-    {
-      "id": "Q142",
-      "name": "France",
-      "type": "Country",
-      "value": 0.008
-    },
-    {
-      "id": "Q22686",
-      "name": "Donald Trump",
-      "type": "Person",
-      "value": 0.00799
+      "value": 0.01704
     },
     {
       "id": "Q3874799",
       "name": "Volodymyr Zelenskyy",
       "type": "Person",
-      "value": 0.0076
+      "value": 0.01571
+    },
+    {
+      "id": "Q7747",
+      "name": "Vladimir Putin",
+      "type": "Person",
+      "value": 0.01526
+    },
+    {
+      "id": "Q22686",
+      "name": "Donald Trump",
+      "type": "Person",
+      "value": 0.01298
+    },
+    {
+      "id": "Q10806940",
+      "name": "Phạm Minh Chính",
+      "type": "Person",
+      "value": 0.01202
+    },
+    {
+      "id": "Q794",
+      "name": "Iran",
+      "type": "Country",
+      "value": 0.01179
+    },
+    {
+      "id": "Q10831196",
+      "name": "Tô Lâm",
+      "type": "Person",
+      "value": 0.01166
+    },
+    {
+      "id": "Q458",
+      "name": "European Union",
+      "type": "Organization",
+      "value": 0.00955
+    },
+    {
+      "id": "Q145",
+      "name": "United Kingdom",
+      "type": "Country",
+      "value": 0.00861
+    },
+    {
+      "id": "Q3052772",
+      "name": "Emmanuel Macron",
+      "type": "Person",
+      "value": 0.00859
+    },
+    {
+      "id": "Q148",
+      "name": "People's Republic of China",
+      "type": "Country",
+      "value": 0.00852
     }
   ],
   "top_betweenness": [
@@ -411,46 +411,33 @@
   ],
   "top_communities": [
     {
-      "size": 443,
+      "size": 503,
       "members": [
         "Vietnam",
         "Tô Lâm",
         "People's Republic of China",
         "Phạm Minh Chính",
+        "Japan",
         "India",
-        "Thailand",
-        "Lương Cường",
-        "Bùi Thanh Sơn"
+        "South Korea",
+        "New Zealand"
       ]
     },
     {
-      "size": 383,
-      "members": [
-        "Russia",
-        "Ukraine",
-        "European Union",
-        "France",
-        "Germany",
-        "Canada",
-        "Italy",
-        "North Korea"
-      ]
-    },
-    {
-      "size": 307,
+      "size": 373,
       "members": [
         "United States",
         "Israel",
         "Hamas",
         "Iran",
+        "Benjamin Netanyahu",
+        "Antony Blinken",
         "Turkey",
-        "Saudi Arabia",
-        "Hezbollah",
-        "United Arab Emirates"
+        "Sergey Lavrov"
       ]
     },
     {
-      "size": 296,
+      "size": 348,
       "members": [
         "United Nations",
         "World Health Organization",
@@ -459,59 +446,72 @@
         "International Bank for Reconstruction and Development",
         "World Trade Organization",
         "Brazil",
-        "African Development Bank"
+        "Venezuela"
       ]
     },
     {
-      "size": 281,
+      "size": 265,
+      "members": [
+        "Ukraine",
+        "France",
+        "Germany",
+        "Canada",
+        "Italy",
+        "Spain",
+        "Sweden",
+        "Poland"
+      ]
+    },
+    {
+      "size": 262,
       "members": [
         "Donald Trump",
         "Vladimir Putin",
         "Volodymyr Zelenskyy",
         "Joe Biden",
         "Emmanuel Macron",
-        "Benjamin Netanyahu",
         "Xi Jinping",
-        "Ursula von der Leyen"
+        "Ursula von der Leyen",
+        "Recep Tayyip Erdoğan"
       ]
     },
     {
-      "size": 157,
+      "size": 195,
+      "members": [
+        "Russia",
+        "United Kingdom",
+        "European Union",
+        "North Korea",
+        "Myanmar",
+        "Belarus",
+        "Syria",
+        "Sudan"
+      ]
+    },
+    {
+      "size": 86,
       "members": [
         "Australia",
-        "Japan",
-        "South Korea",
-        "New Zealand",
-        "ASEAN",
         "Anthony Albanese",
+        "Mike Pompeo",
         "Scott Morrison",
-        "Fumio Kishida"
+        "Papua New Guinea",
+        "Solomon Islands",
+        "G20",
+        "Jacinda Ardern"
       ]
     },
     {
-      "size": 124,
+      "size": 50,
       "members": [
-        "Antony Blinken",
-        "Sergey Lavrov",
-        "Wang Yi",
-        "Marco Rubio",
-        "Dmytro Kuleba",
-        "Abbas Araghchi",
-        "Mahmoud Abbas",
-        "Mike Pompeo"
-      ]
-    },
-    {
-      "size": 87,
-      "members": [
-        "United Kingdom",
-        "Myanmar",
-        "Mauritius",
+        "Ireland",
+        "Slovenia",
         "Bangladesh",
-        "Aung San Suu Kyi",
-        "Dominic Raab",
-        "Comprehensive and Progressive Agreement for Trans-Pacific Partnership",
-        "Michel Barnier"
+        "Serbia",
+        "European Council summit",
+        "Aleksandar Vučić",
+        "Kosovo",
+        "Micheál Martin"
       ]
     }
   ]

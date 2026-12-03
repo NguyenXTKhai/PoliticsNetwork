@@ -21,8 +21,9 @@ result as a property graph in **Neo4j**.
 - Inter-annotator agreement on a blind double-annotated subset of 108: 83.3% raw, Cohen's κ = 0.26
   (low because ~87% of the labels are positive - the kappa paradox).
 - Nodes added from Wikidata (KB enrichment): 96.7% correct on 60 sampled nodes.
-- Network: one connected component, average degree 9.1, average clustering 0.51, 10 Louvain communities
-  (modularity 0.40). Full statistics: [reports/stats.md](reports/stats.md).
+- Network: one connected component, average degree 9.1, average shortest path 3.06 (exact), 10 Louvain communities
+  (modularity 0.40), an innermost core of 35 entities. Statistics: [reports/stats.md](reports/stats.md);
+  small world, ranking, communities and core: [reports/sna.md](reports/sna.md).
 
 ---
 
@@ -58,6 +59,7 @@ PoliticsNetwork/
 │   └── graph/                     # nodes / edges (.json, .csv), network.graphml (git-ignored)
 ├── reports/
 │   ├── stats.json, stats.md, figures/      # network statistics
+│   ├── sna.json, sna.md                    # social network analysis
 │   ├── ANNOTATION_GUIDE.md                 # labelling rules for the precision evaluation
 │   ├── eval_sample.csv, eval_kb_sample.csv # evaluation samples with the final labels
 │   ├── eval_subset_B.csv                   # blind labels of annotator B (used for kappa)
@@ -73,6 +75,7 @@ PoliticsNetwork/
 │   ├── build_graph.py             # step 5: aggregate edges, QC rules, Agreement/Event nodes, KB enrichment
 │   ├── load_neo4j.py              # step 5: load the graph into Neo4j
 │   ├── stats.py                   # step 6: network statistics and figures
+│   ├── sna.py                     # step 6: small world, ranking, communities, k-core, node_metrics.csv
 │   └── evaluate.py                # step 7: sampling and scoring (precision, kappa)
 ├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS
 ├── environment.yml                # conda environment (Python 3.12 + requirements.txt)
@@ -203,6 +206,7 @@ docker compose up -d
 python src/build_graph.py      # -> data/graph/ (2,130 nodes, 11,644 edges, 16 types)
 python src/load_neo4j.py       # -> Neo4j (wipes and reloads)
 python src/stats.py            # -> reports/stats.*, reports/figures/, data/graph/network.graphml
+python src/sna.py              # -> reports/sna.*, reports/figures/sna_*.png, data/graph/node_metrics.csv (~3 min)
 python src/evaluate.py score   # -> reports/eval_result.json
 python src/evaluate.py score --file reports/eval_kb_sample.csv
 ```
@@ -316,6 +320,17 @@ python src/stats.py    # -> reports/stats.json, stats.md, figures/*.png, data/gr
 
 Density, degree distribution, components, clustering, assortativity, sampled shortest paths, PageRank and
 betweenness (diplomatic edges), Louvain communities and modularity.
+
+```powershell
+python src/sna.py      # -> reports/sna.json, sna.md, figures/sna_*.png, data/graph/node_metrics.csv
+```
+
+- **Small world**: exact average shortest path and clustering, compared with 20 Erdős–Rényi graphs (same n, m) and
+  20 degree-preserving random graphs.
+- **Ranking**: PageRank (plain, weighted, personalized to Vietnam, per news language), degree, betweenness, HITS and
+  their Spearman correlations. Symmetric relations count in both directions.
+- **Communities and core**: best of 20 Louvain runs with a stability check (ARI), nucleus of each community, k-core.
+- `node_metrics.csv` holds the rank, community and core number of every node for use in the application.
 
 ### Step 7 — Precision evaluation
 

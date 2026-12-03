@@ -1,0 +1,1332 @@
+{
+ "small_world": {
+  "full": {
+   "nodes": 2130,
+   "edges": 9734,
+   "avg_degree": 9.14,
+   "L": 3.0583,
+   "diameter": 6,
+   "C": 0.5087,
+   "ln_n_over_ln_k": 3.464,
+   "share_within_3_hops": 0.7849,
+   "distance_hist": {
+    "1": 9734,
+    "2": 345321,
+    "3": 1424718,
+    "4": 478190,
+    "5": 9371,
+    "6": 51
+   },
+   "erdos_renyi": {
+    "L": 3.7077,
+    "L_sd": 0.002,
+    "C": 0.0043,
+    "C_sd": 0.0004,
+    "L_ratio": 0.825,
+    "C_ratio": 117.8,
+    "sigma": 142.81,
+    "distance_hist": {
+     "1": 9734.0,
+     "2": 86764.4,
+     "3": 628301.2,
+     "4": 1374421.0,
+     "5": 167136.25,
+     "6": 602.05,
+     "7": 0.35
+    }
+   },
+   "same_degrees": {
+    "L": 3.0578,
+    "L_sd": 0.0088,
+    "C": 0.2269,
+    "C_sd": 0.0037,
+    "L_ratio": 1.0,
+    "C_ratio": 2.24,
+    "sigma": 2.24,
+    "distance_hist": {
+     "1": 9731.85,
+     "2": 365646.15,
+     "3": 1405321.15,
+     "4": 443177.2,
+     "5": 31923.75,
+     "6": 2486.15,
+     "7": 260.2,
+     "8": 11.8,
+     "9": 0.5
+    }
+   }
+  },
+  "diplomatic": {
+   "nodes": 1157,
+   "edges": 4981,
+   "avg_degree": 8.61,
+   "L": 3.0473,
+   "diameter": 7,
+   "C": 0.2151,
+   "ln_n_over_ln_k": 3.276,
+   "share_within_3_hops": 0.7556,
+   "distance_hist": {
+    "1": 4981,
+    "2": 143012,
+    "3": 357334,
+    "4": 143383,
+    "5": 18886,
+    "6": 1119,
+    "7": 31
+   },
+   "erdos_renyi": {
+    "L": 3.5194,
+    "L_sd": 0.0026,
+    "C": 0.0075,
+    "C_sd": 0.0004,
+    "L_ratio": 0.866,
+    "C_ratio": 28.76,
+    "sigma": 33.22,
+    "distance_hist": {
+     "1": 4981.0,
+     "2": 41114.15,
+     "3": 248615.3,
+     "4": 349166.85,
+     "5": 24375.9,
+     "6": 88.2
+    }
+   },
+   "same_degrees": {
+    "L": 2.9784,
+    "L_sd": 0.0107,
+    "C": 0.2137,
+    "C_sd": 0.005,
+    "L_ratio": 1.023,
+    "C_ratio": 1.01,
+    "sigma": 0.98,
+    "distance_hist": {
+     "1": 4976.05,
+     "2": 142957.8,
+     "3": 380167.75,
+     "4": 120241.55,
+     "5": 8752.85,
+     "6": 309.1,
+     "7": 4.85,
+     "8": 0.05
+    }
+   }
+  }
+ },
+ "ranking": {
+  "spearman": {
+   "pagerank": {
+    "pagerank": 1.0,
+    "pagerank_weighted": 0.979,
+    "degree": 0.812,
+    "betweenness": 0.788,
+    "hits_authority": 0.761,
+    "hits_hub": 0.525
+   },
+   "pagerank_weighted": {
+    "pagerank": 0.979,
+    "pagerank_weighted": 1.0,
+    "degree": 0.791,
+    "betweenness": 0.779,
+    "hits_authority": 0.727,
+    "hits_hub": 0.501
+   },
+   "degree": {
+    "pagerank": 0.812,
+    "pagerank_weighted": 0.791,
+    "degree": 1.0,
+    "betweenness": 0.922,
+    "hits_authority": 0.743,
+    "hits_hub": 0.751
+   },
+   "betweenness": {
+    "pagerank": 0.788,
+    "pagerank_weighted": 0.779,
+    "degree": 0.922,
+    "betweenness": 1.0,
+    "hits_authority": 0.65,
+    "hits_hub": 0.655
+   },
+   "hits_authority": {
+    "pagerank": 0.761,
+    "pagerank_weighted": 0.727,
+    "degree": 0.743,
+    "betweenness": 0.65,
+    "hits_authority": 1.0,
+    "hits_hub": 0.626
+   },
+   "hits_hub": {
+    "pagerank": 0.525,
+    "pagerank_weighted": 0.501,
+    "degree": 0.751,
+    "betweenness": 0.655,
+    "hits_authority": 0.626,
+    "hits_hub": 1.0
+   }
+  },
+  "top": {
+   "pagerank": [
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.02563
+    },
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 0.02529
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.01958
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.01704
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.01704
+    },
+    {
+     "id": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "type": "Person",
+     "value": 0.01571
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 0.01526
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.01298
+    },
+    {
+     "id": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "type": "Person",
+     "value": 0.01202
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.01179
+    },
+    {
+     "id": "Q10831196",
+     "name": "Tô Lâm",
+     "type": "Person",
+     "value": 0.01166
+    },
+    {
+     "id": "Q458",
+     "name": "European Union",
+     "type": "Organization",
+     "value": 0.00955
+    },
+    {
+     "id": "Q145",
+     "name": "United Kingdom",
+     "type": "Country",
+     "value": 0.00861
+    },
+    {
+     "id": "Q3052772",
+     "name": "Emmanuel Macron",
+     "type": "Person",
+     "value": 0.00859
+    },
+    {
+     "id": "Q148",
+     "name": "People's Republic of China",
+     "type": "Country",
+     "value": 0.00852
+    }
+   ],
+   "pagerank_weighted": [
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.04793
+    },
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.03547
+    },
+    {
+     "id": "Q38799",
+     "name": "Hamas",
+     "type": "Organization",
+     "value": 0.03424
+    },
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 0.03205
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.02553
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.02322
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 0.01895
+    },
+    {
+     "id": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "type": "Person",
+     "value": 0.01716
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.01685
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.01179
+    },
+    {
+     "id": "Q10831196",
+     "name": "Tô Lâm",
+     "type": "Person",
+     "value": 0.01172
+    },
+    {
+     "id": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "type": "Person",
+     "value": 0.00945
+    },
+    {
+     "id": "Q148",
+     "name": "People's Republic of China",
+     "type": "Country",
+     "value": 0.00908
+    },
+    {
+     "id": "Q458",
+     "name": "European Union",
+     "type": "Organization",
+     "value": 0.00875
+    },
+    {
+     "id": "Q3052772",
+     "name": "Emmanuel Macron",
+     "type": "Person",
+     "value": 0.00863
+    }
+   ],
+   "degree": [
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 274
+    },
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 223
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 189
+    },
+    {
+     "id": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "type": "Person",
+     "value": 185
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 179
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 156
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 150
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 150
+    },
+    {
+     "id": "Q10831196",
+     "name": "Tô Lâm",
+     "type": "Person",
+     "value": 132
+    },
+    {
+     "id": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "type": "Person",
+     "value": 127
+    },
+    {
+     "id": "Q458",
+     "name": "European Union",
+     "type": "Organization",
+     "value": 127
+    },
+    {
+     "id": "Q3052772",
+     "name": "Emmanuel Macron",
+     "type": "Person",
+     "value": 123
+    },
+    {
+     "id": "Q145",
+     "name": "United Kingdom",
+     "type": "Country",
+     "value": 116
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 107
+    },
+    {
+     "id": "Q6279",
+     "name": "Joe Biden",
+     "type": "Person",
+     "value": 102
+    }
+   ],
+   "betweenness": [
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.17348
+    },
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 0.12753
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.07923
+    },
+    {
+     "id": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "type": "Person",
+     "value": 0.07817
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.07037
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 0.06446
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.06114
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.05376
+    },
+    {
+     "id": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "type": "Person",
+     "value": 0.05095
+    },
+    {
+     "id": "Q10831196",
+     "name": "Tô Lâm",
+     "type": "Person",
+     "value": 0.04822
+    },
+    {
+     "id": "Q458",
+     "name": "European Union",
+     "type": "Organization",
+     "value": 0.04576
+    },
+    {
+     "id": "Q3052772",
+     "name": "Emmanuel Macron",
+     "type": "Person",
+     "value": 0.04281
+    },
+    {
+     "id": "Q145",
+     "name": "United Kingdom",
+     "type": "Country",
+     "value": 0.03322
+    },
+    {
+     "id": "Q58217",
+     "name": "Sergey Lavrov",
+     "type": "Person",
+     "value": 0.02804
+    },
+    {
+     "id": "Q148",
+     "name": "People's Republic of China",
+     "type": "Country",
+     "value": 0.02434
+    }
+   ],
+   "hits_authority": [
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.16176
+    },
+    {
+     "id": "Q38799",
+     "name": "Hamas",
+     "type": "Organization",
+     "value": 0.13523
+    },
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.03396
+    },
+    {
+     "id": "Q41053",
+     "name": "Hezbollah",
+     "type": "Organization",
+     "value": 0.03067
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.02493
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.02142
+    },
+    {
+     "id": "Q42418",
+     "name": "Taliban",
+     "type": "Organization",
+     "value": 0.01927
+    },
+    {
+     "id": "Q43723",
+     "name": "Benjamin Netanyahu",
+     "type": "Person",
+     "value": 0.01818
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.01556
+    },
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 0.01501
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.01266
+    },
+    {
+     "id": "Q79",
+     "name": "Egypt",
+     "type": "Country",
+     "value": 0.01075
+    },
+    {
+     "id": "Q822",
+     "name": "Lebanon",
+     "type": "Country",
+     "value": 0.01023
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 0.01021
+    },
+    {
+     "id": "Q878",
+     "name": "United Arab Emirates",
+     "type": "Country",
+     "value": 0.01002
+    }
+   ],
+   "hits_hub": [
+    {
+     "id": "Q38799",
+     "name": "Hamas",
+     "type": "Organization",
+     "value": 0.11897
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.10421
+    },
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.072
+    },
+    {
+     "id": "Q41053",
+     "name": "Hezbollah",
+     "type": "Organization",
+     "value": 0.02697
+    },
+    {
+     "id": "Q6279",
+     "name": "Joe Biden",
+     "type": "Person",
+     "value": 0.02553
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.02525
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.02088
+    },
+    {
+     "id": "Q145",
+     "name": "United Kingdom",
+     "type": "Country",
+     "value": 0.01701
+    },
+    {
+     "id": "Q43723",
+     "name": "Benjamin Netanyahu",
+     "type": "Person",
+     "value": 0.0145
+    },
+    {
+     "id": "Q7821917",
+     "name": "Antony Blinken",
+     "type": "Person",
+     "value": 0.0141
+    },
+    {
+     "id": "Q43",
+     "name": "Turkey",
+     "type": "Country",
+     "value": 0.01331
+    },
+    {
+     "id": "Q458",
+     "name": "European Union",
+     "type": "Organization",
+     "value": 0.01268
+    },
+    {
+     "id": "Q258",
+     "name": "South Africa",
+     "type": "Country",
+     "value": 0.01204
+    },
+    {
+     "id": "Q142",
+     "name": "France",
+     "type": "Country",
+     "value": 0.01151
+    },
+    {
+     "id": "Q878",
+     "name": "United Arab Emirates",
+     "type": "Country",
+     "value": 0.01005
+    }
+   ]
+  },
+  "top_by_language": {
+   "en": [
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.03126
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.02566
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.02194
+    },
+    {
+     "id": "Q3874799",
+     "name": "Volodymyr Zelenskyy",
+     "type": "Person",
+     "value": 0.02086
+    },
+    {
+     "id": "Q7747",
+     "name": "Vladimir Putin",
+     "type": "Person",
+     "value": 0.01879
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.01822
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.01553
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.0133
+    },
+    {
+     "id": "Q3052772",
+     "name": "Emmanuel Macron",
+     "type": "Person",
+     "value": 0.01095
+    },
+    {
+     "id": "Q145",
+     "name": "United Kingdom",
+     "type": "Country",
+     "value": 0.01054
+    }
+   ],
+   "vi": [
+    {
+     "id": "Q881",
+     "name": "Vietnam",
+     "type": "Country",
+     "value": 0.05681
+    },
+    {
+     "id": "Q10806940",
+     "name": "Phạm Minh Chính",
+     "type": "Person",
+     "value": 0.02866
+    },
+    {
+     "id": "Q10831196",
+     "name": "Tô Lâm",
+     "type": "Person",
+     "value": 0.02664
+    },
+    {
+     "id": "Q801",
+     "name": "Israel",
+     "type": "Country",
+     "value": 0.02526
+    },
+    {
+     "id": "Q30",
+     "name": "United States",
+     "type": "Country",
+     "value": 0.02264
+    },
+    {
+     "id": "Q148",
+     "name": "People's Republic of China",
+     "type": "Country",
+     "value": 0.01846
+    },
+    {
+     "id": "Q159",
+     "name": "Russia",
+     "type": "Country",
+     "value": 0.01455
+    },
+    {
+     "id": "Q22686",
+     "name": "Donald Trump",
+     "type": "Person",
+     "value": 0.01436
+    },
+    {
+     "id": "Q794",
+     "name": "Iran",
+     "type": "Country",
+     "value": 0.01289
+    },
+    {
+     "id": "Q212",
+     "name": "Ukraine",
+     "type": "Country",
+     "value": 0.01243
+    }
+   ]
+  },
+  "vietnam_rank": {
+   "all": 2,
+   "en": 160,
+   "vi": 1
+  },
+  "personalized_vietnam": [
+   {
+    "id": "Q30",
+    "name": "United States",
+    "type": "Country",
+    "value": 0.02279
+   },
+   {
+    "id": "Q159",
+    "name": "Russia",
+    "type": "Country",
+    "value": 0.01564
+   },
+   {
+    "id": "Q801",
+    "name": "Israel",
+    "type": "Country",
+    "value": 0.0148
+   },
+   {
+    "id": "Q148",
+    "name": "People's Republic of China",
+    "type": "Country",
+    "value": 0.01213
+   },
+   {
+    "id": "Q458",
+    "name": "European Union",
+    "type": "Organization",
+    "value": 0.01106
+   },
+   {
+    "id": "Q408",
+    "name": "Australia",
+    "type": "Country",
+    "value": 0.01092
+   },
+   {
+    "id": "Q17",
+    "name": "Japan",
+    "type": "Country",
+    "value": 0.00984
+   },
+   {
+    "id": "Q869",
+    "name": "Thailand",
+    "type": "Country",
+    "value": 0.00905
+   },
+   {
+    "id": "Q145",
+    "name": "United Kingdom",
+    "type": "Country",
+    "value": 0.00889
+   },
+   {
+    "id": "Q212",
+    "name": "Ukraine",
+    "type": "Country",
+    "value": 0.00851
+   },
+   {
+    "id": "Q884",
+    "name": "South Korea",
+    "type": "Country",
+    "value": 0.00817
+   },
+   {
+    "id": "Q38799",
+    "name": "Hamas",
+    "type": "Organization",
+    "value": 0.00738
+   },
+   {
+    "id": "Q668",
+    "name": "India",
+    "type": "Country",
+    "value": 0.0073
+   },
+   {
+    "id": "Q334",
+    "name": "Singapore",
+    "type": "Country",
+    "value": 0.00706
+   },
+   {
+    "id": "Q155",
+    "name": "Brazil",
+    "type": "Country",
+    "value": 0.00648
+   }
+  ]
+ },
+ "communities": {
+  "runs": 20,
+  "modularity_best": 0.4029,
+  "modularity_mean": 0.3954,
+  "n_communities_range": [
+   7,
+   11
+  ],
+  "ari_mean": 0.534,
+  "ari_min": 0.312,
+  "label_propagation": {
+   "n_communities": 13,
+   "largest": 2104,
+   "modularity": 0.0033
+  },
+  "communities": [
+   {
+    "id": 1,
+    "size": 503,
+    "internal_weight_share": 0.612,
+    "in_network_core": 5,
+    "nucleus": [
+     "Vietnam",
+     "Tô Lâm",
+     "Phạm Minh Chính",
+     "People's Republic of China",
+     "Japan"
+    ]
+   },
+   {
+    "id": 2,
+    "size": 373,
+    "internal_weight_share": 0.642,
+    "in_network_core": 12,
+    "nucleus": [
+     "Israel",
+     "Hamas",
+     "United States",
+     "Iran",
+     "Antony Blinken"
+    ]
+   },
+   {
+    "id": 3,
+    "size": 348,
+    "internal_weight_share": 0.611,
+    "in_network_core": 0,
+    "nucleus": [
+     "United Nations",
+     "World Health Organization",
+     "UNESCO",
+     "International Telecommunication Union",
+     "International Bank for Reconstruction and Development"
+    ]
+   },
+   {
+    "id": 4,
+    "size": 265,
+    "internal_weight_share": 0.482,
+    "in_network_core": 5,
+    "nucleus": [
+     "Ukraine",
+     "France",
+     "Germany",
+     "Canada",
+     "Italy"
+    ]
+   },
+   {
+    "id": 5,
+    "size": 262,
+    "internal_weight_share": 0.566,
+    "in_network_core": 9,
+    "nucleus": [
+     "Volodymyr Zelenskyy",
+     "Vladimir Putin",
+     "Donald Trump",
+     "Joe Biden",
+     "Emmanuel Macron"
+    ]
+   },
+   {
+    "id": 6,
+    "size": 195,
+    "internal_weight_share": 0.391,
+    "in_network_core": 3,
+    "nucleus": [
+     "Russia",
+     "United Kingdom",
+     "European Union",
+     "North Korea",
+     "Mauritius"
+    ]
+   },
+   {
+    "id": 7,
+    "size": 86,
+    "internal_weight_share": 0.496,
+    "in_network_core": 1,
+    "nucleus": [
+     "Australia",
+     "Anthony Albanese",
+     "Scott Morrison",
+     "Mike Pompeo",
+     "Manasseh Sogavare"
+    ]
+   },
+   {
+    "id": 8,
+    "size": 50,
+    "internal_weight_share": 0.485,
+    "in_network_core": 0,
+    "nucleus": [
+     "Ireland",
+     "Slovenia",
+     "Bangladesh",
+     "Kosovo",
+     "Aleksandar Vučić"
+    ]
+   },
+   {
+    "id": 9,
+    "size": 30,
+    "internal_weight_share": 0.439,
+    "in_network_core": 0,
+    "nucleus": [
+     "Azerbaijan",
+     "Georgia",
+     "European Parliament",
+     "Tony Blair",
+     "Muammar Gaddafi"
+    ]
+   },
+   {
+    "id": 10,
+    "size": 18,
+    "internal_weight_share": 0.396,
+    "in_network_core": 0,
+    "nucleus": [
+     "Lương Cường",
+     "Chile",
+     "Peru",
+     "Dina Boluarte",
+     "Gabriel Boric"
+    ]
+   }
+  ]
+ },
+ "core": {
+  "k_max": 18,
+  "size": 35,
+  "share_of_nodes": 0.0294,
+  "density": 0.679,
+  "graph_density": 0.00705,
+  "share_of_edges_touching_core": 0.6095,
+  "members": [
+   {
+    "id": "Q30",
+    "name": "United States",
+    "type": "Country",
+    "degree": 274
+   },
+   {
+    "id": "Q881",
+    "name": "Vietnam",
+    "type": "Country",
+    "degree": 223
+   },
+   {
+    "id": "Q159",
+    "name": "Russia",
+    "type": "Country",
+    "degree": 189
+   },
+   {
+    "id": "Q3874799",
+    "name": "Volodymyr Zelenskyy",
+    "type": "Person",
+    "degree": 185
+   },
+   {
+    "id": "Q212",
+    "name": "Ukraine",
+    "type": "Country",
+    "degree": 179
+   },
+   {
+    "id": "Q22686",
+    "name": "Donald Trump",
+    "type": "Person",
+    "degree": 156
+   },
+   {
+    "id": "Q7747",
+    "name": "Vladimir Putin",
+    "type": "Person",
+    "degree": 150
+   },
+   {
+    "id": "Q801",
+    "name": "Israel",
+    "type": "Country",
+    "degree": 150
+   },
+   {
+    "id": "Q10831196",
+    "name": "Tô Lâm",
+    "type": "Person",
+    "degree": 132
+   },
+   {
+    "id": "Q458",
+    "name": "European Union",
+    "type": "Organization",
+    "degree": 127
+   },
+   {
+    "id": "Q3052772",
+    "name": "Emmanuel Macron",
+    "type": "Person",
+    "degree": 123
+   },
+   {
+    "id": "Q145",
+    "name": "United Kingdom",
+    "type": "Country",
+    "degree": 116
+   },
+   {
+    "id": "Q794",
+    "name": "Iran",
+    "type": "Country",
+    "degree": 107
+   },
+   {
+    "id": "Q6279",
+    "name": "Joe Biden",
+    "type": "Person",
+    "degree": 102
+   },
+   {
+    "id": "Q148",
+    "name": "People's Republic of China",
+    "type": "Country",
+    "degree": 91
+   },
+   {
+    "id": "Q7821917",
+    "name": "Antony Blinken",
+    "type": "Person",
+    "degree": 89
+   },
+   {
+    "id": "Q43723",
+    "name": "Benjamin Netanyahu",
+    "type": "Person",
+    "degree": 79
+   },
+   {
+    "id": "Q58217",
+    "name": "Sergey Lavrov",
+    "type": "Person",
+    "degree": 77
+   },
+   {
+    "id": "Q60772",
+    "name": "Ursula von der Leyen",
+    "type": "Person",
+    "degree": 77
+   },
+   {
+    "id": "Q142",
+    "name": "France",
+    "type": "Country",
+    "degree": 70
+   },
+   {
+    "id": "Q39259",
+    "name": "Recep Tayyip Erdoğan",
+    "type": "Person",
+    "degree": 64
+   },
+   {
+    "id": "Q851",
+    "name": "Saudi Arabia",
+    "type": "Country",
+    "degree": 62
+   },
+   {
+    "id": "Q408",
+    "name": "Australia",
+    "type": "Country",
+    "degree": 59
+   },
+   {
+    "id": "Q183",
+    "name": "Germany",
+    "type": "Country",
+    "degree": 58
+   },
+   {
+    "id": "Q43",
+    "name": "Turkey",
+    "type": "Country",
+    "degree": 58
+   },
+   {
+    "id": "Q668",
+    "name": "India",
+    "type": "Country",
+    "degree": 58
+   },
+   {
+    "id": "Q38799",
+    "name": "Hamas",
+    "type": "Organization",
+    "degree": 55
+   },
+   {
+    "id": "Q17",
+    "name": "Japan",
+    "type": "Country",
+    "degree": 52
+   },
+   {
+    "id": "Q79",
+    "name": "Egypt",
+    "type": "Country",
+    "degree": 48
+   },
+   {
+    "id": "Q38",
+    "name": "Italy",
+    "type": "Country",
+    "degree": 44
+   },
+   {
+    "id": "Q878",
+    "name": "United Arab Emirates",
+    "type": "Country",
+    "degree": 44
+   },
+   {
+    "id": "Q1058",
+    "name": "Narendra Modi",
+    "type": "Person",
+    "degree": 40
+   },
+   {
+    "id": "Q846",
+    "name": "Qatar",
+    "type": "Country",
+    "degree": 40
+   },
+   {
+    "id": "Q16",
+    "name": "Canada",
+    "type": "Country",
+    "degree": 37
+   },
+   {
+    "id": "Q20055561",
+    "name": "Rishi Sunak",
+    "type": "Person",
+    "degree": 37
+   }
+  ],
+  "shell_sizes": {
+   "1": 455,
+   "2": 197,
+   "3": 106,
+   "4": 72,
+   "5": 48,
+   "6": 37,
+   "7": 34,
+   "8": 37,
+   "9": 21,
+   "10": 21,
+   "11": 20,
+   "12": 13,
+   "13": 28,
+   "14": 14,
+   "15": 20,
+   "16": 8,
+   "17": 26,
+   "18": 35
+  }
+ }
+}

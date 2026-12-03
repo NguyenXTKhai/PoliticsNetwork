@@ -16,7 +16,7 @@
 | avg_shortest_path_sampled | 3.047 |
 | diameter_sampled_lower_bound | 6 |
 | louvain_communities | 10 |
-| modularity | 0.3985 |
+| modularity | 0.4029 |
 
 | node_types | count |
 |---|---|
@@ -65,21 +65,21 @@
 
 | top_pagerank | type | value |
 |---|---|---|
-| Vietnam | Country | 0.04748 |
-| Israel | Country | 0.03466 |
-| United States | Country | 0.02819 |
-| Russia | Country | 0.02489 |
-| Ukraine | Country | 0.02298 |
-| Iran | Country | 0.02036 |
-| Vladimir Putin | Person | 0.01504 |
-| European Union | Organization | 0.01051 |
-| United Kingdom | Country | 0.00914 |
-| Saudi Arabia | Country | 0.0082 |
-| Hamas | Organization | 0.00809 |
-| People's Republic of China | Country | 0.008 |
-| France | Country | 0.008 |
-| Donald Trump | Person | 0.00799 |
-| Volodymyr Zelenskyy | Person | 0.0076 |
+| United States | Country | 0.02563 |
+| Vietnam | Country | 0.02529 |
+| Russia | Country | 0.01958 |
+| Israel | Country | 0.01704 |
+| Ukraine | Country | 0.01704 |
+| Volodymyr Zelenskyy | Person | 0.01571 |
+| Vladimir Putin | Person | 0.01526 |
+| Donald Trump | Person | 0.01298 |
+| Phạm Minh Chính | Person | 0.01202 |
+| Iran | Country | 0.01179 |
+| Tô Lâm | Person | 0.01166 |
+| European Union | Organization | 0.00955 |
+| United Kingdom | Country | 0.00861 |
+| Emmanuel Macron | Person | 0.00859 |
+| People's Republic of China | Country | 0.00852 |
 
 | top_betweenness | type | value |
 |---|---|---|
@@ -101,11 +101,11 @@
 
 | community | size | top members |
 |---|---|---|
-| C1 | 443 | Vietnam, Tô Lâm, People's Republic of China, Phạm Minh Chính, India, Thailand, Lương Cường, Bùi Thanh Sơn |
-| C2 | 383 | Russia, Ukraine, European Union, France, Germany, Canada, Italy, North Korea |
-| C3 | 307 | United States, Israel, Hamas, Iran, Turkey, Saudi Arabia, Hezbollah, United Arab Emirates |
-| C4 | 296 | United Nations, World Health Organization, UNESCO, International Telecommunication Union, International Bank for Reconstruction and Development, World Trade Organization, Brazil, African Development Bank |
-| C5 | 281 | Donald Trump, Vladimir Putin, Volodymyr Zelenskyy, Joe Biden, Emmanuel Macron, Benjamin Netanyahu, Xi Jinping, Ursula von der Leyen |
-| C6 | 157 | Australia, Japan, South Korea, New Zealand, ASEAN, Anthony Albanese, Scott Morrison, Fumio Kishida |
-| C7 | 124 | Antony Blinken, Sergey Lavrov, Wang Yi, Marco Rubio, Dmytro Kuleba, Abbas Araghchi, Mahmoud Abbas, Mike Pompeo |
-| C8 | 87 | United Kingdom, Myanmar, Mauritius, Bangladesh, Aung San Suu Kyi, Dominic Raab, Comprehensive and Progressive Agreement for Trans-Pacific Partnership, Michel Barnier |
+| C1 | 503 | Vietnam, Tô Lâm, People's Republic of China, Phạm Minh Chính, Japan, India, South Korea, New Zealand |
+| C2 | 373 | United States, Israel, Hamas, Iran, Benjamin Netanyahu, Antony Blinken, Turkey, Sergey Lavrov |
+| C3 | 348 | United Nations, World Health Organization, UNESCO, International Telecommunication Union, International Bank for Reconstruction and Development, World Trade Organization, Brazil, Venezuela |
+| C4 | 265 | Ukraine, France, Germany, Canada, Italy, Spain, Sweden, Poland |
+| C5 | 262 | Donald Trump, Vladimir Putin, Volodymyr Zelenskyy, Joe Biden, Emmanuel Macron, Xi Jinping, Ursula von der Leyen, Recep Tayyip Erdoğan |
+| C6 | 195 | Russia, United Kingdom, European Union, North Korea, Myanmar, Belarus, Syria, Sudan |
+| C7 | 86 | Australia, Anthony Albanese, Mike Pompeo, Scott Morrison, Papua New Guinea, Solomon Islands, G20, Jacinda Ardern |
+| C8 | 50 | Ireland, Slovenia, Bangladesh, Serbia, European Council summit, Aleksandar Vučić, Kosovo, Micheál Martin |
