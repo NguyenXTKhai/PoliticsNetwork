@@ -445,7 +445,8 @@ can be worded imprecisely; the result list below them comes from the graph.
 ```powershell
 python src/eval_chatbot.py                  # dev split  -> reports/chatbot_eval_dev.json, .md
 python src/eval_chatbot.py --split test     # held out   -> reports/chatbot_eval_test.json, .md
-python src/eval_chatbot.py --split test --answers   # also let the model write the answers
+python src/eval_chatbot.py --split test --answers   # also let the model write the answers and count uncited sentences
+python src/eval_chatbot.py --split test --answers --loose   # the same, keeping uncited sentences (as before)  -> *_loose.json, .md
 ```
 
 90 questions with hand-written gold plans; the answer set of each planner is compared with that of the gold plan. The prompt and
@@ -458,6 +459,18 @@ which the model falls back to for that question):
 | Keyword planner | 70% | 59% |
 | qwen3.5:4b | 100% | **97%** (33 / 34) |
 | qwen3.5:4b, 2–3 hop questions only | 13 / 13 | **9 / 9** (keyword planner: 0 / 9) |
+
+The summary written by the model is checked against the facts: names, years and numbers that are not in the facts reject
+it, and since 6 December 2026 every sentence must cite a fact. Uncited sentences and sentences that fail the check are dropped,
+and an answer without any citation is written once more. On the test split (`--answers`):
+
+| Summary by the model | before (`--loose`) | now |
+|---|---|---|
+| Answers written by the model (the rest use the template) | 30 / 34 | 31 / 34 |
+| Sentences without a citation | 15 of 61 | 3 of 51 (one ranking by PageRank, which has no news sentences to cite) |
+
+The dropped sentences were mostly the model's own additions, e.g. "Antony Blinken, Emmanuel Macron, ... đều từng gặp cả hai
+người này nhưng không phải cùng một thời điểm", which the facts do not support.
 
 Both splits were written by the same author as the code, so real users will probably see a lower rate.
 It measures question understanding, not the correctness of the graph (step 7).

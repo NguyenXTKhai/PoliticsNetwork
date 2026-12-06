@@ -14,3 +14,5 @@ test split, 34 questions, model: qwen3.5:4b. Entity linking 97%, dates 100%. Exa
 | hồ sơ | 1 | 100% | 1.00 | 100% | 1.00 |
 | SNA | 4 | 100% | 1.00 | 100% | 1.00 |
 | ngoài phạm vi | 2 | 50% | 0.50 | 100% | 1.00 |
+
+Answers written by the model: 31 / 34; sentences without a citation: 3 of 51.

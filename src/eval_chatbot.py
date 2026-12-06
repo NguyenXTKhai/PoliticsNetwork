@@ -16,7 +16,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from chatbot.engine import Chatbot
+from chatbot.engine import CITE, Chatbot, sentences
 from chatbot.plan import Plan, rule_plan, time_range
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,9 +41,11 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--answers", action="store_true")
+    ap.add_argument("--loose", action="store_true", help="with --answers: keep uncited sentences, as before 6 December 2026")
     ap.add_argument("--split", choices=["dev", "test"], default="dev", help="dev: used to tune the prompt; test: held out")
     args = ap.parse_args()
     bot = Chatbot()
+    bot.strict = not args.loose
     by_name = defaultdict(list)
     for q, n in bot.lk.nodes.items():
         by_name[n["name"]].append(q)
@@ -65,7 +67,9 @@ def main() -> None:
             row[s] = {"intent_ok": plan.intent == q["plan"]["intent"], "f1": round(f1(gold, pred), 3), "exact": pred == gold,
                       "used": used, "why": why, "plan": plan.model_dump(exclude_defaults=True)}
         if args.answers and bot.has_llm:
-            row["writer"] = bot.ask(q["question"])["writer"]
+            r = bot.ask(q["question"])
+            said = r["answer"].split("\nVí dụ: ", 1)[-1] if r["writer"] == "llm" else ""  # the lead of a chain answer comes from the graph
+            row.update(writer=r["writer"], answer=r["answer"], sentences=len(sentences(said)), uncited=sum(not CITE.search(x) for x in sentences(said)))
         rows.append(row)
         print(f"{q['id']:>2} {q['kind']:<14} " + "  ".join(f"{s}: F1 {row[s]['f1']:.2f}" for s in systems)
               + ("" if row["entities_ok"] else "  [entities wrong]") + ("" if row["dates_ok"] else "  [dates wrong]") + f"  {q['question']}")
@@ -82,14 +86,20 @@ def main() -> None:
             out["systems"][s]["fallbacks_to_rules"] = sum(r[s]["used"] == "rules" for r in rows)
     if args.answers and bot.has_llm:
         out["answers_written_by_model"] = sum(r["writer"] == "llm" for r in rows)
-    (ROOT / "reports" / f"chatbot_eval_{args.split}.json").write_text(json.dumps(out | {"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+        out["model_sentences"] = sum(r["sentences"] for r in rows)
+        out["uncited_sentences"] = sum(r["uncited"] for r in rows)
+    name = f"chatbot_eval_{args.split}" + ("_loose" if args.loose else "")
+    (ROOT / "reports" / f"{name}.json").write_text(json.dumps(out | {"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     md = ["# Chatbot: question understanding", "", f"{args.split} split, {len(rows)} questions, model: {out['model'] or 'none (keyword planner only)'}. "
           f"Entity linking {out['entity_linking_accuracy']:.0%}, dates {out['date_accuracy']:.0%}. Exact = same answer set as the gold plan.", "",
           "| Kind | n | " + " | ".join(f"{s} exact | {s} F1" for s in systems) + " |", "|---|---|" + "---|---|" * len(systems)]
     for k in ["all"] + kinds:
         md.append(f"| {k} | {out['systems']['rules'][k]['n']} | " + " | ".join(
             f"{out['systems'][s][k]['exact']:.0%} | {out['systems'][s][k]['f1']:.2f}" for s in systems) + " |")
-    (ROOT / "reports" / f"chatbot_eval_{args.split}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    if "uncited_sentences" in out:
+        md += ["", f"Answers written by the model: {out['answers_written_by_model']} / {len(rows)}; "
+               f"sentences without a citation: {out['uncited_sentences']} of {out['model_sentences']}."]
+    (ROOT / "reports" / f"{name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[2:]))
 
 

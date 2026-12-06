@@ -33,6 +33,15 @@ CHAIN_SYSTEM = """Viết 1-2 câu tiếng Việt kể lại CHUỖI DỮ KIỆN 
 - Ghi số dữ kiện trong ngoặc vuông ngay sau từng sự việc, dùng đủ mọi số.
 - Gọi người và nước đúng như tên trong dữ kiện, không thêm chức danh, không thêm gì ngoài dữ kiện.
 Ví dụ: "A đã hội đàm với B [1], còn B từng lên án C [2]." """
+CITE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+RETRY_CITE = "Viết lại đoạn trên: sau mỗi ý phải ghi số dữ kiện trong ngoặc vuông, ví dụ [1] hoặc [2][3]. Chỉ dùng số có trong KẾT QUẢ."
+
+
+def sentences(text: str) -> list[str]:
+    """Splits a summary into sentences; a citation after the full stop ("... Israel. [2]") stays with its sentence."""
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?!\[)|\n+", text) if x.strip()]
+
+
 LINKING = re.compile(r"\b(?:để|nhằm|vì|do đó|vì vậy|vì thế|nhờ|sau khi|sau đó|trước khi|dẫn đến|khiến)\b", re.I)
 COUNT = re.compile(r"(\d+)\**\s+(?:quốc gia|nước|người|nhà lãnh đạo|lãnh đạo|kết quả|thực thể|tổ chức|thành viên)", re.I)
 # the graph returned results, so a summary that denies something is wrong (seen with several models)
@@ -45,6 +54,7 @@ class Chatbot:
         self.graph = Graph(self.lk)
         self.llm = LLM() if use_llm else None
         self.has_llm = False
+        self.strict = True  # drop uncited sentences and retry an answer without citations (False: the old behaviour, for the evaluation)
         self.find_llm()
 
     def find_llm(self) -> bool:
@@ -225,9 +235,24 @@ class Chatbot:
         context = set(ents) | set(found) | set(table) | {x for r in res.table for x in r.get("top", [])}
         for _ in range(2):  # "Tổng Bí thư, Chủ tịch nước Tô Lâm"
             text = self.untitled(text, context | {n for f in facts for n in f["nodes"]})
-        why = self.check(text, facts, context, " ".join(time_range(question)), top=found[:MAX_ANSWERS] or table,
-                         negative=plan.intent == "find" and plan.negative,
-                         counts=base.split("\n")[0] + " ".join(x["sentence"] for f in facts for x in f["evidence"]))
+        dates, top = " ".join(time_range(question)), found[:MAX_ANSWERS] or table
+        counts = base.split("\n")[0] + " ".join(x["sentence"] for f in facts for x in f["evidence"])
+        test = lambda t, top=top: self.check(t, facts, context, dates, top=top, negative=plan.intent == "find" and plan.negative,  # noqa: E731
+                                             counts=counts)
+        if self.strict and facts and not CITE.search(text):  # one more try: without citations nothing in it can be checked
+            try:
+                text = self.llm.chat([{"role": "system", "content": ANSWER_SYSTEM}, {"role": "user", "content": user},
+                                      {"role": "assistant", "content": text}, {"role": "user", "content": RETRY_CITE}], max_tokens=350).strip()
+            except Exception as e:  # noqa: BLE001
+                return "", f"template (lỗi mô hình: {type(e).__name__})"
+            for _ in range(2):
+                text = self.untitled(text, context | {n for f in facts for n in f["nodes"]})
+        if self.strict and facts:  # every sentence must point at a fact: uncited ones ("Ngoài ra, Bỉ cũng ...") and ones that fail the check are dropped
+            parts = sentences(text)
+            kept = [x for x in parts if CITE.search(x) and not test(x, ())]
+            if kept and len(kept) < len(parts) and not test(" ".join(kept)):
+                text = " ".join(kept)
+        why = test(text)
         return ("", f"template ({why})") if why else (text, "llm")
 
     # ------------------------------------------------------------ ask
