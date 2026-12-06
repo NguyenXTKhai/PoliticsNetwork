@@ -37,3 +37,6 @@ src/export_report.py
 
 # Regenerable from the committed data/graph/*.json with: python src/stats.py
 data/graph/network.graphml
+
+# React sources are in web/, the built page in src/webapp/static/ is kept so that running needs no Node.js
+node_modules/

@@ -4,7 +4,7 @@ data/processed/relations.jsonl + data/entities/*  ->  data/graph/{nodes,edges}.j
 
 * Diplomatic edges (11 types) are aggregated per (source, target, type):
   weight = number of supporting sentences, first/last date, mean confidence,
-  sources, languages and up to 3 evidence sentences with URLs.
+  sources, languages and all evidence sentences with URLs (the chatbot cites them and filters them by date).
   Symmetric types (MET_WITH, PHONE_CALL, SIGNED_AGREEMENT, UPGRADED_PARTNERSHIP) are stored once
   with the endpoints in canonical order.
 * Agreement / Event nodes come from the "agreement" / "event" names the LLM gave:
@@ -174,7 +174,7 @@ def main() -> None:
 
     # ---------------- aggregate diplomatic edges
     agg: dict[tuple, dict] = {}
-    named = defaultdict(lambda: {"members": Counter(), "dates": [], "kind": ""})  # agreement/event nodes
+    named = defaultdict(lambda: {"members": Counter(), "proof": defaultdict(list), "dates": [], "kind": ""})  # agreement/event nodes
     n_sent = n_qc = 0
     by_ensemble = Counter()
     latest = {}  # a sentence re-extracted after the dictionary was extended: keep its latest record
@@ -203,8 +203,8 @@ def main() -> None:
                 e["dates"].append(r["date"])
             e["sources"][r["source"]] += 1
             e["langs"][r["lang"]] += 1
-            if len(e["evidence"]) < 3:
-                e["evidence"].append({"sentence": r["sentence"], "url": r["url"], "date": r["date"]})
+            proof = {"sentence": r["sentence"], "url": r["url"], "date": r["date"]}
+            e["evidence"].append(proof)
             for kind, key in (("Agreement", "agreement"), ("Event", "event")):
                 name = canonical_named((x.get(key) or "").strip(), org_slugs)
                 if name:
@@ -213,6 +213,9 @@ def main() -> None:
                     node.update(kind=kind)
                     node.setdefault("names", Counter())[name] += 1
                     node["members"].update([x["source"], x["target"]])
+                    for q in (x["source"], x["target"]):
+                        if proof not in node["proof"][q]:
+                            node["proof"][q].append(proof)
                     if r["date"]:
                         node["dates"].append(r["date"])
 
@@ -242,7 +245,7 @@ def main() -> None:
         for q in members:
             edges.append({"source": q, "target": nid, "type": rel, "weight": n["members"][q],
                           "confidence": 1.0, "directed": True, "first_date": d[0] if d else "",
-                          "last_date": d[-1] if d else "", "sources": {}, "langs": {}, "evidence": []})
+                          "last_date": d[-1] if d else "", "sources": {}, "langs": {}, "evidence": n["proof"][q]})
 
     # ---------------- KB enrichment: news-mentioned persons with a position at a graph node
     positions = read_csv("positions.csv")

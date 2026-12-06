@@ -23,7 +23,7 @@ import numpy as np
 from scipy.sparse.csgraph import shortest_path
 from scipy.stats import spearmanr
 
-from stats import FIG, GRAPH, GRID, INK, INK2, REP, SERIES, SURFACE, diplomatic_digraph, louvain_runs, plt
+from stats import DIPLO, FIG, GRAPH, GRID, INK, INK2, REP, SERIES, SURFACE, diplomatic_digraph, louvain_runs, plt
 
 N_RANDOM = 20   # random graphs per null model
 N_SEEDS = 20    # Louvain runs (same as stats.py)
@@ -205,7 +205,7 @@ def main() -> None:
     diplo = nx.Graph()
     for e in edges:
         s, t = e["source"], e["target"]
-        if e["evidence"]:
+        if e["type"] in DIPLO:
             diplo.add_edge(s, t, weight=e["weight"] + (diplo[s][t]["weight"] if diplo.has_edge(s, t) else 0))
 
     print("small world ...")

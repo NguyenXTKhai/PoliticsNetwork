@@ -5,7 +5,9 @@
 The project crawls the *World / International* sections of English and Vietnamese online newspapers
 (The Guardian, VnExpress, *Báo Thế giới & Việt Nam*), links mentions of leaders, countries and international
 organizations to Wikidata, extracts diplomatic actions between them with an LLM ensemble, and stores the
-result as a property graph in **Neo4j**.
+result as a property graph in **Neo4j**. On top of the graph, a **GraphRAG chatbot** with a small language model
+(`qwen3.5:4b`, ≤ 9B parameters) answers multi-hop questions in Vietnamese and shows its reasoning as a graph, with the
+news sentence behind every step.
 
 ## Results
 
@@ -24,6 +26,12 @@ result as a property graph in **Neo4j**.
 - Network: one connected component, average degree 9.1, average shortest path 3.06 (exact), 10 Louvain communities
   (modularity 0.40), an innermost core of 35 entities. Statistics: [reports/stats.md](reports/stats.md);
   small world, ranking, communities and core: [reports/sna.md](reports/sna.md).
+- Small world (diplomatic relations, 1,157 nodes): two nodes are 3.05 steps apart on average, 76% of the pairs at most 3 steps,
+  σ = 33.2 against random graphs of the same size. Vietnam ranks 2nd by PageRank overall, 1st in the Vietnamese news and
+  160th in The Guardian.
+- Chatbot: the plan of the model has the same answer set as the hand-written gold plan for **97%** of 34 held-out questions
+  (keyword planner: 59%), and for 9 / 9 of the 2–3 hop ones. An answer takes 10–25 s on a 4 GB laptop GPU
+  ([step 9](#step-9--chatbot-evaluation)).
 
 ---
 
@@ -36,6 +44,8 @@ result as a property graph in **Neo4j**.
 | Entity linking | Wikidata SPARQL (via `requests`) → bilingual alias dictionary, longest-match, date-aware disambiguation |
 | Relation extraction | Trigger lexicon pre-filter + LLM ensemble (2 models must agree) via **[9router](https://9router.com/)** (OpenAI-compatible gateway, `openai` SDK) + rule validation |
 | Graph database | **Neo4j 5.26** + APOC + Graph Data Science (Docker) |
+| Chatbot (GraphRAG) | entity linking with the step 3 dictionary → JSON plan constrained by a schema → read-only Cypher per hop; Ollama (`qwen3.5:4b`, Docker) |
+| Web interface | FastAPI + `uvicorn`; React 19 + Vite, Tailwind CSS 4, components in the style of shadcn/ui on Radix UI, `lucide-react` icons; own SVG graph drawing (`web/`, the built page is included) |
 | Analysis | `networkx` (+ `scipy`), `matplotlib`, Neo4j GDS |
 
 ---
@@ -76,8 +86,15 @@ PoliticsNetwork/
 │   ├── load_neo4j.py              # step 5: load the graph into Neo4j
 │   ├── stats.py                   # step 6: network statistics and figures
 │   ├── sna.py                     # step 6: small world, ranking, communities, k-core, node_metrics.csv
-│   └── evaluate.py                # step 7: sampling and scoring (precision, kappa)
-├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS
+│   ├── evaluate.py                # step 7: sampling and scoring (precision, kappa)
+│   ├── chatbot/                   # step 8: linker.py, plan.py, graph.py, llm.py, engine.py
+│   ├── ask.py                     # step 8: ask a question on the command line
+│   ├── webapp/                    # step 8: server.py (FastAPI) and static/ (the built page, do not edit)
+│   └── eval_chatbot.py            # step 9: question understanding on data/eval/chatbot_questions.jsonl
+├── web/                           # step 8: React sources of the web interface (chat, reasoning graph, explorer, SNA);
+│                                  #   src/ui.jsx = UI components, src/style.css = Tailwind theme and graph styles
+├── data/eval/chatbot_questions.jsonl  # 90 test questions with gold plans (step 9)
+├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS; Ollama (profile "chatbot")
 ├── environment.yml                # conda environment (Python 3.12 + requirements.txt)
 ├── requirements.txt               # pinned pip dependencies
 └── .env.example                   # environment variable template
@@ -136,7 +153,10 @@ sentences with URL and date), `example`, `example_url`; structural edges also `r
 - **Git**
 - **Miniconda / Anaconda**
 - **Docker Desktop** (≈ 4 GB RAM free for Neo4j)
+- For the chatbot: ≈ 2 GB more RAM and 12 GB disk for Ollama and the model, preferably an **NVIDIA GPU with 4 GB** or more
+  (without one the model runs on the CPU, about 1–2 minutes per answer instead of 10–25 s)
 - Only to re-run the LLM extraction: **Node.js ≥ 18** + **9router** (`npm install -g 9router`)
+- Only to change the web interface: **Node.js ≥ 22**
 
 ### 2. Clone and create the environment
 
@@ -162,6 +182,8 @@ Copy-Item .env.example .env
 | `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` | Neo4j | `bolt://localhost:7687`, `neo4j`, password set on first start of the container |
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | step 4 only | 9router endpoint (`http://localhost:20128/v1`), key and default model / combo |
 | `GUARDIAN_API_KEY` | step 2 only | free key from <https://open-platform.theguardian.com/access/> |
+| `CHAT_BASE_URL`, `CHAT_MODEL`, `CHAT_API_KEY` | step 8 | the defaults use Ollama from `docker-compose.yml`; any OpenAI-compatible server works |
+| `CHAT_GPU_LAYERS` | step 8 | `99` = whole model on the GPU (default), `auto` = Ollama splits it between GPU and CPU |
 
 ### 4. Start Neo4j
 
@@ -211,7 +233,10 @@ python src/evaluate.py score   # -> reports/eval_result.json
 python src/evaluate.py score --file reports/eval_kb_sample.csv
 ```
 
-Then open <http://localhost:7474> and try the queries in [cypher/01_queries.cypher](cypher/01_queries.cypher).
+Then open <http://localhost:7474> and try the queries in [cypher/01_queries.cypher](cypher/01_queries.cypher),
+or start the chatbot ([step 8](#step-8--chatbot-graphrag-multi-hop-questions)).
+`load_neo4j.py` also stores the ranks and communities of `data/graph/node_metrics.csv` (committed), so run it again after `sna.py`
+if that file changed.
 
 A fresh clone can **not** re-run `preprocess.py` / `extract_rel.py` (they need the crawled articles
 `data/raw/`, ~600 MB, not in git; re-crawling may return a slightly different article set) or
@@ -356,11 +381,94 @@ Protocol used (rules in [reports/ANNOTATION_GUIDE.md](reports/ANNOTATION_GUIDE.m
 
 ---
 
+### Step 8 — Chatbot (GraphRAG, multi-hop questions)
+
+```powershell
+docker compose --profile chatbot up -d                       # Neo4j + Ollama
+docker exec ollama-diplomacy ollama pull qwen3.5:4b          # once, ~3 GB
+python src/webapp/server.py                                  # web interface on http://127.0.0.1:8000
+python src/ask.py "Nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?"
+python src/ask.py --no-llm --verbose "Ai đã gặp cả Putin và Zelensky?"   # no model; prints the plan and the Cypher
+```
+
+Without an NVIDIA GPU, delete the `deploy:` block of the `ollama` service in `docker-compose.yml` first; the model then runs on
+the CPU. Neo4j needs one to two minutes after `docker compose up`; the server waits for it. If Ollama starts after the server,
+the server finds the model at the next question. `--no-llm` runs without the model (keyword planner, template answers),
+`--port` changes the port.
+
+The web interface has three tabs:
+
+- **Hỏi đáp** (chat): sample questions (each one was checked to give a grounded answer), the answer with numbered citations and the result list from the graph. On the right the
+  reasoning graph is drawn step by step ("Xem lại từng bước" replays it); clicking a number opens the news sentences behind that
+  edge, and the plan and its Cypher queries are shown below the graph. Before the first question, and for rankings, it shows the
+  60 nodes with the highest PageRank. The line between chat and graph can be dragged (double-click: default width).
+- **Khám phá mạng** (explorer): the strongest nodes, filtered by relation, node type, community, number of news sentences or core.
+- **Phân tích mạng** (analysis): the results of step 6.
+
+Clicking a node anywhere, or searching for it at the top, opens its portrait: ranks, offices, main partners, news sentences per
+year and the latest news. Its quick-ask buttons depend on the node type (a person: met, visited, phoned; a country:
+relation with Việt Nam, visitors, agreements; an organization: members; an event: attendees) and only appear for relations the
+node has at least two edges of, so they do not lead to empty answers.
+
+Running needs no Node.js, because the built page is in the repository. To change the interface (Node.js 22 or newer):
+
+```powershell
+cd web
+npm install
+npm run dev      # live preview on http://localhost:5173, with server.py running
+npm run build    # writes src/webapp/static/
+```
+
+Styling uses Tailwind classes in the components. Colours are set once in `web/src/style.css`: light tokens for the page, dark ones
+for the graph area (class `dark`), and node colours checked for colour blindness. Tabs, selects, the switch, tooltips and the
+portrait panel are Radix UI primitives, so they work with the keyboard and screen readers. `/` focuses the search box.
+
+1. **Entity linking** (`linker.py`): names, titles ("Tổng thống Mỹ" in the year of the question), misspelled surnames and
+   text without tone marks are mapped to graph nodes with the dictionary of step 3.
+2. **Plan** (`plan.py`): the model (≤ 9B parameters) restates the question and writes statements such as `["x","SANCTIONED","E1"]`
+   (x = the answer, y / z = intermediate nodes), or asks for a path, pair, profile, ranking or community. The output is constrained
+   to closed lists, so it cannot invent nodes or Cypher. Code turns the statements into up to 3 chains of up to 3 hops, corrects
+   directions that the word order or the node types rule out, and retries once if an action of the question is missing;
+   if there is still no valid plan, a keyword planner takes over.
+3. **Traversal** (`graph.py`): one parameterised, read-only Cypher query per hop. An action of a person also counts for the country
+   or organization the person led on that date.
+4. **Answer** (`engine.py`): the result list comes from the graph, every relation with its news sentence and URL. For multi-hop
+   and path questions the first sentence comes from the graph too, and the model words one example chain. For the others it writes a short summary. Titles before names are removed, and the summary is dropped if it cites unknown facts, names other entities, gives wrong counts or denies the result.
+
+Times in questions refer to the publication date of the news, not to the event itself.
+The model server is set with `CHAT_BASE_URL`, `CHAT_MODEL` and `CHAT_API_KEY` in `.env`.
+Known limits: some extracted relations are wrong (precision in step 7), and the summaries of questions that are not multi-hop
+can be worded imprecisely; the result list below them comes from the graph.
+
+### Step 9 — Chatbot evaluation
+
+```powershell
+python src/eval_chatbot.py                  # dev split  -> reports/chatbot_eval_dev.json, .md
+python src/eval_chatbot.py --split test     # held out   -> reports/chatbot_eval_test.json, .md
+python src/eval_chatbot.py --split test --answers   # also let the model write the answers
+```
+
+90 questions with hand-written gold plans; the answer set of each planner is compared with that of the gold plan. The prompt and
+the repairs were tuned on the 56 dev questions only. The 34 test questions were written before that tuning and were never used to tune it. Last run on 6 December 2026
+(the first run, on 3 December, gave 94%; one SNA ranking question became right after later code changes to the keyword planner,
+which the model falls back to for that question):
+
+| Same answer set as the gold plan | dev (tuned on) | test (held out) |
+|---|---|---|
+| Keyword planner | 70% | 59% |
+| qwen3.5:4b | 100% | **97%** (33 / 34) |
+| qwen3.5:4b, 2–3 hop questions only | 13 / 13 | **9 / 9** (keyword planner: 0 / 9) |
+
+Both splits were written by the same author as the code, so real users will probably see a lower rate.
+It measures question understanding, not the correctness of the graph (step 7).
+
 ## Daily commands
 
 ```powershell
 conda activate politics-network
-docker compose up -d        # start Neo4j
-docker compose stop         # stop Neo4j (data is kept)
+docker compose up -d                       # start Neo4j
+docker compose --profile chatbot up -d     # start Neo4j and Ollama
+python src/webapp/server.py                # chatbot on http://127.0.0.1:8000 (Ctrl+C stops it)
+docker compose --profile chatbot stop      # stop both (data and model are kept)
 9router -n -t               # (extraction only) run 9router in the tray
 ```
