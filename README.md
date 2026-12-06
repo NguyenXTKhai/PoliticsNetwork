@@ -414,6 +414,10 @@ runs live (8–25 s); a recorded question also matches when it is typed without 
 a live question falls back to the keyword planner after 30 s (`CHAT_TIMEOUT`). The recorded answers were made by the same pipeline; record them again after the graph or the chatbot
 changes (`record_demo.py "Câu hỏi?"` adds or re-records one question).
 
+Before the demo: restart the laptop and keep only Docker Desktop, the terminal and a browser open (Docker / Ollama stopped
+answering twice on the 16 GB laptop while much else was running), start the containers, and ask one new question so the model
+is loaded on the GPU before the audience is watching (the first question after a restart takes ~25 s).
+
 The web interface has three tabs:
 
 - **Hỏi đáp** (chat): sample questions (each one was checked to give a grounded answer), the answer with numbered citations and the result list from the graph. On the right the
@@ -451,7 +455,11 @@ portrait panel are Radix UI primitives, so they work with the keyboard and scree
 3. **Traversal** (`graph.py`): one parameterised, read-only Cypher query per hop. An action of a person also counts for the country
    or organization the person led on that date.
 4. **Answer** (`engine.py`): the result list comes from the graph, every relation with its news sentence and URL. For multi-hop
-   and path questions the first sentence comes from the graph too, and the model words one example chain. For the others it writes a short summary. Titles before names are removed, and the summary is dropped if it cites unknown facts, names other entities, gives wrong counts or denies the result.
+   and path questions the first sentence comes from the graph too, and the model words one example chain. For the others it writes a short summary. Titles before names are removed; every
+   sentence must cite a fact, so uncited sentences and sentences that name other entities, years or counts are dropped, and an
+   answer without any citation is written once more. If what is left still fails the check (unknown facts, other entities,
+   wrong counts, a denial of the result), the list alone is the answer. If the model does not answer in time (`CHAT_TIMEOUT`),
+   the keyword planner and the list take over.
 
 Times in questions refer to the publication date of the news, not to the event itself.
 The model server is set with `CHAT_BASE_URL`, `CHAT_MODEL` and `CHAT_API_KEY` in `.env`.
@@ -500,6 +508,8 @@ conda activate politics-network
 docker compose up -d                       # start Neo4j
 docker compose --profile chatbot up -d     # start Neo4j and Ollama
 python src/webapp/server.py                # chatbot on http://127.0.0.1:8000 (Ctrl+C stops it)
+python src/webapp/server.py --host 0.0.0.0 --demo   # demo: open from other machines, replay recorded questions
+python src/webapp/record_demo.py           # re-record the demo answers after changing the graph or the chatbot
 docker compose --profile chatbot stop      # stop both (data and model are kept)
 9router -n -t               # (extraction only) run 9router in the tray
 ```
