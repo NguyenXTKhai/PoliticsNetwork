@@ -1,0 +1,15 @@
+# Demo questions, recorded by src/webapp/record_demo.py and replayed by server.py --demo.
+# The sample questions of the home page:
+Nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?
+Những nước thành viên NATO nào đã lên án Israel?
+Nước thành viên G7 nào đã nâng cấp quan hệ với Việt Nam?
+Lãnh đạo các nước ASEAN đã đến thăm những nước nào?
+Quan hệ giữa Việt Nam và Hàn Quốc ra sao?
+Nga và Trung Quốc có quan hệ như thế nào?
+Tổng thống Mỹ đã điện đàm với những ai trong năm 2025?
+Ai là cầu nối quan trọng nhất?
+Nước nào bị trừng phạt nhiều nhất?
+# Quick questions of the portrait of Việt Nam:
+Những nguyên thủ nào đã đến thăm Việt Nam?
+Việt Nam đã nâng cấp quan hệ với những nước nào?
+Việt Nam đã ký kết với những nước nào?

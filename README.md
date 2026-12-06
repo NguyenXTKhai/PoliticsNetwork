@@ -89,11 +89,12 @@ PoliticsNetwork/
 │   ├── evaluate.py                # step 7: sampling and scoring (precision, kappa)
 │   ├── chatbot/                   # step 8: linker.py, plan.py, graph.py, llm.py, engine.py
 │   ├── ask.py                     # step 8: ask a question on the command line
-│   ├── webapp/                    # step 8: server.py (FastAPI) and static/ (the built page, do not edit)
+│   ├── webapp/                    # step 8: server.py (FastAPI), record_demo.py and static/ (the built page, do not edit)
 │   └── eval_chatbot.py            # step 9: question understanding on data/eval/chatbot_questions.jsonl
 ├── web/                           # step 8: React sources of the web interface (chat, reasoning graph, explorer, SNA);
 │                                  #   src/ui.jsx = UI components, src/style.css = Tailwind theme and graph styles
 ├── data/eval/chatbot_questions.jsonl  # 90 test questions with gold plans (step 9)
+├── data/demo/                     # questions recorded for the demo and their answers (step 8)
 ├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS; Ollama (profile "chatbot")
 ├── environment.yml                # conda environment (Python 3.12 + requirements.txt)
 ├── requirements.txt               # pinned pip dependencies
@@ -184,6 +185,7 @@ Copy-Item .env.example .env
 | `GUARDIAN_API_KEY` | step 2 only | free key from <https://open-platform.theguardian.com/access/> |
 | `CHAT_BASE_URL`, `CHAT_MODEL`, `CHAT_API_KEY` | step 8 | the defaults use Ollama from `docker-compose.yml`; any OpenAI-compatible server works |
 | `CHAT_GPU_LAYERS` | step 8 | `99` = whole model on the GPU (default), `auto` = Ollama splits it between GPU and CPU |
+| `CHAT_TIMEOUT` | step 8 | seconds per model call before the keyword planner and the template take over (default 180, 30 with `--demo`) |
 
 ### 4. Start Neo4j
 
@@ -395,6 +397,22 @@ Without an NVIDIA GPU, delete the `deploy:` block of the `ollama` service in `do
 the CPU. Neo4j needs one to two minutes after `docker compose up`; the server waits for it. If Ollama starts after the server,
 the server finds the model at the next question. `--no-llm` runs without the model (keyword planner, template answers),
 `--port` changes the port.
+
+#### Demo on another machine
+
+The machine with the GPU runs everything; the demo machine (projector, classroom PC, phone) only needs a browser on the same
+Wi-Fi or hotspot:
+
+```powershell
+python src/webapp/record_demo.py                       # before the demo: run the questions in data/demo/questions.txt once
+python src/webapp/server.py --host 0.0.0.0 --demo      # prints the address to open, e.g. http://192.168.1.23:8000
+```
+
+Windows asks once whether Python may accept connections: allow it for private networks. `--demo` replays the recorded
+questions at once, with the same stages, graph and citations, and marks them "Đã chạy trước, ngày …"; every other question
+runs live (8–25 s); a recorded question also matches when it is typed without tone marks. If the model stops answering,
+a live question falls back to the keyword planner after 30 s (`CHAT_TIMEOUT`). The recorded answers were made by the same pipeline; record them again after the graph or the chatbot
+changes (`record_demo.py "Câu hỏi?"` adds or re-records one question).
 
 The web interface has three tabs:
 

@@ -3,13 +3,19 @@
 Usage:
     python src/webapp/server.py            # then open http://127.0.0.1:8000
     python src/webapp/server.py --no-llm   # keyword planner and template answers only
+    python src/webapp/server.py --host 0.0.0.0 --demo   # reachable from other machines on the network;
+                                                        # questions recorded by record_demo.py are replayed at once
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+import os
+import re
+import socket
 import threading
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -23,6 +29,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 from chatbot.engine import Chatbot  # noqa: E402
 from chatbot.graph import Result  # noqa: E402
+from chatbot.linker import strip_tones  # noqa: E402
 from chatbot.plan import DIPLOMATIC  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +38,13 @@ app = FastAPI(title="Mạng lưới ngoại giao")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 bot: Chatbot
 busy = threading.Lock()  # one question at a time: the model runs on one small GPU
+DEMO = ROOT / "data" / "demo" / "answers.json"
+recorded: dict[str, dict] = {}  # --demo: question key -> {"date", "events"}
+
+
+def demo_key(question: str) -> str:
+    """The same key with or without tone marks, case or a final question mark."""
+    return re.sub(r"\s+", " ", re.sub(r"[?.!\s]+$", "", strip_tones(question.strip().lower())))
 
 
 class Question(BaseModel):
@@ -52,6 +66,15 @@ def status() -> dict:
 @app.post("/api/ask")
 def ask(q: Question) -> StreamingResponse:
     """One JSON object per line: the plan, then the result from the graph, then the summary."""
+    def replay(rec):  # an answer recorded before the demo: the stages come in as they would, without the wait
+        for i, e in enumerate(rec["events"]):
+            time.sleep(0.6 if i else 0.3)
+            e["data"]["recorded"] = rec["date"]
+            yield json.dumps(e, ensure_ascii=False) + "\n"
+
+    if rec := recorded.get(demo_key(q.question)):
+        return StreamingResponse(replay(rec), media_type="application/x-ndjson")
+
     def run():
         with busy:
             try:
@@ -146,16 +169,40 @@ def sna() -> dict:
     return d
 
 
+def lan_ips() -> list[str]:
+    """Addresses of this machine; the one with the default route (Wi-Fi, LAN) first, before WSL / Docker adapters."""
+    ips = sorted({a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)} - {"127.0.0.1"})
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("192.0.2.1", 9))  # UDP connect sends nothing, it only picks the outgoing interface
+            main = s.getsockname()[0]
+        return [main] + [ip for ip in ips if ip != main]
+    except OSError:  # no network
+        return ips
+
+
 def main() -> None:
     global bot
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)  # the address shows at once, also in a log file
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0: open the page from other machines on the same network")
+    ap.add_argument("--demo", action="store_true", help=f"replay the answers in {DEMO.relative_to(ROOT)} (made by record_demo.py)")
     args = ap.parse_args()
+    if args.demo:
+        if not DEMO.exists():
+            sys.exit(f"Chưa có {DEMO.relative_to(ROOT)}. Chạy: python src/webapp/record_demo.py")
+        recorded.update({demo_key(v["events"][0]["data"]["question"]): v for v in json.loads(DEMO.read_text(encoding="utf-8")).values()})
+        # in front of an audience a stuck model falls back to the keyword planner after 30 s instead of 3 minutes
+        os.environ.setdefault("CHAT_TIMEOUT", "30")
+        print(f"Phát lại {len(recorded)} câu đã chạy trước")
     bot = Chatbot(use_llm=not args.no_llm)
     print(f"Mô hình: {bot.llm.model if bot.has_llm else 'không có (dùng bộ lập kế hoạch theo từ khóa)'}")
     print(f"Mở http://127.0.0.1:{args.port}")
-    uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+    if args.host == "0.0.0.0":
+        print("Từ máy khác cùng mạng: " + ", ".join(f"http://{ip}:{args.port}" for ip in lan_ips()))
+    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":

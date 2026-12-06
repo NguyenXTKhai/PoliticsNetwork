@@ -16,7 +16,8 @@ class LLM:
     def __init__(self) -> None:
         self.base = os.getenv("CHAT_BASE_URL") or "http://localhost:11434/v1"
         self.model = os.getenv("CHAT_MODEL") or "qwen3.5:4b"
-        self.client = OpenAI(base_url=self.base, api_key=os.getenv("CHAT_API_KEY") or "ollama", timeout=180, max_retries=1)
+        self.timeout = float(os.getenv("CHAT_TIMEOUT", "180"))  # seconds per call; after it the chatbot falls back to rules and templates
+        self.client = OpenAI(base_url=self.base, api_key=os.getenv("CHAT_API_KEY") or "ollama", timeout=self.timeout, max_retries=1)
         self.ollama = self.base.removesuffix("/v1") if ":11434" in self.base else ""
         # Ollama leaves part of a 3 GB model on the CPU of a 4 GB card, which is about 6 times slower than all layers on the GPU
         layers = os.getenv("CHAT_GPU_LAYERS", "99")  # "auto": let Ollama decide
@@ -46,7 +47,7 @@ class LLM:
         if self.gpu_layers is not None:
             opts["num_gpu"] = self.gpu_layers
         body = {"model": self.model, "messages": messages, "stream": False, "think": False, "options": opts}
-        r = httpx.post(f"{self.ollama}/api/chat", json=body | ({"format": schema} if schema else {}), timeout=180)
+        r = httpx.post(f"{self.ollama}/api/chat", json=body | ({"format": schema} if schema else {}), timeout=self.timeout)
         if r.status_code == 500 and self.gpu_layers is not None:  # does not fit on this GPU: let Ollama split the model
             self.gpu_layers = None
             return self._ollama(messages, schema, max_tokens)

@@ -1,6 +1,6 @@
 // Left panel: questions, answers with citations, the result list
 import { Fragment, useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUp, Check, Clock, GitBranch, Handshake, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, Clock, History, GitBranch, Handshake, Sparkles, Trophy } from "lucide-react";
 import { Bars, Dot, LABEL, num } from "./common.jsx";
 import { Badge, Button, cn } from "./ui.jsx";
 
@@ -112,7 +112,8 @@ function Answer({ run, active, cite, selected, open }) {
           {r && (r.details || listOnly) && <Details text={r.details || r.answer} cite={pick} selected={sel} table={r.table} open={open} />}
           {done && (
             <footer className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="outline" title={`Hiểu câu hỏi ${num(t.plan, 1)}, duyệt đồ thị ${num(t.graph, 1)}, viết ${num(t.answer, 1)} giây`}><Clock className="size-3" />{num(t.plan + t.graph + t.answer, 1)} giây</Badge>
+              <Badge variant="outline" title={`${r.recorded ? "Khi chạy thật: " : ""}hiểu câu hỏi ${num(t.plan, 1)}, duyệt đồ thị ${num(t.graph, 1)}, viết ${num(t.answer, 1)} giây`}><Clock className="size-3" />{num(t.plan + t.graph + t.answer, 1)} giây</Badge>
+              {r.recorded && <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900" title="Câu trả lời này do chính hệ thống tạo ra trước buổi demo và được phát lại; câu hỏi khác vẫn chạy trực tiếp"><History className="size-3" />Đã chạy trước, ngày {r.recorded.split("-").reverse().join("/")}</Badge>}
               {r.writer === "llm" && <span>Tóm tắt do mô hình viết, danh sách lấy từ đồ thị</span>}
               {!active && r.facts.length > 0 && <Button variant="link" size="sm" className="ml-auto text-xs" onClick={() => cite(run.id, null)}>Xem đồ thị<ArrowRight className="size-3.5" /></Button>}
             </footer>

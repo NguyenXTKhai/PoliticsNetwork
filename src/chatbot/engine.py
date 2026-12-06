@@ -299,8 +299,9 @@ class Chatbot:
         yield "result", r
 
         t2 = time.time()
-        if found:
-            r["answer"], r["writer"] = self.write(question, plan, res, facts, ents, r["details"])
+        if found:  # a model that did not answer the plan in time is not asked for the summary either
+            failed = why.startswith("lỗi mô hình")
+            r["answer"], r["writer"] = ("", f"template ({why})") if failed else self.write(question, plan, res, facts, ents, r["details"])
             if not r["answer"]:  # no model, or its summary was rejected: the list is the answer
                 r["answer"], r["details"] = r["details"], ""
         r["seconds"]["answer"] = round(time.time() - t2, 2)
