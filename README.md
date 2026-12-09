@@ -30,7 +30,7 @@ news sentence behind every step.
   σ = 33.2 against random graphs of the same size. Vietnam ranks 2nd by PageRank overall, 1st in the Vietnamese news and
   160th in The Guardian.
 - Chatbot: the plan of the model has the same answer set as the hand-written gold plan for **97%** of 34 held-out questions
-  (keyword planner: 59%), and for 9 / 9 of the 2–3 hop ones. An answer takes 10–25 s on a 4 GB laptop GPU
+  (keyword planner: 59%), and for 9 / 9 of the 2–3 hop ones; asked in English, 88%. An answer takes 10–25 s on a 4 GB laptop GPU
   ([step 9](#step-9--chatbot-evaluation)).
 
 ---
@@ -94,6 +94,7 @@ PoliticsNetwork/
 ├── web/                           # step 8: React sources of the web interface (chat, reasoning graph, explorer, SNA);
 │                                  #   src/ui.jsx = UI components, src/style.css = Tailwind theme and graph styles
 ├── data/eval/chatbot_questions.jsonl  # 90 test questions with gold plans (step 9)
+├── data/eval/chatbot_questions_en.jsonl  # English translations of the 34 test questions (step 9, --english)
 ├── data/demo/                     # questions recorded for the demo and their answers (step 8)
 ├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS; Ollama (profile "chatbot")
 ├── environment.yml                # conda environment (Python 3.12 + requirements.txt)
@@ -473,6 +474,7 @@ python src/eval_chatbot.py                  # dev split  -> reports/chatbot_eval
 python src/eval_chatbot.py --split test     # held out   -> reports/chatbot_eval_test.json, .md
 python src/eval_chatbot.py --split test --answers   # also let the model write the answers and count uncited sentences
 python src/eval_chatbot.py --split test --answers --loose   # the same, keeping uncited sentences (as before)  -> *_loose.json, .md
+python src/eval_chatbot.py --split test --english   # the test questions asked in English  -> reports/chatbot_eval_test_en.json, .md
 ```
 
 90 questions with hand-written gold plans; the answer set of each planner is compared with that of the gold plan. The prompt and
@@ -497,6 +499,28 @@ and an answer without any citation is written once more. On the test split (`--a
 
 The dropped sentences were mostly the model's own additions, e.g. "Antony Blinken, Emmanuel Macron, ... đều từng gặp cả hai
 người này nhưng không phải cùng một thời điểm", which the facts do not support.
+
+**Questions in English.** The 34 test questions translated to English
+([data/eval/chatbot_questions_en.jsonl](data/eval/chatbot_questions_en.jsonl)), with the same gold plans and the same
+prompt (all its examples are Vietnamese). Run on 9 December 2026:
+
+| Same answer set as the gold plan (test, 34) | Vietnamese | English |
+|---|---|---|
+| Entity linking | 97% | 100% |
+| Keyword planner | 59% | 56% (19 / 34) |
+| qwen3.5:4b | 97% (33 / 34) | **88%** (30 / 34) |
+| qwen3.5:4b, 3-hop questions | 3 / 3 | 3 / 3 |
+
+The four errors: a relation read in the wrong direction ("Which countries sanctioned both Russia and Iran?"),
+"foreign ministers of the G7 countries" read as a profile of G7, two hops in the wrong order, and "Who" narrowed to countries.
+Results vary by about one question between runs. The summary is always written in Vietnamese.
+
+This test found that **"China" was not linked** in English: Wikidata labels the country "People's Republic of China" with no
+"China" alias, and names of 4 letters are kept only in capitals (acronyms), which drops Cuba, Peru, Laos, Oman and Fiji.
+The chatbot linker now knows these names (`_SHORT` in `src/chatbot/linker.py`). The graph does not: preprocessing used the same
+aliases, so all 213 relations of China come from Vietnamese news, although 5,649 English candidate sentences mention "China"
+or "Beijing", and Iraq is not a node. Fixing it needs the aliases in `seed_wikidata.py` and a new extraction run (API quota);
+until then China is under-ranked in the SNA results.
 
 Both splits were written by the same author as the code, so real users will probably see a lower rate.
 It measures question understanding, not the correctness of the graph (step 7).

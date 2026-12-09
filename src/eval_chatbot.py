@@ -7,6 +7,7 @@ whether the graph itself is correct (that is src/evaluate.py).
 Usage:
     python src/eval_chatbot.py                 # keyword planner, plus the model if it is available
     python src/eval_chatbot.py --answers       # also let the model write the answers and count rejected ones
+    python src/eval_chatbot.py --split test --english   # the test questions translated to English, same gold plans
 """
 from __future__ import annotations
 
@@ -43,6 +44,8 @@ def main() -> None:
     ap.add_argument("--answers", action="store_true")
     ap.add_argument("--loose", action="store_true", help="with --answers: keep uncited sentences, as before 6 December 2026")
     ap.add_argument("--split", choices=["dev", "test"], default="dev", help="dev: used to tune the prompt; test: held out")
+    ap.add_argument("--english", action="store_true",
+                    help="ask the English translations in data/eval/chatbot_questions_en.jsonl (only questions that have one)")
     args = ap.parse_args()
     bot = Chatbot()
     bot.strict = not args.loose
@@ -51,6 +54,10 @@ def main() -> None:
         by_name[n["name"]].append(q)
     qs = [json.loads(x) for x in (ROOT / "data/eval/chatbot_questions.jsonl").read_text(encoding="utf-8").splitlines()]
     qs = [q for q in qs if q["split"] == args.split]
+    if args.english:
+        en = {r["id"]: r["question"] for r in map(json.loads, (ROOT / "data/eval/chatbot_questions_en.jsonl").read_text(encoding="utf-8").splitlines())}
+        qs = [q | {"question": en[q["id"]]} for q in qs if q["id"] in en]
+        assert qs, f"no English translations for the {args.split} split"
     systems = ["rules"] + (["llm"] if bot.has_llm else [])
     rows = []
     for q in qs:
@@ -88,9 +95,9 @@ def main() -> None:
         out["answers_written_by_model"] = sum(r["writer"] == "llm" for r in rows)
         out["model_sentences"] = sum(r["sentences"] for r in rows)
         out["uncited_sentences"] = sum(r["uncited"] for r in rows)
-    name = f"chatbot_eval_{args.split}" + ("_loose" if args.loose else "")
+    name = f"chatbot_eval_{args.split}" + ("_en" if args.english else "") + ("_loose" if args.loose else "")
     (ROOT / "reports" / f"{name}.json").write_text(json.dumps(out | {"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
-    md = ["# Chatbot: question understanding", "", f"{args.split} split, {len(rows)} questions, model: {out['model'] or 'none (keyword planner only)'}. "
+    md = ["# Chatbot: question understanding", "", f"{args.split} split{' (English translations)' if args.english else ''}, {len(rows)} questions, model: {out['model'] or 'none (keyword planner only)'}. "
           f"Entity linking {out['entity_linking_accuracy']:.0%}, dates {out['date_accuracy']:.0%}. Exact = same answer set as the gold plan.", "",
           "| Kind | n | " + " | ".join(f"{s} exact | {s} F1" for s in systems) + " |", "|---|---|" + "---|---|" * len(systems)]
     for k in ["all"] + kinds:

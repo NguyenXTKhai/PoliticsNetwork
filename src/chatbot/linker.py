@@ -26,7 +26,10 @@ my nga duc phap an bi ao uc han nhat trung viet who una hay cho ban tin dan cuoc
 # ... except short country names, which are safe in these lower-case contexts
 _SHORT = {"nga": "Q159", "mỹ": "Q30", "đức": "Q183", "pháp": "Q142", "úc": "Q408", "ý": "Q38", "lào": "Q819",
           "hà lan": "Q29999", "ba lan": "Q36", "thái lan": "Q869", "ấn độ": "Q668", "nhật bản": "Q17", "nhật": "Q17",
-          "hàn quốc": "Q884", "bỉ": "Q31", "trung quốc": "Q148", "triều tiên": "Q423", "việt nam": "Q881"}
+          "hàn quốc": "Q884", "bỉ": "Q31", "trung quốc": "Q148", "triều tiên": "Q423", "việt nam": "Q881",
+          # English names missing from the alias table: Wikidata labels Q148 "People's Republic of China", and
+          # 4-letter names are kept only when written in capitals (acronyms)
+          "china": "Q148", "cuba": "Q241", "peru": "Q419", "laos": "Q819", "oman": "Q842", "fiji": "Q712"}
 _AMBIGUOUS_ANH = re.compile(r"(?:nước|vương quốc|thủ tướng|ngoại trưởng|nhà vua|quốc vương|và|với|của)\s+(anh)\b", re.I)
 _PRONOUN = re.compile(r"^\s+(?:ấy|ta|em|chị)\b", re.I)  # "anh ấy" is not the United Kingdom
 # shorter / more usual Vietnamese names than the Wikidata labels
