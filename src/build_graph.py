@@ -4,14 +4,14 @@ data/processed/relations.jsonl + data/entities/*  ->  data/graph/{nodes,edges}.j
 
 * Diplomatic edges (11 types) are aggregated per (source, target, type):
   weight = number of supporting sentences, first/last date, mean confidence,
-  sources, languages and up to 3 evidence sentences with URLs.
+  sources, languages and all evidence sentences with URLs (the chatbot cites them and filters them by date).
   Symmetric types (MET_WITH, PHONE_CALL, SIGNED_AGREEMENT, UPGRADED_PARTNERSHIP) are stored once
   with the endpoints in canonical order.
 * Agreement / Event nodes come from the "agreement" / "event" names the LLM gave:
   (Entity)-[:PARTY_TO]->(Agreement), (Entity)-[:ATTENDED]->(Event).
 * Structural edges from Wikidata, only between nodes already in the graph:
   (Person)-[:LEADER_OF {role, title, start, end}]->(Country|Organization),
-  (Country)-[:MEMBER_OF]->(Organization).
+  (Country)-[:MEMBER_OF]->(Organization), corrected by data/entities/manual_memberships.csv.
 * KB enrichment (--kb-min-mentions N, 0 = off): a person who is linked by full name in >= N news
   sentences and holds a Wikidata position at a node already in the graph is added with that
   structural edge (node origin = "kb"; all other nodes have origin = "news").
@@ -174,7 +174,7 @@ def main() -> None:
 
     # ---------------- aggregate diplomatic edges
     agg: dict[tuple, dict] = {}
-    named = defaultdict(lambda: {"members": Counter(), "dates": [], "kind": ""})  # agreement/event nodes
+    named = defaultdict(lambda: {"members": Counter(), "proof": defaultdict(list), "dates": [], "kind": ""})  # agreement/event nodes
     n_sent = n_qc = 0
     by_ensemble = Counter()
     latest = {}  # a sentence re-extracted after the dictionary was extended: keep its latest record
@@ -203,8 +203,8 @@ def main() -> None:
                 e["dates"].append(r["date"])
             e["sources"][r["source"]] += 1
             e["langs"][r["lang"]] += 1
-            if len(e["evidence"]) < 3:
-                e["evidence"].append({"sentence": r["sentence"], "url": r["url"], "date": r["date"]})
+            proof = {"sentence": r["sentence"], "url": r["url"], "date": r["date"]}
+            e["evidence"].append(proof)
             for kind, key in (("Agreement", "agreement"), ("Event", "event")):
                 name = canonical_named((x.get(key) or "").strip(), org_slugs)
                 if name:
@@ -213,6 +213,9 @@ def main() -> None:
                     node.update(kind=kind)
                     node.setdefault("names", Counter())[name] += 1
                     node["members"].update([x["source"], x["target"]])
+                    for q in (x["source"], x["target"]):
+                        if proof not in node["proof"][q]:
+                            node["proof"][q].append(proof)
                     if r["date"]:
                         node["dates"].append(r["date"])
 
@@ -242,7 +245,7 @@ def main() -> None:
         for q in members:
             edges.append({"source": q, "target": nid, "type": rel, "weight": n["members"][q],
                           "confidence": 1.0, "directed": True, "first_date": d[0] if d else "",
-                          "last_date": d[-1] if d else "", "sources": {}, "langs": {}, "evidence": []})
+                          "last_date": d[-1] if d else "", "sources": {}, "langs": {}, "evidence": n["proof"][q]})
 
     # ---------------- KB enrichment: news-mentioned persons with a position at a graph node
     positions = read_csv("positions.csv")
@@ -279,11 +282,19 @@ def main() -> None:
                       "last_date": "" if open_term else max(e for _, e in terms),
                       "sources": {"wikidata": 1}, "langs": {}, "evidence": []})
         n_struct[typ] += 1
-    for m in read_csv("memberships.csv"):
-        if m["country"] in in_graph and m["org"] in in_graph:
-            edges.append({"source": m["country"], "target": m["org"], "type": "MEMBER_OF", "weight": 1,
+    # Wikidata misses some memberships (it puts the Netherlands / Denmark in the EU, not the Kingdom of ...)
+    # and has stale ones (Australia in ASEAN): manual_memberships.csv adds / removes them
+    members = {(m["country"], m["org"]): "wikidata" for m in read_csv("memberships.csv")}
+    for m in read_csv("manual_memberships.csv"):
+        if m["action"] == "add":
+            members[(m["country"], m["org"])] = "manual"
+        else:
+            members.pop((m["country"], m["org"]), None)
+    for (country, org), src in members.items():
+        if country in in_graph and org in in_graph:
+            edges.append({"source": country, "target": org, "type": "MEMBER_OF", "weight": 1,
                           "confidence": 1.0, "directed": True, "first_date": "", "last_date": "",
-                          "sources": {"wikidata": 1}, "langs": {}, "evidence": []})
+                          "sources": {src: 1}, "langs": {}, "evidence": []})
             n_struct["MEMBER_OF"] += 1
 
     nodes = [info[q] for q in sorted(in_graph) if q in info] + extra_nodes

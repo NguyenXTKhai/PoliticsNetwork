@@ -1,0 +1,1974 @@
+{
+ "model": "qwen3.5:4b",
+ "questions": 34,
+ "entity_linking_accuracy": 1.0,
+ "date_accuracy": 1.0,
+ "systems": {
+  "rules": {
+   "all": {
+    "n": 34,
+    "intent": 0.853,
+    "exact": 0.559,
+    "f1": 0.64
+   },
+   "1-hop": {
+    "n": 10,
+    "intent": 0.9,
+    "exact": 0.9,
+    "f1": 0.9
+   },
+   "2 điều kiện": {
+    "n": 6,
+    "intent": 0.667,
+    "exact": 0.333,
+    "f1": 0.333
+   },
+   "2-hop": {
+    "n": 6,
+    "intent": 0.833,
+    "exact": 0.0,
+    "f1": 0.301
+   },
+   "3-hop": {
+    "n": 3,
+    "intent": 1.0,
+    "exact": 0.0,
+    "f1": 0.317
+   },
+   "đường đi": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 4,
+    "intent": 0.75,
+    "exact": 0.75,
+    "f1": 0.75
+   },
+   "ngoài phạm vi": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   }
+  },
+  "llm": {
+   "all": {
+    "n": 34,
+    "intent": 0.971,
+    "exact": 0.882,
+    "f1": 0.898
+   },
+   "1-hop": {
+    "n": 10,
+    "intent": 1.0,
+    "exact": 0.9,
+    "f1": 0.9
+   },
+   "2 điều kiện": {
+    "n": 6,
+    "intent": 1.0,
+    "exact": 0.833,
+    "f1": 0.917
+   },
+   "2-hop": {
+    "n": 6,
+    "intent": 0.833,
+    "exact": 0.667,
+    "f1": 0.672
+   },
+   "3-hop": {
+    "n": 3,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "đường đi": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "ngoài phạm vi": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "fallbacks_to_rules": 0
+  }
+ },
+ "rows": [
+  {
+   "id": 101,
+   "kind": "1-hop",
+   "question": "Who has criticised Israel?",
+   "gold_answers": 58,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 102,
+   "kind": "1-hop",
+   "question": "Which countries sanctioned North Korea?",
+   "gold_answers": 4,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 103,
+   "kind": "1-hop",
+   "question": "Which countries does India support?",
+   "gold_answers": 4,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 104,
+   "kind": "1-hop",
+   "question": "Who did Germany send weapons to, which countries?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 105,
+   "kind": "1-hop",
+   "question": "Which countries gave economic aid to Ukraine?",
+   "gold_answers": 23,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 106,
+   "kind": "1-hop",
+   "question": "Which countries has Luong Cuong visited?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 107,
+   "kind": "1-hop",
+   "question": "Who did Sergey Lavrov meet in 2023?",
+   "gold_answers": 11,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 108,
+   "kind": "1-hop",
+   "question": "Which organisations is Vietnam a member of?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 109,
+   "kind": "1-hop",
+   "question": "which countries condemned russia",
+   "gold_answers": 38,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 110,
+   "kind": "1-hop",
+   "question": "Which leaders did Emmanuel Macron phone?",
+   "gold_answers": 24,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 111,
+   "kind": "2 điều kiện",
+   "question": "Which countries sanctioned both Russia and Iran?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 0.5,
+    "exact": false,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 112,
+   "kind": "2 điều kiện",
+   "question": "Who met both Benjamin Netanyahu and Mahmoud Abbas?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 113,
+   "kind": "2 điều kiện",
+   "question": "Which countries supported Ukraine but did not sanction Russia?",
+   "gold_answers": 30,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 114,
+   "kind": "2 điều kiện",
+   "question": "Which BRICS members condemned Israel?",
+   "gold_answers": 8,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 115,
+   "kind": "2 điều kiện",
+   "question": "Which countries received military aid from both the United States and the United Kingdom?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 116,
+   "kind": "2 điều kiện",
+   "question": "Which EU member states upgraded relations with Vietnam?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 117,
+   "kind": "2-hop",
+   "question": "Which countries were sanctioned by the countries that gave military aid to Israel?",
+   "gold_answers": 35,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 118,
+   "kind": "2-hop",
+   "question": "Who did the people who visited Vietnam meet?",
+   "gold_answers": 237,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.23,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 119,
+   "kind": "2-hop",
+   "question": "Which organisations are the countries condemned by Russia members of?",
+   "gold_answers": 33,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.511,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 120,
+   "kind": "2-hop",
+   "question": "Who are the foreign ministers of the G7 countries?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 121,
+   "kind": "2-hop",
+   "question": "Which countries gave military aid to the countries that condemned Russia?",
+   "gold_answers": 32,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.743,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 122,
+   "kind": "2-hop",
+   "question": "Who did the heads of state that Pham Minh Chinh met with phone?",
+   "gold_answers": 122,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.321,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 0.031,
+    "exact": false,
+    "used": "llm",
+    "why": "thiếu hành động PHONE_CALL trong câu hỏi",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_state"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 123,
+   "kind": "3-hop",
+   "question": "Which countries did the heads of state of the countries that sanctioned Iran visit?",
+   "gold_answers": 41,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.17,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_state"
+        },
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 124,
+   "kind": "3-hop",
+   "question": "Who did the prime ministers of the countries that upgraded relations with Vietnam meet?",
+   "gold_answers": 189,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.319,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_government"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 125,
+   "kind": "3-hop",
+   "question": "Which countries did the foreign ministers of NATO member states condemn?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.462,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "foreign_minister"
+        },
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 126,
+   "kind": "đường đi",
+   "question": "Through which intermediaries are Le Minh Hung and Keir Starmer connected?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 127,
+   "kind": "cặp",
+   "question": "What is the relationship between Russia and China?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 128,
+   "kind": "hồ sơ",
+   "question": "Tell me about António Guterres",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 129,
+   "kind": "SNA",
+   "question": "Who are the 10 most important people in the network?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Person"
+    }
+   }
+  },
+  {
+   "id": 130,
+   "kind": "SNA",
+   "question": "Which country sanctioned other countries the most?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   }
+  },
+  {
+   "id": 131,
+   "kind": "SNA",
+   "question": "Who was met the most in 2025?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MET_WITH"
+     ],
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MET_WITH"
+     ],
+     "label": "Person"
+    }
+   }
+  },
+  {
+   "id": 132,
+   "kind": "SNA",
+   "question": "Which countries are in the same group as Iran?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 133,
+   "kind": "ngoài phạm vi",
+   "question": "What is the formula for the area of a circle?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  },
+  {
+   "id": 134,
+   "kind": "ngoài phạm vi",
+   "question": "Recommend a good movie for the weekend",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  }
+ ]
+}

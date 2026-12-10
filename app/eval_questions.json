@@ -1,0 +1,719 @@
+[
+ {
+  "id": 1,
+  "question": "Vladimir Putin đã điện đàm với những ai nhiều nhất?",
+  "kind": "1-hop",
+  "entities": [
+   "Q7747"
+  ],
+  "gold": [
+   "Q22686",
+   "Q1058",
+   "Q3052772",
+   "Q61053",
+   "Q567"
+  ],
+  "gold_names": [
+   "Donald Trump",
+   "Narendra Modi",
+   "Emmanuel Macron",
+   "Olaf Scholz",
+   "Angela Merkel"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q7747'})-[r:PHONE_CALL]-(x) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 2,
+  "question": "Những ai đã trừng phạt Nga?",
+  "kind": "1-hop",
+  "entities": [
+   "Q159"
+  ],
+  "gold": [
+   "Q458",
+   "Q145",
+   "Q17",
+   "Q30",
+   "Q8886"
+  ],
+  "gold_names": [
+   "European Union",
+   "United Kingdom",
+   "Japan",
+   "United States",
+   "European Council"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (x)-[r:SANCTIONED]->(:Entity {id:'Q159'}) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 3,
+  "question": "Những nước nào viện trợ quân sự cho Ukraine?",
+  "kind": "1-hop",
+  "entities": [
+   "Q212"
+  ],
+  "gold": [
+   "Q31",
+   "Q29999",
+   "Q756617",
+   "Q30",
+   "Q183"
+  ],
+  "gold_names": [
+   "Belgium",
+   "Kingdom of the Netherlands",
+   "Kingdom of Denmark",
+   "United States",
+   "Germany"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (x:Country)-[r:MILITARY_AID]->(:Entity {id:'Q212'}) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 4,
+  "question": "Việt Nam đã nâng cấp quan hệ với những nước nào?",
+  "kind": "1-hop",
+  "entities": [
+   "Q881"
+  ],
+  "gold": [
+   "Q30",
+   "Q408",
+   "Q17",
+   "Q869",
+   "Q155"
+  ],
+  "gold_names": [
+   "United States",
+   "Australia",
+   "Japan",
+   "Thailand",
+   "Brazil"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q881'})-[r:UPGRADED_PARTNERSHIP]-(x:Country) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 5,
+  "question": "Phạm Minh Chính đã thăm những nước nào?",
+  "kind": "1-hop",
+  "entities": [
+   "Q10806940"
+  ],
+  "gold": [
+   "Q28",
+   "Q218",
+   "Q408",
+   "Q786",
+   "Q846"
+  ],
+  "gold_names": [
+   "Hungary",
+   "Romania",
+   "Australia",
+   "Dominican Republic",
+   "Qatar"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (p:Person {name:'Phạm Minh Chính'})-[r:VISITED]->(x:Country) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 6,
+  "question": "António Guterres đã lên án những ai?",
+  "kind": "1-hop",
+  "entities": [
+   "Q311440"
+  ],
+  "gold": [
+   "Q38799",
+   "Q22686",
+   "Q794",
+   "Q801",
+   "Q30"
+  ],
+  "gold_names": [
+   "Hamas",
+   "Donald Trump",
+   "Iran",
+   "Israel",
+   "United States"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (p:Person {name:'António Guterres'})-[r:CONDEMNED]->(x) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 7,
+  "question": "Which countries expelled Russian diplomats?",
+  "kind": "1-hop",
+  "entities": [
+   "Q159"
+  ],
+  "gold": [
+   "Q217",
+   "Q219",
+   "Q145",
+   "Q218",
+   "Q30"
+  ],
+  "gold_names": [
+   "Moldova",
+   "Bulgaria",
+   "United Kingdom",
+   "Romania",
+   "United States"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (x:Country)-[r:EXPELLED_DIPLOMAT]->(:Entity {id:'Q159'}) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 8,
+  "question": "Who did Donald Trump meet with most often?",
+  "kind": "1-hop",
+  "entities": [
+   "Q22686"
+  ],
+  "gold": [
+   "Q7934206",
+   "Q43723",
+   "Q57464",
+   "Q269909",
+   "Q57792"
+  ],
+  "gold_names": [
+   "Ahmed al-Sharaa",
+   "Benjamin Netanyahu",
+   "Abdullah II of Jordan",
+   "Andy Burnham",
+   "Mark Rutte"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (p:Person {name:'Donald Trump'})-[r:MET_WITH]-(x) RETURN x.name, r.weight ORDER BY r.weight DESC"
+ },
+ {
+  "id": 9,
+  "question": "Những nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?",
+  "kind": "2-hop",
+  "entities": [
+   "Q159",
+   "Q212"
+  ],
+  "gold": [
+   "Q145",
+   "Q30",
+   "Q16",
+   "Q29999",
+   "Q756617"
+  ],
+  "gold_names": [
+   "United Kingdom",
+   "United States",
+   "Canada",
+   "Kingdom of the Netherlands",
+   "Kingdom of Denmark"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[s:SANCTIONED]->(:Entity {id:'Q159'}), (c)-[m:MILITARY_AID]->(:Entity {id:'Q212'}) RETURN c.name"
+ },
+ {
+  "id": 10,
+  "question": "Israel và Các Tiểu vương quốc Ả Rập Thống nhất cùng tham gia những hiệp định nào?",
+  "kind": "2-hop",
+  "entities": [
+   "Q801",
+   "Q878"
+  ],
+  "gold": [
+   "agr:abraham-accords",
+   "agr:normalisation-deal"
+  ],
+  "gold_names": [
+   "Abraham Accords",
+   "normalisation deal"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q801'})-[:PARTY_TO]->(g:Agreement)<-[:PARTY_TO]-(:Entity {id:'Q878'}) RETURN g.name"
+ },
+ {
+  "id": 11,
+  "question": "Những ai đã điện đàm với cả Vladimir Putin và Donald Trump?",
+  "kind": "2-hop",
+  "entities": [
+   "Q7747",
+   "Q22686"
+  ],
+  "gold": [
+   "Q3052772",
+   "Q1058",
+   "Q43723",
+   "Q10831196",
+   "Q15031"
+  ],
+  "gold_names": [
+   "Emmanuel Macron",
+   "Narendra Modi",
+   "Benjamin Netanyahu",
+   "Tô Lâm",
+   "Xi Jinping"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q7747'})-[:PHONE_CALL]-(x)-[:PHONE_CALL]-(:Person {name:'Donald Trump'}) RETURN DISTINCT x.name"
+ },
+ {
+  "id": 12,
+  "question": "Những nhà lãnh đạo nào đã hội đàm với cả Tô Lâm và Tập Cận Bình?",
+  "kind": "2-hop",
+  "entities": [
+   "Q10831196",
+   "Q15031"
+  ],
+  "gold": [
+   "Q7747",
+   "Q6279",
+   "Q57788",
+   "Q60772",
+   "Q3052772"
+  ],
+  "gold_names": [
+   "Vladimir Putin",
+   "Joe Biden",
+   "Hun Sen",
+   "Ursula von der Leyen",
+   "Emmanuel Macron"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q10831196'})-[:MET_WITH]-(x)-[:MET_WITH]-(:Person {name:'Xi Jinping'}) RETURN DISTINCT x.name"
+ },
+ {
+  "id": 13,
+  "question": "Việt Nam đã nâng cấp quan hệ với những nước nào trong ASEAN?",
+  "kind": "2-hop",
+  "entities": [
+   "Q881",
+   "Q7768"
+  ],
+  "gold": [
+   "Q408",
+   "Q869",
+   "Q334",
+   "Q928",
+   "Q252"
+  ],
+  "gold_names": [
+   "Australia",
+   "Thailand",
+   "Singapore",
+   "Philippines",
+   "Indonesia"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q881'})-[r:UPGRADED_PARTNERSHIP]-(c:Country)-[:MEMBER_OF]->(:Entity {id:'Q7768'}) RETURN c.name"
+ },
+ {
+  "id": 14,
+  "question": "Những thành viên NATO nào đã trừng phạt Nga?",
+  "kind": "2-hop",
+  "entities": [
+   "Q7184",
+   "Q159"
+  ],
+  "gold": [
+   "Q145",
+   "Q30",
+   "Q16",
+   "Q222",
+   "Q211"
+  ],
+  "gold_names": [
+   "United Kingdom",
+   "United States",
+   "Canada",
+   "Albania",
+   "Latvia"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[:MEMBER_OF]->(:Organization {name:'NATO'}), (c)-[r:SANCTIONED]->(:Entity {id:'Q159'}) RETURN c.name"
+ },
+ {
+  "id": 15,
+  "question": "Lãnh đạo của các nước thành viên ASEAN đã hội đàm với Tô Lâm là ai?",
+  "kind": "3-hop",
+  "entities": [
+   "Q7768",
+   "Q10831196"
+  ],
+  "gold": [
+   "Q57788",
+   "Q983752",
+   "Q6504758",
+   "Q299574",
+   "Q983324"
+  ],
+  "gold_names": [
+   "Hun Sen",
+   "Tharman Shanmugaratnam",
+   "Lawrence Wong",
+   "Anwar Ibrahim",
+   "Bongbong Marcos"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[:MEMBER_OF]->(:Entity {id:'Q7768'}), (p:Person)-[:LEADER_OF]->(c), (p)-[:MET_WITH]-(:Entity {id:'Q10831196'}) RETURN p.name, c.name"
+ },
+ {
+  "id": 16,
+  "question": "Lãnh đạo các nước G7 nào đã điện đàm với Vladimir Putin?",
+  "kind": "3-hop",
+  "entities": [
+   "Q1764511",
+   "Q7747"
+  ],
+  "gold": [
+   "Q22686",
+   "Q3052772",
+   "Q61053",
+   "Q567",
+   "Q180589"
+  ],
+  "gold_names": [
+   "Donald Trump",
+   "Emmanuel Macron",
+   "Olaf Scholz",
+   "Angela Merkel",
+   "Boris Johnson"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[:MEMBER_OF]->(:Organization {name:'G7'}), (p:Person)-[:LEADER_OF]->(c), (p)-[:PHONE_CALL]-(:Entity {id:'Q7747'}) RETURN p.name, c.name"
+ },
+ {
+  "id": 17,
+  "question": "Lãnh đạo của những nước viện trợ quân sự cho Ukraine đã gặp Zelenskyy là ai?",
+  "kind": "3-hop",
+  "entities": [
+   "Q212",
+   "Q3874799"
+  ],
+  "gold": [
+   "Q451791",
+   "Q61053",
+   "Q3052772",
+   "Q57665",
+   "Q552751"
+  ],
+  "gold_names": [
+   "Giorgia Meloni",
+   "Olaf Scholz",
+   "Emmanuel Macron",
+   "Jens Stoltenberg",
+   "Kyriakos Mitsotakis"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[:MILITARY_AID]->(:Entity {id:'Q212'}), (p:Person)-[:LEADER_OF]->(c), (p)-[:MET_WITH]-(:Entity {id:'Q3874799'}) RETURN DISTINCT p.name"
+ },
+ {
+  "id": 18,
+  "question": "Những nước thành viên EU nào đã ký kết thỏa thuận với Việt Nam?",
+  "kind": "2-hop",
+  "entities": [
+   "Q458",
+   "Q881"
+  ],
+  "gold": [
+   "Q219",
+   "Q33",
+   "Q142",
+   "Q28",
+   "Q27"
+  ],
+  "gold_names": [
+   "Bulgaria",
+   "Finland",
+   "France",
+   "Hungary",
+   "Ireland"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[:MEMBER_OF]->(:Entity {name:'European Union'}), (c)-[:SIGNED_AGREEMENT]-(:Entity {id:'Q881'}) RETURN c.name"
+ },
+ {
+  "id": 19,
+  "question": "Vladimir Putin và Tập Cận Bình cùng dự những sự kiện nào?",
+  "kind": "2-hop",
+  "entities": [
+   "Q7747",
+   "Q15031"
+  ],
+  "gold": [
+   "evt:apec-summit",
+   "evt:brics-summit",
+   "evt:beijing-winter-olympics-2022",
+   "evt:shanghai-cooperation-organisation-summit",
+   "evt:g20-summit"
+  ],
+  "gold_names": [
+   "APEC Summit",
+   "BRICS+ Summit",
+   "Beijing Winter Olympics 2022",
+   "Shanghai Cooperation Organisation Summit",
+   "G20 Summit"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {id:'Q7747'})-[:ATTENDED]->(e:Event)<-[:ATTENDED]-(:Person {name:'Xi Jinping'}) RETURN e.name"
+ },
+ {
+  "id": 20,
+  "question": "Từ năm 2025, Mỹ (kể cả lãnh đạo Mỹ) đã trừng phạt những ai?",
+  "kind": "3-hop",
+  "entities": [
+   "Q30"
+  ],
+  "gold": [
+   "Q41053",
+   "Q38799",
+   "Q794",
+   "Q47488",
+   "Q159"
+  ],
+  "gold_names": [
+   "Hezbollah",
+   "Hamas",
+   "Iran",
+   "International Criminal Court",
+   "Russia"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (a)-[:LEADER_OF*0..1]->(:Entity {id:'Q30'}) MATCH (a)-[r:SANCTIONED]->(t) WHERE r.last_date >= '2025' RETURN t.name, sum(r.weight)"
+ },
+ {
+  "id": 21,
+  "question": "Phạm Minh Chính và Justin Trudeau được kết nối với nhau qua những ai?",
+  "kind": "path(2 bước)",
+  "entities": [
+   "Q10806940",
+   "Q3099714"
+  ],
+  "gold": [
+   "Q159",
+   "Q22686",
+   "Q3874799",
+   "Q3052772",
+   "Q668",
+   "Q15031",
+   "Q1058"
+  ],
+  "gold_names": [
+   "Russia",
+   "Donald Trump",
+   "Volodymyr Zelenskyy",
+   "Emmanuel Macron",
+   "India",
+   "Xi Jinping",
+   "Narendra Modi"
+  ],
+  "metric": "any",
+  "gold_cypher": "MATCH p = allShortestPaths((a:Person {name:'Phạm Minh Chính'})-[*..5]-(b:Person {name:'Justin Trudeau'})) WHERE none(r IN relationships(p) WHERE type(r)='MEMBER_OF') RETURN [n IN nodes(p) | n.name]"
+ },
+ {
+  "id": 22,
+  "question": "Hun Sen và Joe Biden được kết nối với nhau qua những ai?",
+  "kind": "path(2 bước)",
+  "entities": [
+   "Q57788",
+   "Q6279"
+  ],
+  "gold": [
+   "Q30",
+   "Q408",
+   "Q10831196",
+   "Q17",
+   "Q15031",
+   "Q2595973"
+  ],
+  "gold_names": [
+   "United States",
+   "Australia",
+   "Tô Lâm",
+   "Japan",
+   "Xi Jinping",
+   "Vương Đình Huệ"
+  ],
+  "metric": "any",
+  "gold_cypher": "MATCH p = allShortestPaths((a:Person {name:'Hun Sen'})-[*..5]-(b:Person {name:'Joe Biden'})) WHERE none(r IN relationships(p) WHERE type(r)='MEMBER_OF') RETURN [n IN nodes(p) | n.name]"
+ },
+ {
+  "id": 23,
+  "question": "Kim Jong-un và Anthony Albanese được kết nối với nhau qua những ai?",
+  "kind": "path(2 bước)",
+  "entities": [
+   "Q56226",
+   "Q335697"
+  ],
+  "gold": [
+   "Q30",
+   "Q22686"
+  ],
+  "gold_names": [
+   "United States",
+   "Donald Trump"
+  ],
+  "metric": "any",
+  "gold_cypher": "MATCH p = allShortestPaths((a:Person {name:'Kim Jong-un'})-[*..5]-(b:Person {name:'Anthony Albanese'})) WHERE none(r IN relationships(p) WHERE type(r)='MEMBER_OF') RETURN [n IN nodes(p) | n.name]"
+ },
+ {
+  "id": 24,
+  "question": "Lương Cường và Javier Milei được kết nối với nhau qua những ai?",
+  "kind": "path(2 bước)",
+  "entities": [
+   "Q18459548",
+   "Q52395487"
+  ],
+  "gold": [
+   "Q22686"
+  ],
+  "gold_names": [
+   "Donald Trump"
+  ],
+  "metric": "any",
+  "gold_cypher": "MATCH p = allShortestPaths((a:Person {name:'Lương Cường'})-[*..5]-(b:Person {name:'Javier Milei'})) WHERE none(r IN relationships(p) WHERE type(r)='MEMBER_OF') RETURN [n IN nodes(p) | n.name]"
+ },
+ {
+  "id": 25,
+  "question": "Quốc gia nào bị lên án, chỉ trích nhiều nhất?",
+  "kind": "aggregate",
+  "entities": [],
+  "gold": [
+   "Q801",
+   "Q159",
+   "Q30"
+  ],
+  "gold_names": [
+   "Israel",
+   "Russia",
+   "United States"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH ()-[r:CONDEMNED]->(c:Country) RETURN c.name, sum(r.weight) AS m ORDER BY m DESC LIMIT 3"
+ },
+ {
+  "id": 26,
+  "question": "Nhà lãnh đạo nào có nhiều cuộc điện đàm nhất?",
+  "kind": "aggregate",
+  "entities": [],
+  "gold": [
+   "Q22686",
+   "Q7747",
+   "Q3874799"
+  ],
+  "gold_names": [
+   "Donald Trump",
+   "Vladimir Putin",
+   "Volodymyr Zelenskyy"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (p:Person)-[r:PHONE_CALL]-() RETURN p.name, sum(r.weight) AS m ORDER BY m DESC LIMIT 3"
+ },
+ {
+  "id": 27,
+  "question": "Tổ chức quốc tế nào trừng phạt nhiều quốc gia nhất?",
+  "kind": "aggregate",
+  "entities": [],
+  "gold": [
+   "Q458",
+   "Q1065",
+   "Q7785"
+  ],
+  "gold_names": [
+   "European Union",
+   "United Nations",
+   "Commonwealth of Nations"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (o:Organization)-[r:SANCTIONED]->(c:Country) RETURN o.name, count(DISTINCT c) AS n ORDER BY n DESC LIMIT 3"
+ },
+ {
+  "id": 28,
+  "question": "Which countries give the most military aid overall?",
+  "kind": "aggregate",
+  "entities": [],
+  "gold": [
+   "Q30",
+   "Q145",
+   "Q794"
+  ],
+  "gold_names": [
+   "United States",
+   "United Kingdom",
+   "Iran"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (c:Country)-[r:MILITARY_AID]->() RETURN c.name, sum(r.weight) AS m ORDER BY m DESC LIMIT 3"
+ },
+ {
+  "id": 29,
+  "question": "Từ năm 2025, những ai đã trừng phạt Nga?",
+  "kind": "temporal",
+  "entities": [
+   "Q159"
+  ],
+  "gold": [
+   "Q458",
+   "Q145",
+   "Q30",
+   "Q8886",
+   "Q8880"
+  ],
+  "gold_names": [
+   "European Union",
+   "United Kingdom",
+   "United States",
+   "European Council",
+   "European Commission"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (x)-[r:SANCTIONED]->(:Entity {id:'Q159'}) WHERE r.last_date >= '2025' RETURN x.name"
+ },
+ {
+  "id": 30,
+  "question": "Từ năm 2025, những nhà lãnh đạo nào đã thăm Việt Nam?",
+  "kind": "temporal",
+  "entities": [
+   "Q881"
+  ],
+  "gold": [
+   "Q1369810",
+   "Q610788",
+   "Q104914585",
+   "Q1705028",
+   "Q15031"
+  ],
+  "gold_names": [
+   "Esteban Lazo Hernández",
+   "António Costa",
+   "Sonexay Siphandone",
+   "Sanae Takaichi",
+   "Xi Jinping"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (p:Person)-[r:VISITED]->(:Entity {id:'Q881'}) WHERE r.last_date >= '2025' RETURN p.name"
+ },
+ {
+  "id": 31,
+  "question": "Since 2025, who has Iran condemned?",
+  "kind": "temporal",
+  "entities": [
+   "Q794"
+  ],
+  "gold": [
+   "Q30",
+   "Q878",
+   "Q1065"
+  ],
+  "gold_names": [
+   "United States",
+   "United Arab Emirates",
+   "United Nations"
+  ],
+  "metric": "recall",
+  "gold_cypher": "MATCH (:Entity {name:'Iran'})-[r:CONDEMNED]->(x) WHERE r.last_date >= '2025' RETURN x.name"
+ }
+]

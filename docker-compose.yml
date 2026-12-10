@@ -20,3 +20,28 @@ services:
       - ./neo4j/logs:/logs
       - ./neo4j/plugins:/plugins
       - ./data/graph:/import   # nodes.csv / edges.csv -> LOAD CSV 'file:///...'
+
+  # Language model (<= 9B parameters) for the chatbot. First use:
+  #   docker compose --profile chatbot up -d
+  #   docker exec ollama-diplomacy ollama pull qwen3.5:4b
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-diplomacy
+    profiles: [chatbot]   # not started by a plain "docker compose up -d"
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+    volumes:
+      - ollama:/root/.ollama
+    # NVIDIA GPU; without one, remove this block and the model runs on the CPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  ollama:

@@ -1,0 +1,40 @@
+# Demo questions, recorded by src/webapp/record_demo.py and replayed by server.py --demo.
+# The sample questions of the home page:
+Nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?
+Những nước thành viên NATO nào đã lên án Israel?
+Nước thành viên G7 nào đã nâng cấp quan hệ với Việt Nam?
+Lãnh đạo các nước ASEAN đã đến thăm những nước nào?
+Quan hệ giữa Việt Nam và Hàn Quốc ra sao?
+Nga và Trung Quốc có quan hệ như thế nào?
+Tổng thống Mỹ đã điện đàm với những ai trong năm 2025?
+Ai là cầu nối quan trọng nhất?
+Nước nào bị trừng phạt nhiều nhất?
+# Quick questions of the portrait of Việt Nam:
+Những nguyên thủ nào đã đến thăm Việt Nam?
+Việt Nam đã nâng cấp quan hệ với những nước nào?
+Việt Nam đã ký kết với những nước nào?
+# Demo set 2 (one question per kind the chatbot handles), checked on the graph on 2026-12-10:
+# 1 hop, title instead of a name, time filter
+Những nước nào đã trừng phạt Triều Tiên?
+Tổng thống Pháp đã đến thăm những nước nào?
+Tập Cận Bình đã gặp những ai trong năm 2025?
+# two conditions, negation
+Thành viên EU nào đã viện trợ quân sự cho Ukraine trong năm 2024?
+Nước nào đã ký kết với Nhật Bản nhưng chưa từng lên án Trung Quốc?
+# 3 hops
+Nguyên thủ các nước trừng phạt Iran đã đến thăm những nước nào?
+Bộ trưởng Ngoại giao của các nước thành viên ASEAN đã gặp những ai?
+# path, pair, profile, community
+Lương Cường nối với Keir Starmer qua những ai?
+Giữa Mỹ và Trung Quốc có những hoạt động gì?
+Quan hệ giữa Israel và Iran ra sao?
+Antonio Guterres là ai?
+Hàn Quốc thuộc nhóm nào trong mạng?
+# network ranking
+Quốc gia nào có ảnh hưởng lớn nhất trong mạng?
+Ai đi thăm nước ngoài nhiều nhất?
+Nước nào lên án nước khác nhiều nhất?
+# English, out of scope
+Which countries have sanctioned Russia?
+Who has visited Vietnam?
+Giá vàng hôm nay bao nhiêu?

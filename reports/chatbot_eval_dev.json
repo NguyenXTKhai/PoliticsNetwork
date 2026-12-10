@@ -1,0 +1,3168 @@
+{
+ "model": "qwen3.5:4b",
+ "questions": 56,
+ "entity_linking_accuracy": 1.0,
+ "date_accuracy": 1.0,
+ "systems": {
+  "rules": {
+   "all": {
+    "n": 56,
+    "intent": 0.982,
+    "exact": 0.696,
+    "f1": 0.743
+   },
+   "1-hop": {
+    "n": 15,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "2 điều kiện": {
+    "n": 10,
+    "intent": 1.0,
+    "exact": 0.7,
+    "f1": 0.775
+   },
+   "2-hop": {
+    "n": 9,
+    "intent": 1.0,
+    "exact": 0.0,
+    "f1": 0.154
+   },
+   "3-hop": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 0.0,
+    "f1": 0.116
+   },
+   "đường đi": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 8,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "ngoài phạm vi": {
+    "n": 4,
+    "intent": 0.75,
+    "exact": 0.75,
+    "f1": 0.75
+   }
+  },
+  "llm": {
+   "all": {
+    "n": 56,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "1-hop": {
+    "n": 15,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "2 điều kiện": {
+    "n": 10,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "2-hop": {
+    "n": 9,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "3-hop": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "đường đi": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 8,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "ngoài phạm vi": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "fallbacks_to_rules": 1
+  }
+ },
+ "rows": [
+  {
+   "id": 1,
+   "kind": "1-hop",
+   "question": "Những quốc gia nào đã trừng phạt Iran?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 2,
+   "kind": "1-hop",
+   "question": "Nga đã lên án những nước nào?",
+   "gold_answers": 19,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 3,
+   "kind": "1-hop",
+   "question": "Nước nào viện trợ quân sự cho Israel?",
+   "gold_answers": 2,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 4,
+   "kind": "1-hop",
+   "question": "Phạm Minh Chính đã đến thăm những nước nào trong năm 2024?",
+   "gold_answers": 13,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 5,
+   "kind": "1-hop",
+   "question": "Tô Lâm đã điện đàm với những ai?",
+   "gold_answers": 12,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 6,
+   "kind": "1-hop",
+   "question": "Việt Nam đã nâng cấp quan hệ với nước nào từ năm 2025?",
+   "gold_answers": 32,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "1-hop",
+   "question": "Ai đã tới thăm Việt Nam năm 2023?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "1-hop",
+   "question": "Antony Blinken từng gặp những ai?",
+   "gold_answers": 50,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "1-hop",
+   "question": "Nước nào đã trục xuất nhà ngoại giao Nga?",
+   "gold_answers": 9,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "EXPELLED_DIPLOMAT"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "EXPELLED_DIPLOMAT"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 10,
+   "kind": "1-hop",
+   "question": "Những ai tham dự World Economic Forum?",
+   "gold_answers": 11,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ATTENDED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ATTENDED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "kind": "1-hop",
+   "question": "Các nước thành viên của BRICS gồm những nước nào?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 12,
+   "kind": "1-hop",
+   "question": "Thủ tướng Nhật Bản hiện nay là ai?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "1-hop",
+   "question": "mỹ viện trợ kinh tế cho nước nào",
+   "gold_answers": 30,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 14,
+   "kind": "1-hop",
+   "question": "trung quoc da ky ket voi nuoc nao",
+   "gold_answers": 24,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 15,
+   "kind": "1-hop",
+   "question": "Which countries supported Ukraine in 2022?",
+   "gold_answers": 17,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 16,
+   "kind": "2 điều kiện",
+   "question": "Nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?",
+   "gold_answers": 17,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 17,
+   "kind": "2 điều kiện",
+   "question": "Ai đã gặp cả Putin và Zelensky?",
+   "gold_answers": 14,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 18,
+   "kind": "2 điều kiện",
+   "question": "Ai từng điện đàm với cả Donald Trump và Tập Cận Bình?",
+   "gold_answers": 5,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 19,
+   "kind": "2 điều kiện",
+   "question": "Quốc gia nào lên án cả Israel lẫn Hamas?",
+   "gold_answers": 15,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 20,
+   "kind": "2 điều kiện",
+   "question": "Nước nào vừa ký kết với Việt Nam vừa nâng cấp quan hệ với Việt Nam?",
+   "gold_answers": 25,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.746,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 21,
+   "kind": "2 điều kiện",
+   "question": "Thành viên ASEAN nào chưa từng ký thỏa thuận với Mỹ?",
+   "gold_answers": 7,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 22,
+   "kind": "2 điều kiện",
+   "question": "Nước NATO nào không trừng phạt Nga?",
+   "gold_answers": 16,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 23,
+   "kind": "2 điều kiện",
+   "question": "Nước thành viên G7 nào đã lên án Israel?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 24,
+   "kind": "2 điều kiện",
+   "question": "Ai đã gặp Tô Lâm nhưng chưa gặp Phạm Minh Chính?",
+   "gold_answers": 55,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 25,
+   "kind": "2 điều kiện",
+   "question": "Nước nào bị cả Mỹ và EU trừng phạt?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 26,
+   "kind": "2-hop",
+   "question": "Những người Tô Lâm đã gặp từng lên án nước nào?",
+   "gold_answers": 25,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.39,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 27,
+   "kind": "2-hop",
+   "question": "Các nước ASEAN đã nâng cấp quan hệ với những nước nào?",
+   "gold_answers": 43,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.208,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 28,
+   "kind": "2-hop",
+   "question": "Ai đang lãnh đạo chính phủ của các nước thuộc G7?",
+   "gold_answers": 7,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_government"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 29,
+   "kind": "2-hop",
+   "question": "Các nước trừng phạt Nga đã viện trợ kinh tế cho nước nào?",
+   "gold_answers": 42,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.061,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 30,
+   "kind": "2-hop",
+   "question": "Những nước bị Mỹ trừng phạt đã ký kết với nước nào?",
+   "gold_answers": 79,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.073,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 31,
+   "kind": "2-hop",
+   "question": "Những người từng điện đàm với Zelensky đã đến thăm nước nào?",
+   "gold_answers": 67,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.442,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 32,
+   "kind": "2-hop",
+   "question": "Ai đã gặp những người mà Kim Jong Un từng gặp?",
+   "gold_answers": 173,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.077,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 33,
+   "kind": "2-hop",
+   "question": "Các nước thành viên Shanghai Cooperation Organisation đã lên án nước nào?",
+   "gold_answers": 22,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.133,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 34,
+   "kind": "2-hop",
+   "question": "Những nước mà Việt Nam ký kết cùng là thành viên của tổ chức nào?",
+   "gold_answers": 51,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SIGNED_AGREEMENT"
+         ],
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 35,
+   "kind": "3-hop",
+   "question": "Nguyên thủ của các nước lên án Israel đã gặp ai?",
+   "gold_answers": 218,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_state"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 36,
+   "kind": "3-hop",
+   "question": "Thủ tướng các nước thành viên ASEAN đã thăm nước nào?",
+   "gold_answers": 31,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.465,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_government"
+        },
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 37,
+   "kind": "3-hop",
+   "question": "Ngoại trưởng của các nước viện trợ quân sự cho Ukraine đã gặp những ai?",
+   "gold_answers": 135,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "foreign_minister"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 38,
+   "kind": "3-hop",
+   "question": "Nguyên thủ các nước BRICS đã điện đàm với ai?",
+   "gold_answers": 65,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_state"
+        },
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 39,
+   "kind": "đường đi",
+   "question": "Võ Văn Thưởng kết nối với Benjamin Netanyahu qua những ai?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 40,
+   "kind": "đường đi",
+   "question": "Từ Phạm Minh Chính đến Nicolás Maduro phải đi qua ai trong mạng?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 41,
+   "kind": "cặp",
+   "question": "Quan hệ giữa Việt Nam và Hàn Quốc ra sao?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 42,
+   "kind": "cặp",
+   "question": "Trump và Kim Jong Un có những tương tác gì?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   }
+  },
+  {
+   "id": 43,
+   "kind": "hồ sơ",
+   "question": "Ursula von der Leyen là ai?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 44,
+   "kind": "hồ sơ",
+   "question": "Cho tôi thông tin về vai trò của Qatar trong mạng",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 45,
+   "kind": "SNA",
+   "question": "Quốc gia nào có ảnh hưởng lớn nhất trong mạng?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Country"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Country"
+    }
+   }
+  },
+  {
+   "id": 46,
+   "kind": "SNA",
+   "question": "Ai đóng vai trò cầu nối quan trọng nhất?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "betweenness",
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "betweenness",
+     "label": "Person"
+    }
+   }
+  },
+  {
+   "id": 47,
+   "kind": "SNA",
+   "question": "Tổ chức nào có nhiều kết nối nhất?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "degree",
+     "label": "Organization"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "degree",
+     "label": "Organization"
+    }
+   }
+  },
+  {
+   "id": 48,
+   "kind": "SNA",
+   "question": "Nước nào bị trừng phạt nhiều nhất?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "in",
+     "label": "Country"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "in",
+     "label": "Country"
+    }
+   }
+  },
+  {
+   "id": 49,
+   "kind": "SNA",
+   "question": "Nước nào viện trợ quân sự nhiều nhất từ năm 2022?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MILITARY_AID"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MILITARY_AID"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   }
+  },
+  {
+   "id": 50,
+   "kind": "SNA",
+   "question": "Ai đi thăm nước ngoài nhiều nhất năm 2024?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "VISITED"
+     ],
+     "rank_dir": "out",
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "thiếu hành động VISITED trong câu hỏi",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "VISITED"
+     ],
+     "rank_dir": "out",
+     "label": "Person"
+    }
+   }
+  },
+  {
+   "id": 51,
+   "kind": "SNA",
+   "question": "Việt Nam nằm trong cộng đồng nào?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 52,
+   "kind": "SNA",
+   "question": "Ukraine cùng cộng đồng với những ai?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   }
+  },
+  {
+   "id": 53,
+   "kind": "ngoài phạm vi",
+   "question": "Thời tiết Hà Nội hôm nay thế nào?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  },
+  {
+   "id": 54,
+   "kind": "ngoài phạm vi",
+   "question": "Viết cho tôi một bài thơ về mùa thu",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  },
+  {
+   "id": 55,
+   "kind": "ngoài phạm vi",
+   "question": "Giá vàng hôm nay bao nhiêu?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  },
+  {
+   "id": 56,
+   "kind": "ngoài phạm vi",
+   "question": "Cách nấu phở bò?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   }
+  }
+ ]
+}

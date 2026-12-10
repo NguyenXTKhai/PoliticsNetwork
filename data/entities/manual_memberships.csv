@@ -1,0 +1,48 @@
+org_name,country_name,org,country,action
+European Union,Kingdom of Denmark,Q458,Q756617,add
+European Union,Kingdom of the Netherlands,Q458,Q29999,add
+NATO,Kingdom of the Netherlands,Q7184,Q29999,add
+ASEAN,Australia,Q7768,Q408,remove
+The Quad,Australia,Q7268405,Q408,add
+The Quad,India,Q7268405,Q668,add
+The Quad,Japan,Q7268405,Q17,add
+The Quad,United States,Q7268405,Q30,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Australia,Q48852287,Q408,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Brunei,Q48852287,Q921,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Canada,Q48852287,Q16,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Chile,Q48852287,Q298,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Japan,Q48852287,Q17,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Malaysia,Q48852287,Q833,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Mexico,Q48852287,Q96,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,New Zealand,Q48852287,Q664,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Peru,Q48852287,Q419,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Singapore,Q48852287,Q334,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,United Kingdom,Q48852287,Q145,add
+Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Vietnam,Q48852287,Q881,add
+Regional Comprehensive Economic Partnership,Australia,Q11523819,Q408,add
+Regional Comprehensive Economic Partnership,Brunei,Q11523819,Q921,add
+Regional Comprehensive Economic Partnership,Cambodia,Q11523819,Q424,add
+Regional Comprehensive Economic Partnership,Indonesia,Q11523819,Q252,add
+Regional Comprehensive Economic Partnership,Japan,Q11523819,Q17,add
+Regional Comprehensive Economic Partnership,Laos,Q11523819,Q819,add
+Regional Comprehensive Economic Partnership,Malaysia,Q11523819,Q833,add
+Regional Comprehensive Economic Partnership,Myanmar,Q11523819,Q836,add
+Regional Comprehensive Economic Partnership,New Zealand,Q11523819,Q664,add
+Regional Comprehensive Economic Partnership,People's Republic of China,Q11523819,Q148,add
+Regional Comprehensive Economic Partnership,Philippines,Q11523819,Q928,add
+Regional Comprehensive Economic Partnership,Singapore,Q11523819,Q334,add
+Regional Comprehensive Economic Partnership,South Korea,Q11523819,Q884,add
+Regional Comprehensive Economic Partnership,Thailand,Q11523819,Q869,add
+Regional Comprehensive Economic Partnership,Vietnam,Q11523819,Q881,add
+Cooperation Council for the Arab States of the Persian Gulf,Kuwait,Q217172,Q817,add
+Cooperation Council for the Arab States of the Persian Gulf,Qatar,Q217172,Q846,add
+Cooperation Council for the Arab States of the Persian Gulf,United Arab Emirates,Q217172,Q878,add
+Shanghai Cooperation Organisation,Belarus,Q485207,Q184,add
+Shanghai Cooperation Organisation,Iran,Q485207,Q794,add
+Organization of the Petroleum Exporting Countries,Angola,Q7795,Q916,remove
+World Health Organization,Kingdom of the Netherlands,Q7817,Q29999,add
+UNESCO,Kingdom of the Netherlands,Q7809,Q29999,add
+International Telecommunication Union,Kingdom of the Netherlands,Q376150,Q29999,add
+Organization for Security and Co-operation in Europe,Kingdom of the Netherlands,Q81299,Q29999,add
+Council of Europe,Kingdom of the Netherlands,Q8908,Q29999,add
+Organization for Economic Cooperation and Development,Kingdom of the Netherlands,Q41550,Q29999,add

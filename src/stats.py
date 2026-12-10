@@ -49,6 +49,32 @@ def hbar(items: list[tuple[str, float]], title: str, xlabel: str, fname: str, fm
     plt.close(fig)
 
 
+def diplomatic_digraph(edges: list[dict], lang: str | None = None) -> nx.DiGraph:
+    """Directed graph of the 11 diplomatic relation types, weight = supporting sentences.
+
+    Symmetric relations (MET_WITH, PHONE_CALL, ...) are stored once, ordered by QID, so they are added in BOTH
+    directions here; otherwise PageRank would flow towards whichever endpoint has the larger QID string.
+    lang = "en" / "vi" keeps only the sentences of that language."""
+    D = nx.DiGraph()
+    for e in edges:
+        w = e["langs"].get(lang, 0) if lang else e["weight"]
+        if e["type"] not in DIPLO or not w:
+            continue
+        pairs = [(e["source"], e["target"])] + ([] if e["directed"] else [(e["target"], e["source"])])
+        for s, t in pairs:
+            D.add_edge(s, t, weight=w + (D[s][t]["weight"] if D.has_edge(s, t) else 0))
+    return D
+
+
+def louvain_runs(U: nx.Graph, n: int = 20) -> tuple[list[set], list[list[set]], list[float]]:
+    """(best partition by modularity, all partitions, modularities). Louvain depends on the random node order,
+    so one run is not reliable; stats.py and sna.py both use the best of the same n seeds."""
+    parts = [nx.community.louvain_communities(U, weight="weight", seed=s) for s in range(n)]
+    mods = [nx.community.modularity(U, p, weight="weight") for p in parts]
+    best = sorted(parts[mods.index(max(mods))], key=lambda c: (-len(c), min(c)))
+    return best, parts, mods
+
+
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     nodes = json.loads((GRAPH / "nodes.json").read_text(encoding="utf-8"))
@@ -80,15 +106,14 @@ def main() -> None:
 
     deg = dict(U.degree())
     wdeg = dict(U.degree(weight="weight"))
-    pr = nx.pagerank(nx.DiGraph([(s, t) for s, t, d in G.edges(data=True) if d["type"] in DIPLO]))
+    pr = nx.pagerank(diplomatic_digraph(edges), weight=None)
     btw = nx.betweenness_centrality(giant, k=min(500, giant.number_of_nodes()), seed=42)
-    comms = nx.community.louvain_communities(giant, weight="weight", seed=42)
-    comms = sorted(comms, key=len, reverse=True)
-    modularity = nx.community.modularity(giant, comms, weight="weight")
+    comms, _, mods = louvain_runs(U)
+    modularity = max(mods)
 
     def top(d: dict, k=15) -> list[dict]:
         return [{"id": q, "name": name.get(q, q), "type": label.get(q, ""), "value": round(v, 5)}
-                for q, v in sorted(d.items(), key=lambda x: -x[1])[:k]]
+                for q, v in sorted(d.items(), key=lambda x: (-x[1], x[0]))[:k]]
 
     etype = Counter(e["type"] for e in edges)
     stats = {
@@ -112,7 +137,7 @@ def main() -> None:
         "top_degree": top(deg), "top_weighted_degree": top(wdeg), "top_pagerank": top(pr),
         "top_betweenness": top(btw),
         "top_communities": [{"size": len(c), "members": [name.get(q, q) for q in
-                                                          sorted(c, key=lambda q: -wdeg[q])[:8]]}
+                                                          sorted(c, key=lambda q: (-wdeg[q], q))[:8]]}
                             for c in comms[:8]],
     }
     REP.mkdir(exist_ok=True)

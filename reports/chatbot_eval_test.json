@@ -1,0 +1,2186 @@
+{
+ "model": "qwen3.5:4b",
+ "questions": 34,
+ "entity_linking_accuracy": 0.971,
+ "date_accuracy": 1.0,
+ "systems": {
+  "rules": {
+   "all": {
+    "n": 34,
+    "intent": 0.941,
+    "exact": 0.588,
+    "f1": 0.634
+   },
+   "1-hop": {
+    "n": 10,
+    "intent": 1.0,
+    "exact": 0.8,
+    "f1": 0.8
+   },
+   "2 điều kiện": {
+    "n": 6,
+    "intent": 1.0,
+    "exact": 0.667,
+    "f1": 0.667
+   },
+   "2-hop": {
+    "n": 6,
+    "intent": 0.833,
+    "exact": 0.0,
+    "f1": 0.216
+   },
+   "3-hop": {
+    "n": 3,
+    "intent": 1.0,
+    "exact": 0.0,
+    "f1": 0.089
+   },
+   "đường đi": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "ngoài phạm vi": {
+    "n": 2,
+    "intent": 0.5,
+    "exact": 0.5,
+    "f1": 0.5
+   }
+  },
+  "llm": {
+   "all": {
+    "n": 34,
+    "intent": 1.0,
+    "exact": 0.971,
+    "f1": 0.971
+   },
+   "1-hop": {
+    "n": 10,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "2 điều kiện": {
+    "n": 6,
+    "intent": 1.0,
+    "exact": 0.833,
+    "f1": 0.833
+   },
+   "2-hop": {
+    "n": 6,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "3-hop": {
+    "n": 3,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "đường đi": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "cặp": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "hồ sơ": {
+    "n": 1,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "SNA": {
+    "n": 4,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "ngoài phạm vi": {
+    "n": 2,
+    "intent": 1.0,
+    "exact": 1.0,
+    "f1": 1.0
+   },
+   "fallbacks_to_rules": 2
+  }
+ },
+ "answers_written_by_model": 31,
+ "model_sentences": 51,
+ "uncited_sentences": 3,
+ "rows": [
+  {
+   "id": 101,
+   "kind": "1-hop",
+   "question": "Ai từng chỉ trích Israel?",
+   "gold_answers": 58,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Recep Tayyip Erdoğan [1], Emmanuel Macron [2] và Philippe Lazzarini [3] là những người từng chỉ trích Israel với số lượng tin tức mạnh nhất trong danh sách 58 kết quả. Ngoài ra, Nawaf Salam [4], Mahmoud Abbas [5] và Pedro Sánchez [6] cũng đã lên án các hành động của Israel hoặc Benjamin Netanyahu.",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 102,
+   "kind": "1-hop",
+   "question": "Triều Tiên bị nước nào trừng phạt?",
+   "gold_answers": 4,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Triều Tiên bị Anh, Mỹ, Hàn Quốc và Nhật Bản trừng phạt theo dữ liệu hiện có [1][2][3][4]. Trong đó, Anh là quốc gia thực hiện nhiều lệnh trừng phạt nhất với tổng cộng hai câu tin từ năm 2020 đến tháng 5/2024 [1], trong khi các nước còn lại đều có ít nhất một lần trừng phạt được ghi nhận.",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 103,
+   "kind": "1-hop",
+   "question": "Ấn Độ ủng hộ những nước nào?",
+   "gold_answers": 4,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Ấn Độ hiện đang thể hiện sự ủng hộ đối với Việt Nam [1], Israel [2], Brazil [3] và Nhà nước Palestine [4].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 104,
+   "kind": "1-hop",
+   "question": "Đức gửi vũ khí cho ai, những quốc gia nào?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Đức đã viện trợ quân sự cho Ukraine [1], Hy Lạp [2] và Litva [3]. Trong đó, mức độ hỗ trợ mạnh nhất là đối với Ukraine với 7 câu tin từ tháng 6/2022 đến tháng 6/2024 [1]. Ngoài ra, Đức cũng cung cấp xe tăng bộ binh cho Hy Lạp vào tháng 5/2022 [2] và là nhà cung cấp vũ khí quan trọng cho Litva vào tháng 4/2024 [3].",
+   "sentences": 3,
+   "uncited": 0
+  },
+  {
+   "id": 105,
+   "kind": "1-hop",
+   "question": "Ukraine nhận viện trợ kinh tế từ quốc gia nào?",
+   "gold_answers": 23,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "ECONOMIC_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Ukraine nhận viện trợ kinh tế và nhân đạo chủ yếu từ Mỹ [1], Canada [2] và Na Uy [3]. Các quốc gia khác như Anh [4], Hàn Quốc [5], Đức [6], Nhật Bản [7], Thụy Điển [8], Úc [9] và Bulgaria [10] cũng đã cung cấp hỗ trợ tương tự.",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 106,
+   "kind": "1-hop",
+   "question": "Lương Cường đã sang thăm nước nào?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Lương Cường đã sang thăm Chile [1], Peru [2] và Ai Cập [3].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 107,
+   "kind": "1-hop",
+   "question": "Sergey Lavrov hội đàm với ai trong năm 2023?",
+   "gold_answers": 11,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Trong năm 2023, Sergey Lavrov đã hội đàm với các lãnh đạo quan trọng như Tần Cương [1], Naledi Pandor [2] và Ebrahim Raisi [3]. Ông cũng có cuộc gặp gỡ với Antony Blinken [4], Recep Tayyip Erdoğan [5], Péter Szijjártó [6], Hossein Amir-Abdollahian [7], Kim Jong-un [8], Isaias Afwerki [9] và Ahmed Aboul Gheit [10].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 108,
+   "kind": "1-hop",
+   "question": "Việt Nam là thành viên của những tổ chức nào?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Việt Nam là thành viên của 10 tổ chức quốc tế bao gồm Liên Hợp Quốc, Tổ chức Y tế Thế giới, ASEAN, Diễn đàn Hợp tác Kinh tế châu Á - Thái Bình Dương và các tổ chức liên quan đến thương mại, giáo dục cũng như phát triển [1][2][3][5]. Ngoài ra, Việt Nam còn tham gia Cộng đồng Pháp ngữ, Tổ chức Giáo dục, Khoa học và Văn hóa Liên Hợp Quốc, Ngân hàng Phát triển châu Á, Ngân hàng Tái thiết và Phát triển Quốc tế cùng Liên minh Viễn thông Quốc tế [4][6][8][9][10].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 109,
+   "kind": "1-hop",
+   "question": "nhung nuoc nao len an nga",
+   "gold_answers": 38,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Mỹ, Anh và Ukraine là những quốc gia có số lượng tin tức lên án Nga mạnh nhất với 12, 4 và 3 câu tin tương ứng [1][2][3]. Các lãnh đạo như Volodymyr Zelenskyy, Emmanuel Macron và Friedrich Merz cũng trực tiếp chỉ trích hành động của Nga trong các nhiệm kỳ hiện tại [3][4][5].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 110,
+   "kind": "1-hop",
+   "question": "Which leaders did Emmanuel Macron phone?",
+   "gold_answers": 24,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Emmanuel Macron đã điện đàm với Vladimir Putin [1], Donald Trump [2] và Benjamin Netanyahu [3]. Ông còn có cuộc gọi với Volodymyr Zelenskyy [4], Joe Biden [5], Joseph Aoun [6], Boris Johnson [7], Hassan Rouhani [8], Olaf Scholz [9] và Rishi Sunak [10].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 111,
+   "kind": "2 điều kiện",
+   "question": "Quốc gia nào đã trừng phạt cả Nga và Iran?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Mỹ là quốc gia duy nhất có số lượng tin tức mạnh nhất về việc trừng phạt đồng thời cả Nga và Iran với tổng cộng 16 câu tin [1][2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 112,
+   "kind": "2 điều kiện",
+   "question": "Ai vừa gặp Benjamin Netanyahu vừa gặp Mahmoud Abbas?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Chỉ có Mark Rutte là vừa hội đàm với Benjamin Netanyahu [9] vừa gặp Mahmoud Abbas [10].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 113,
+   "kind": "2 điều kiện",
+   "question": "Nước nào ủng hộ Ukraine nhưng không trừng phạt Nga?",
+   "gold_answers": 30,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SUPPORTED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ],
+       "neg": true
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Theo dữ liệu, Đức, Ý, Pháp, Séc, Ireland, Thổ Nhĩ Kỳ, Tây Ban Nha, Hy Lạp, Papua New Guinea và Quần đảo Solomon là các nước có lãnh đạo ủng hộ Ukraine nhưng không ghi nhận hành động trừng phạt Nga trong hệ thống hiện tại [1][2][3][4][5][6][7][8][9].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 114,
+   "kind": "2 điều kiện",
+   "question": "Thành viên BRICS nào từng lên án Israel?",
+   "gold_answers": 8,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Thành viên BRICS từng lên án Israel bao gồm Nga [2], Iran [4], Trung Quốc [6], Ai Cập [8], các Tiểu vương quốc Ả Rập Thống nhất [10], Brazil [12] và Indonesia [14]. Trong số này, Iran có nhiều dữ kiện nhất với 16 câu tin từ năm 2016 đến nay [4], trong khi Nga, Trung Quốc và Brazil đều có ngoại trưởng từng lên án trực tiếp vào các thời điểm khác nhau [2][6][12].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 115,
+   "kind": "2 điều kiện",
+   "question": "Nước nào được cả Mỹ lẫn Anh viện trợ quân sự?",
+   "gold_answers": 3,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Cả Mỹ và Anh đều viện trợ quân sự cho Ukraine [1], Israel [3][4] và Ả Rập Xê Út [5][6].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 116,
+   "kind": "2 điều kiện",
+   "question": "Những nước EU nào đã nâng cấp quan hệ với Việt Nam?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "kế hoạch không hợp lệ: các mệnh đề phải nối từ E1, E2 tới x và dùng đủ: MEMBER_OF, UPGRADED_PARTNERSHIP",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      },
+      {
+       "start": "E2",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Anh đã nâng cấp quan hệ với EU và Việt Nam, trong đó có sự hợp tác chiến lược toàn diện giữa hai nước [2]. Kết quả cho thấy Anh cũng đang thúc đẩy đối tác chiến lược mới với EU để tăng cường thương mại và an ninh [1].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 117,
+   "kind": "2-hop",
+   "question": "Các nước viện trợ quân sự cho Israel đã trừng phạt nước nào?",
+   "gold_answers": 35,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Nga**, **Iran**, **Myanma**, **Venezuela** và **Belarus**.\nVí dụ: Mỹ viện trợ quân sự cho Israel [1], còn Mỹ trừng phạt Nga [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 118,
+   "kind": "2-hop",
+   "question": "Những người từng thăm Việt Nam đã gặp ai?",
+   "gold_answers": 237,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.23,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "in",
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Tô Lâm**, **Phạm Minh Chính**, **Tập Cận Bình**, **Vladimir Putin** và **Lương Cường**.\nVí dụ: Esteban Lazo Hernández thăm Việt Nam [1], còn Tô Lâm gặp và hội đàm với Esteban Lazo Hernández [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 119,
+   "kind": "2-hop",
+   "question": "Các nước bị Nga lên án là thành viên của tổ chức nào?",
+   "gold_answers": 33,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "out",
+         "to": "Organization"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Liên Hợp Quốc**, **Tổ chức Thương mại Thế giới**, **Ngân hàng Tái thiết và Phát triển Quốc tế**, **Tổ chức Y tế Thế giới** và **Liên minh Viễn thông Quốc tế**.\nVí dụ: Sergey Lavrov lên án và chỉ trích Pháp [1], còn Pháp là thành viên của Liên Hợp Quốc [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 120,
+   "kind": "2-hop",
+   "question": "Ngoại trưởng các nước G7 là những ai?",
+   "gold_answers": 6,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "foreign_minister"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Marco Rubio**, **Toshimitsu Motegi**, **Antonio Tajani**, **Jean-Noël Barrot** và **Ed Miliband**.\nVí dụ: Mỹ là thành viên của G7 [1], còn Marco Rubio giữ chức vụ United States Secretary of State tại Mỹ [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 121,
+   "kind": "2-hop",
+   "question": "Những nước nào viện trợ quân sự cho các nước đã lên án Nga?",
+   "gold_answers": 32,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.743,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "MILITARY_AID"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Mỹ**, **Đức**, **Anh**, **Vương quốc Hà Lan** và **Vương quốc Đan Mạch**.\nVí dụ: Volodymyr Zelenskyy lên án và chỉ trích Nga [1], còn Mỹ viện trợ quân sự cho Ukraine [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 122,
+   "kind": "2-hop",
+   "question": "Những nguyên thủ mà Phạm Minh Chính hội đàm đã điện đàm với ai?",
+   "gold_answers": 122,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.321,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        },
+        {
+         "rels": [
+          "PHONE_CALL"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Vladimir Putin**, **Donald Trump**, **Volodymyr Zelenskyy**, **Tô Lâm** và **Joe Biden**.\nVí dụ: Narendra Modi đã gặp và hội đàm với Phạm Minh Chính [1], còn Narendra Modi cũng đã điện đàm với Vladimir Putin [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 123,
+   "kind": "3-hop",
+   "question": "Nguyên thủ các nước trừng phạt Iran đã đến thăm nước nào?",
+   "gold_answers": 41,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.17,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "SANCTIONED"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_state"
+        },
+        {
+         "rels": [
+          "VISITED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Israel**, **Ba Lan**, **Tây Ban Nha**, **Việt Nam** và **Anh**.\nVí dụ: Mỹ đã trừng phạt Iran [1], còn Donald Trump giữ chức vụ tại Mỹ [2] và từng thăm Israel [3].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 124,
+   "kind": "3-hop",
+   "question": "Thủ tướng các nước từng nâng cấp quan hệ với Việt Nam đã gặp ai?",
+   "gold_answers": 189,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "UPGRADED_PARTNERSHIP"
+         ],
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "head_of_government"
+        },
+        {
+         "rels": [
+          "MET_WITH"
+         ],
+         "to": "Person"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "template (thiếu dữ kiện của chuỗi)",
+   "answer": "Nổi bật nhất là **Volodymyr Zelenskyy**, **Tô Lâm**, **Tập Cận Bình**, **Phạm Minh Chính** và **Joe Biden**.\nVí dụ: Đức nâng cấp quan hệ với Việt Nam (1 câu tin, 2024-01-24) [1]; Olaf Scholz giữ chức vụ tại Đức (Federal Chancellor of Germany; 2021-12-08 đến 2025-05-06) [2]; Volodymyr Zelenskyy gặp, hội đàm với Olaf Scholz (6 câu tin, 2022-02-21 đến 2024-12-02) [3].",
+   "sentences": 0,
+   "uncited": 0
+  },
+  {
+   "id": 125,
+   "kind": "3-hop",
+   "question": "Ngoại trưởng các nước thành viên NATO đã lên án nước nào?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 0.098,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "find",
+     "chains": [
+      {
+       "start": "E1",
+       "hops": [
+        {
+         "rels": [
+          "MEMBER_OF"
+         ],
+         "dir": "in",
+         "to": "Country"
+        },
+        {
+         "rels": [
+          "LEADER_OF"
+         ],
+         "dir": "in",
+         "to": "Person",
+         "role": "foreign_minister"
+        },
+        {
+         "rels": [
+          "CONDEMNED"
+         ],
+         "dir": "out",
+         "to": "Country"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Nổi bật nhất là **Nga**, **Israel**, **Ukraine**, **Hungary** và **Iran**.\nVí dụ: David Cameron giữ chức vụ tại Anh [2], còn Vladimir Putin giữ chức tại Nga [3]. Anh là thành viên của NATO [1].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 126,
+   "kind": "đường đi",
+   "question": "Lê Minh Hưng và Keir Starmer được nối với nhau qua trung gian nào?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "path",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Đường ngắn nhất có 2 bước, mạnh nhất là qua **Narendra Modi**.\nVí dụ: Narendra Modi đã gặp và hội đàm với Lê Minh Hưng [1], còn Narendra Modi cũng đã gặp và hội đàm với Keir Starmer [2].",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 127,
+   "kind": "cặp",
+   "question": "Nga và Trung Quốc có quan hệ như thế nào?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "between",
+     "entities": [
+      "E1",
+      "E2"
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Quan hệ giữa Nga và Trung Quốc đang được nâng cấp mạnh mẽ với sự khẳng định quan hệ Đối tác chiến lược \"không giới hạn\" [6] cùng các tuyên bố ủng hộ lẫn nhau [12]. Hai lãnh đạo Tập Cận Bình và Vladimir Putin đã gặp, hội đàm và ký kết nhiều văn bản quan trọng để làm sâu sắc hợp tác trong kỷ nguyên mới [1][11], đồng thời có các chuyến thăm trực tiếp lẫn điện đàm thường xuyên [7][2]. Các Sergey Lavrov và Vương Nghị cũng duy trì trao đổi tích cực thông qua gặp gỡ trực tiếp hoặc hội đàm [3][4].",
+   "sentences": 3,
+   "uncited": 0
+  },
+  {
+   "id": 128,
+   "kind": "hồ sơ",
+   "question": "Giới thiệu về António Guterres",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "António Guterres hiện giữ chức Tổng thư ký Liên Hợp Quốc từ năm 2017 [1] và đã có nhiều cuộc hội đàm quan trọng với các lãnh đạo Việt Nam như Lương Cường, Tô Lâm và Bùi Thanh Sơn trong những thời gian gần đây [3][5][9]. Ông cũng được Liên minh châu Phi ủng hộ mạnh mẽ dù từng bị Israel Katz lên án chỉ trích về vấn đề Hamas [4][11], đồng thời duy trì các cuộc gặp gỡ với Vladimir Putin và Volodymyr Zelenskyy liên quan đến tình hình Ukraine [6][8][10].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 129,
+   "kind": "SNA",
+   "question": "10 người quan trọng nhất mạng lưới là ai?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "pagerank",
+     "label": "Person"
+    }
+   },
+   "writer": "llm",
+   "answer": "Mạng lưới ngoại giao xác định ba nhân vật có mức ảnh hưởng cao nhất là Volodymyr Zelenskyy, Vladimir Putin và Donald Trump dựa trên chỉ số PageRank. Hai vị trí tiếp theo thuộc về Phạm Minh Chính và Tô Lâm với các giá trị 0.0120 và 0.0117 tương ứng. Danh sách này còn bao gồm Emmanuel Macron, Joe Biden, Ursula von der Leyen, Tập Cận Bình và Antony Blinken ở các hạng mục từ thứ sáu đến thứ mười.",
+   "sentences": 3,
+   "uncited": 3
+  },
+  {
+   "id": 130,
+   "kind": "SNA",
+   "question": "Quốc gia nào đi trừng phạt nước khác nhiều nhất?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "SANCTIONED"
+     ],
+     "rank_dir": "out",
+     "label": "Country"
+    }
+   },
+   "writer": "llm",
+   "answer": "Mỹ là quốc gia đi trừng phạt nước khác nhiều nhất với tổng cộng 165 câu tin [1][2][3]. Anh đứng thứ hai với 54 câu tin [4][5][6], trong khi Canada và Nhật Bản lần lượt xếp hạng ba và bốn với số lượng tin ít hơn [7][8][9].",
+   "sentences": 2,
+   "uncited": 0
+  },
+  {
+   "id": 131,
+   "kind": "SNA",
+   "question": "Ai được gặp nhiều nhất năm 2025?",
+   "gold_answers": 10,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MET_WITH"
+     ],
+     "label": "Person"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "thiếu hành động MET_WITH trong câu hỏi",
+    "plan": {
+     "intent": "rank",
+     "metric": "relation",
+     "rank_rels": [
+      "MET_WITH"
+     ],
+     "label": "Person"
+    }
+   },
+   "writer": "llm",
+   "answer": "Năm 2025, người được gặp nhiều nhất là Donald Trump với tổng cộng 51 lần xuất hiện trong các tin tức [1][2][3], tiếp theo là Phạm Minh Chính với 34 lần và Volodymyr Zelenskyy với 33 lần.",
+   "sentences": 1,
+   "uncited": 0
+  },
+  {
+   "id": 132,
+   "kind": "SNA",
+   "question": "Iran ở cùng nhóm với những nước nào?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "community",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "writer": "llm",
+   "answer": "Iran thuộc cộng đồng ngoại giao số 2 cùng với các thực thể chính như Mỹ, Israel và Ả Rập Xê Út [1]. Trong mạng lưới này, Iran có mối liên hệ chỉ trích qua tin tức từ Hamas, trong khi Mỹ lại ủng hộ Israel [4][5]. Các cuộc gặp gỡ và hội đàm giữa lãnh đạo Israel, Mỹ và các bên liên quan khác cũng diễn ra thường xuyên để thúc đẩy hòa bình [7][8].",
+   "sentences": 3,
+   "uncited": 0
+  },
+  {
+   "id": 133,
+   "kind": "ngoài phạm vi",
+   "question": "Công thức tính diện tích hình tròn là gì?",
+   "gold_answers": 1,
+   "entities_ok": true,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "writer": "template",
+   "answer": "Mình chỉ trả lời về quan hệ ngoại giao giữa các quốc gia, tổ chức và lãnh đạo có trong mạng, dựa trên tin từ The Guardian, VnExpress và Báo Quốc tế.",
+   "sentences": 0,
+   "uncited": 0
+  },
+  {
+   "id": 134,
+   "kind": "ngoài phạm vi",
+   "question": "Gợi ý phim hay cuối tuần",
+   "gold_answers": 1,
+   "entities_ok": false,
+   "dates_ok": true,
+   "rules": {
+    "intent_ok": false,
+    "f1": 0.0,
+    "exact": false,
+    "used": "rules",
+    "why": "",
+    "plan": {
+     "intent": "profile",
+     "entities": [
+      "E1"
+     ]
+    }
+   },
+   "llm": {
+    "intent_ok": true,
+    "f1": 1.0,
+    "exact": true,
+    "used": "llm",
+    "why": "",
+    "plan": {
+     "intent": "none"
+    }
+   },
+   "writer": "template",
+   "answer": "Mình chỉ trả lời về quan hệ ngoại giao giữa các quốc gia, tổ chức và lãnh đạo có trong mạng, dựa trên tin từ The Guardian, VnExpress và Báo Quốc tế.",
+   "sentences": 0,
+   "uncited": 0
+  }
+ ]
+}

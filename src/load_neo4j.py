@@ -1,7 +1,8 @@
 """Step 5b - Load data/graph/{nodes,edges}.json into Neo4j.
 
 Every node gets the label :Entity plus its type (:Person, :Country, :Organization, :Agreement, :Event).
-Relationship type = edge type; properties: weight, confidence, dates, sources, evidence (as JSON text).
+Relationship type = edge type; properties: weight, confidence, dates (one per evidence sentence), sources,
+evidence (as JSON text). Nodes also get the SNA results of data/graph/node_metrics.csv (pagerank, community, ...).
 
 Usage:
     python src/load_neo4j.py            # wipe the database and reload
@@ -10,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 from collections import defaultdict
@@ -36,6 +38,11 @@ def main() -> None:
 
     nodes = json.loads((GRAPH / "nodes.json").read_text(encoding="utf-8"))
     edges = json.loads((GRAPH / "edges.json").read_text(encoding="utf-8"))
+    metrics = {}
+    if (GRAPH / "node_metrics.csv").exists():  # written by sna.py
+        with (GRAPH / "node_metrics.csv").open(encoding="utf-8") as f:
+            metrics = {r.pop("id"): {k: float(v) if k in ("pagerank", "betweenness") else int(v)
+                                     for k, v in r.items() if v != ""} for r in csv.DictReader(f)}
     drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
                                auth=(os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD")))
     with drv.session() as s:
@@ -45,7 +52,7 @@ def main() -> None:
 
         by_label = defaultdict(list)
         for n in nodes:
-            by_label[n["label"]].append({k: v for k, v in n.items() if k != "label" and v not in ("", None)})
+            by_label[n["label"]].append({k: v for k, v in (n | metrics.get(n["id"], {})).items() if k != "label" and v not in ("", None)})
         for label, rows in by_label.items():
             for part in chunks(rows):
                 s.run(f"UNWIND $rows AS r MERGE (n:Entity {{id: r.id}}) SET n += r, n:{label}", rows=part).consume()
@@ -54,6 +61,7 @@ def main() -> None:
         by_type = defaultdict(list)
         for e in edges:
             props = {k: v for k, v in e.items() if k not in ("source", "target", "type")}
+            props["dates"] = sorted(x["date"] for x in e["evidence"] if x["date"])
             for k in ("sources", "langs", "evidence"):
                 props[k] = json.dumps(props.get(k) or {}, ensure_ascii=False)
             if e["evidence"]:

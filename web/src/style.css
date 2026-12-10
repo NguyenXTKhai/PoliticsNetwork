@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* the dark stage behind the graphs is a .dark region: components inside it take the dark tokens */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --breakpoint-lg: 56.25rem; /* 900px: below it chat and graph are stacked */
+}
+
+/* shadcn/ui style tokens */
+:root {
+  --background: #ffffff; --foreground: #0f172a; --page: #f4f6fa;
+  --card: #ffffff; --muted: #f1f5f9; --muted-foreground: #64748b; --border: #e2e8f0;
+  --primary: #2563eb; --primary-foreground: #ffffff; --primary-soft: #eaf1fe; --primary-ink: #1d4ed8;
+  --ring: #2563eb; --highlight: #ffd479;
+  /* node colours, checked for colour blindness on white */
+  --Country: #2a78d6; --Person: #e2602c; --Organization: #178f65; --Other: #7a879b;
+}
+.dark {
+  --background: #0b1424; --foreground: #e6edf7;
+  --card: #111c30; --muted: #16233a; --muted-foreground: #9aabc4; --border: #26385a;
+  --primary: #6aa5f8; --primary-foreground: #0b1424; --primary-soft: #1a2c4a; --primary-ink: #9cc3ff;
+  --ring: #93c5fd;
+  /* the same hues, checked on the dark stage */
+  --Country: #3987e5; --Person: #d95926; --Organization: #199e70; --Other: #8391a8;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-page: var(--page);
+  --color-card: var(--card); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft); --color-primary-ink: var(--primary-ink); --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-country: var(--Country); --color-person: var(--Person); --color-organization: var(--Organization); --color-other: var(--Other);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: var(--page); color: var(--foreground); font-size: 15px; line-height: 1.55; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: #bfd7ff; }
+}
+
+@utility scrollbar-thin { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent; }
+/* the stage: deep navy with a faint grid of dots and a glow */
+@utility stage-bg {
+  background:
+    radial-gradient(60% 50% at 70% 0%, rgb(56 110 210 / .16), transparent 70%),
+    radial-gradient(circle at 1px 1px, #1b2c48 1px, transparent 1.4px) 0 0 / 24px 24px,
+    var(--background);
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes shimmer { to { background-position: 0 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(48px); opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.97) translateY(-4px); } }
+@theme {
+  --animate-rise: rise .35s ease-out;
+  --animate-grow: grow .6s cubic-bezier(.2, .8, .2, 1) backwards;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-fade-in: fade-in .2s ease-out;
+  --animate-slide-in: slide-in .3s cubic-bezier(.2, .8, .2, 1);
+  --animate-pop-in: pop-in .15s ease-out;
+}
+
+/* ---------------------------------------------------------------- the graph (SVG, drawn by Graph.jsx) */
+@layer components {
+  .graph svg[role=group] { touch-action: none; cursor: grab; }
+  .graph svg[role=group]:active { cursor: grabbing; }
+  .edge .line { fill: none; stroke: #6d83a3; transition: stroke .2s, opacity .2s; }
+  .calm .edge .line, .explore .edge .line { stroke: #2f4669; }
+  .arr { fill: #8ea3c1; } .arr-on { fill: var(--highlight); }
+  .edge.on .line { stroke: var(--highlight); }
+  .hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+  .calm .hit, .explore .hit { stroke-width: 6; }
+  .node { cursor: pointer; transition: opacity .2s; outline: none; }
+  .shape { fill: var(--c); stroke: var(--background); stroke-width: 2; transition: filter .15s; }
+  .node:hover .shape { filter: brightness(1.25) drop-shadow(0 0 6px color-mix(in srgb, var(--c) 70%, transparent)); }
+  .node:focus-visible .shape { stroke: var(--ring); stroke-width: 3; }
+  .halo { fill: none; stroke: var(--highlight); stroke-width: 2; }
+  .names text { fill: var(--foreground); font-size: 13px; paint-order: stroke; stroke: var(--background); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; transition: opacity .2s; }
+  .names .asked { font-weight: 600; font-size: 14px; }
+  .tag { cursor: pointer; transition: opacity .2s; }
+  .tag rect { fill: var(--card); stroke: #4d658a; }
+  .tag text { font-size: 12px; font-weight: 600; fill: var(--foreground); text-anchor: middle; }
+  .tag:hover rect { stroke: var(--highlight); }
+  .tag.on rect { fill: var(--highlight); stroke: var(--highlight); } .tag.on text { fill: #2a1d00; }
+  .dim { opacity: .12; }
+  .edge.dim .line { opacity: 1; }
+  .anim .edge .line { stroke-dasharray: 1; animation: draw .5s ease-out var(--d) backwards, show .01s var(--d) backwards; }
+  .anim .edge.back .line { animation-name: draw-back, show; }
+  .anim .pop { transform-box: fill-box; transform-origin: center; animation: pop .4s cubic-bezier(.3, 1.5, .6, 1) var(--d) backwards; }
+  .anim .names text, .anim .tag { animation: show .3s var(--d) backwards; }
+  .Country { --c: var(--Country); } .Person { --c: var(--Person); } .Organization { --c: var(--Organization); }
+  .Agreement, .Event, .Any, .plain { --c: var(--Other); }
+
+  /* the relation between two chips of a plan: a line, or an arrow for directed relations */
+  .rel { display: inline-flex; align-items: center; gap: 6px; }
+  .rel::before, .rel::after { content: ""; width: 14px; height: 1px; background: #6d83a3; }
+  .rel.in::before, .rel.out::after { width: 18px; height: 9px; background: #8ea3c1; clip-path: polygon(0 45%, 60% 45%, 60% 0, 100% 50%, 60% 100%, 60% 55%, 0 55%); }
+  .rel.in::before { transform: scaleX(-1); }
+
+  .chart text { font-size: 12px; fill: var(--muted-foreground); text-anchor: middle; } .chart .val { fill: var(--foreground); font-weight: 600; }
+  .chart .grid { stroke: var(--border); }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes draw-back { from { stroke-dashoffset: -1; } }
+@keyframes show { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
