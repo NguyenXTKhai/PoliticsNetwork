@@ -57,11 +57,26 @@ def key(rel: str, s: str, t: str) -> tuple:
 
 def sentences(sids: set[str]) -> dict[str, dict]:
     out = {}
-    for line in (PROC / "sentences.jsonl").open(encoding="utf-8"):
+    if (PROC / "sentences.jsonl").exists():
+        for line in (PROC / "sentences.jsonl").open(encoding="utf-8"):
+            r = json.loads(line)
+            if r["sid"] in sids:
+                out[r["sid"]] = r
+        return out
+    # fresh clone without data/raw: the text is in relations.jsonl, the entities in entity_links.jsonl.gz
+    import gzip
+    import preprocess as P
+    P.load_resources()
+    for line in (PROC / "relations.jsonl").open(encoding="utf-8"):
         r = json.loads(line)
         if r["sid"] in sids:
-            out[r["sid"]] = r
-    return out
+            out[r["sid"]] = {k: r[k] for k in ("sid", "url", "source", "lang", "date", "sentence", "triggers")}
+    with gzip.open(PROC / "entity_links.jsonl.gz", "rt", encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["sid"] in out:
+                out[r["sid"]]["entities"] = [{**e, "name": P.R["ename"].get(e["qid"], "")} for e in r["entities"]]
+    return {k: v for k, v in out.items() if "entities" in v}
 
 
 def run_slm(rows: list[dict], batch: int, min_conf: float) -> dict[str, set[tuple]]:

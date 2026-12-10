@@ -80,11 +80,25 @@ def dict_sentences(art: dict):
         yield s, ments
 
 
+def articles_from_relations() -> list[dict]:
+    """Without data/raw/: rebuild each article from its extracted sentences in relations.jsonl (in sentence order)."""
+    print("  no crawled articles: using the sentences of relations.jsonl")
+    by_url: dict[str, dict] = {}
+    for line in (PROC / "relations.jsonl").open(encoding="utf-8"):
+        r = json.loads(line)
+        a = by_url.setdefault(r["url"], {"url": r["url"], "lang": r["lang"], "date": r["date"], "title": "", "sents": {}})
+        a["sents"][int(r["sid"].rsplit("-", 1)[1])] = r["sentence"]
+    for a in by_url.values():
+        sents = a.pop("sents")
+        a["text"] = "\n".join(sents[k] for k in sorted(sents))
+    return list(by_url.values())
+
+
 def scan(max_sentences: int, sources: list[str], threshold: float, seed: int) -> None:
     from gliner import GLiNER
     model = GLiNER.from_pretrained(MODEL)
     P.load_resources()
-    arts = list(P.iter_articles(sources, None))
+    arts = list(P.iter_articles(sources, None)) or articles_from_relations()
     random.Random(seed).shuffle(arts)  # a partial scan is still spread over sources and years
     n = 0
     with SCAN.open("w", encoding="utf-8") as f, tqdm(total=max_sentences, desc="NER scan") as bar:

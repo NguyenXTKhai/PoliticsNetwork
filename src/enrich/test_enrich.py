@@ -87,3 +87,11 @@ assert out["a-2"]["relations"] == [] and out["a-2"]["rejected"][0]["reason"] == 
 assert (tmp / "relations.before_slm.jsonl").exists()
 shutil.rmtree(tmp)
 print("ok slm")
+
+import relink as RL  # noqa: E402
+old = {"sid": "a-1", "relations": [rel("Q30", "Q212")]}
+found = [rel("Q30", "Q212"), rel("Q30", "Q148"), {**rel("Q212", "Q30"), "relation": "MET_WITH"}]
+m = RL.merge(old, found, {"Q148"}, "slm")
+assert m["relations"][0] == old["relations"][0] and len(m["relations"]) == 2  # old index kept, only China's relation added
+assert m["relations"][1]["by"] == RL.BY and m["relinked"] == ["Q148"]
+print("ok relink")

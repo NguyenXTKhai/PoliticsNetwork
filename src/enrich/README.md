@@ -8,6 +8,7 @@ Phần này làm giàu đồ thị từ văn bản và tạo bằng chứng cho 
 | `ner_model.py` | NER (0.5đ) | Mô hình GLiNER đa ngữ (~0.2B tham số) chạy cạnh từ điển Wikidata. Nó tìm tên người và tổ chức mà từ điển bỏ sót, rồi liên kết sang Wikidata để thành node mới. Có đánh giá P/R/F1 so với từ điển. |
 | `slm.py` | Quan hệ (0.5đ) + SLM ≤ 9B (1đ) | Dùng `qwen3.5:4b` qua Ollama, cùng mô hình với chatbot, để trích quan hệ. Mô hình này cũng làm người bỏ phiếu thứ 3 cho hai loại cạnh yếu (ECONOMIC_AID, EXPELLED_DIPLOMAT). Có so sánh với ensemble LLM lớn trên 314 nhãn vàng. |
 | `wiki_events.py` | Thu thập (0.5đ) | Nguồn văn bản thứ hai có ngày tháng: các trang "Portal:Current events" trên Wikipedia. |
+| `relink.py` | Quan hệ (0.5đ) | Gắn lại các câu đã trích với alias mới (China, Beijing, Iraq, Cuba, Peru, Laos, Oman, Fiji, Chad, Mali, Togo) và cho SLM trích quan hệ của các nước này. Không cần `data/raw`. |
 | `test_enrich.py` | | Kiểm tra offline: `python src/enrich/test_enrich.py` in ra `ok` và `ok slm`. |
 
 ## Chuẩn bị (một lần)
@@ -17,7 +18,17 @@ pip install gliner
 ollama pull qwen3.5:4b        # đã có nếu chatbot đã chạy được
 ```
 
-Cần có `data/processed/sentences.jsonl` và `data/raw/*.jsonl` trên máy. Hai file này không có trong git. Mọi lệnh chạy từ thư mục gốc của repo.
+Nếu máy không có `data/raw/*.jsonl` và `data/processed/sentences.jsonl` (không có trong git), `ner_model.py scan` và `slm.py eval` tự dùng văn bản câu trong `relations.jsonl` và thực thể trong `entity_links.jsonl.gz`.
+
+## Bước 1 (không cần data/raw): gắn lại China và các nước tên ngắn
+
+```
+python src/enrich/relink.py link              # 2.206 câu được gắn thêm nước -> entity_links.jsonl.gz, relink_todo.jsonl
+python src/enrich/relink.py extract           # Qwen trích quan hệ của các nước mới (sao lưu relations.before_relink.jsonl)
+python src/enrich/relink.py sample --n 40     # -> reports/eval_relink_sample.csv: điền label_a, rồi
+python src/evaluate.py score --file reports/eval_relink_sample.csv
+```
+Chỉ quan hệ có một đầu là nước vừa được gắn mới được thêm; quan hệ cũ của câu giữ nguyên. Câu chỉ có China và một thực thể khác chưa từng là câu ứng viên, nên vẫn cần `data/raw` và `preprocess.py` mới lấy được. Mọi lệnh chạy từ thư mục gốc của repo.
 
 ## Bước 2: NER bằng mô hình
 
