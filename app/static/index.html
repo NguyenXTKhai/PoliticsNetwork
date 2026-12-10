@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiploGraph · Chatbot mạng lưới ngoại giao</title>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f5f8; --surface: #ffffff; --surface-2: #f8f9fb; --line: #e3e6ec;
+    --ink: #1b1f2a; --ink-2: #5b6275; --ink-3: #8a90a0;
+    --brand: #1f3a68; --brand-2: #2d5597; --accent: #c8a24a;
+    --person: #f47230; --country: #257de0; --org: #6a4ce2; --agreement: #00b894; --event: #ee7fac;
+    --coop: #008a17; --aid: #d28e05; --hostile: #ec4647; --struct: #9aa0a6;
+    --radius: 12px; --shadow: 0 1px 2px rgba(20,30,60,.06), 0 4px 16px rgba(20,30,60,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  button { font: inherit; cursor: pointer; }
+  a { color: var(--brand-2); }
+
+  /* top bar */
+  header { display: flex; align-items: center; gap: 18px; padding: 10px 20px; background: linear-gradient(90deg, #14284b, var(--brand)); color: #fff; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 18px; }
+  .logo h1 { font-size: 16px; margin: 0; letter-spacing: .2px; }
+  .logo small { display: block; font-size: 12px; color: #b9c6de; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 3px 11px; font-size: 12px; color: #dfe6f3; white-space: nowrap; }
+  .chip b { color: #fff; font-weight: 600; }
+  .search { position: relative; }
+  .search input { width: 240px; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); color: #fff; font: inherit; }
+  .search input::placeholder { color: #b9c6de; }
+  .search ul { position: absolute; top: 38px; right: 0; width: 320px; margin: 0; padding: 4px; list-style: none; background: var(--surface); color: var(--ink); border-radius: 10px; box-shadow: var(--shadow); z-index: 30; display: none; }
+  .search li { padding: 7px 10px; border-radius: 7px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .search li:hover, .search li.active { background: var(--surface-2); }
+
+  main { flex: 1; display: grid; grid-template-columns: minmax(380px, 44%) 1fr; gap: 14px; padding: 14px; min-height: 0; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+
+  /* chat */
+  #messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 92%; }
+  .msg.user { align-self: flex-end; background: var(--brand); color: #fff; padding: 9px 14px; border-radius: 14px 14px 4px 14px; }
+  .msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); padding: 12px 15px; border-radius: 14px 14px 14px 4px; }
+  .msg.bot.active { border-color: var(--brand-2); box-shadow: 0 0 0 2px rgba(45,85,151,.12); }
+  .msg.err { border-color: #f1b5b5; background: #fff6f6; }
+  .answer p { margin: 0 0 8px; } .answer p:last-child { margin: 0; }
+  .answer ul { margin: 4px 0 8px; padding-left: 20px; }
+  sup.cite { color: var(--brand-2); font-weight: 600; cursor: pointer; padding: 0 1px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .ent { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .ent:hover { border-color: var(--brand-2); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  .small { font-size: 12px; color: var(--ink-3); }
+  .linkbtn { background: none; border: none; color: var(--brand-2); padding: 0; font-size: 12px; }
+
+  .welcome { text-align: center; margin: auto 0; padding: 10px 10px 20px; }
+  .welcome h2 { margin: 6px 0 4px; font-size: 20px; color: var(--brand); }
+  .welcome p { color: var(--ink-2); margin: 0 auto 16px; max-width: 460px; }
+  .examples { display: grid; gap: 8px; text-align: left; }
+  .examples button { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--ink); text-align: left; }
+  .examples button:hover { border-color: var(--brand-2); background: #eef3fb; }
+  .examples span { display: block; font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .4px; }
+
+  .typing { display: flex; gap: 10px; align-items: center; color: var(--ink-2); }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-2); animation: b 1s infinite; display: inline-block; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  form textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; height: 46px; }
+  form textarea:focus { outline: 2px solid rgba(45,85,151,.25); border-color: var(--brand-2); }
+  form button { background: var(--brand); color: #fff; border: none; border-radius: 10px; padding: 0 18px; font-weight: 600; }
+  form button:disabled { opacity: .5; cursor: default; }
+
+  /* right panel */
+  .tabs { display: flex; gap: 4px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); }
+  .tabs button { border: none; background: none; padding: 8px 12px; color: var(--ink-2); border-bottom: 2px solid transparent; font-weight: 500; }
+  .tabs button.on { color: var(--brand); border-bottom-color: var(--brand); }
+  .tabs .grow { flex: 1; }
+  .view { flex: 1; min-height: 0; display: none; position: relative; }
+  .view.on { display: block; }
+  #net { position: absolute; inset: 0; }
+  .legend { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: grid; grid-template-columns: auto auto; gap: 3px 16px; }
+  .legend div { display: flex; align-items: center; gap: 6px; }
+  .legend .ln { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+  .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); text-align: center; padding: 30px; }
+  .scroll { position: absolute; inset: 0; overflow: auto; padding: 16px; }
+  pre.cypher { background: #10192c; color: #dce6ff; padding: 12px 14px; border-radius: 10px; font: 12.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; background: var(--surface-2); position: sticky; top: -16px; }
+  .src { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .src.used .n { background: var(--brand); color: #fff; }
+  .src .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .src.flash { background: #fff8e6; }
+  h3 { font-size: 13px; margin: 0 0 8px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .4px; }
+
+  /* portrait drawer */
+  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 96vw); background: var(--surface); box-shadow: -8px 0 30px rgba(20,30,60,.18); transform: translateX(105%); transition: transform .22s ease; z-index: 40; display: flex; flex-direction: column; }
+  #drawer.open { transform: none; }
+  .dhead { padding: 18px 20px 14px; background: linear-gradient(135deg, #14284b, var(--brand-2)); color: #fff; position: relative; }
+  .dhead h2 { margin: 4px 0 2px; font-size: 20px; }
+  .dhead .sub { color: #c9d5ea; font-size: 13px; }
+  .dhead .close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.14); color: #fff; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.16); text-transform: uppercase; letter-spacing: .4px; }
+  .dbody { flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .tile b { display: block; font-size: 18px; color: var(--ink); }
+  .tile span { font-size: 11px; color: var(--ink-2); }
+  .bars { display: grid; grid-template-columns: 130px 1fr 44px; gap: 5px 8px; align-items: center; font-size: 12.5px; }
+  .bar { height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .num { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .partner { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+  .partner:hover .pn { color: var(--brand-2); text-decoration: underline; }
+  .partner .pn { flex: 1; }
+  .tl { display: flex; align-items: flex-end; gap: 4px; height: 110px; padding-top: 6px; border-bottom: 1px solid var(--line); }
+  .tl .col { flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; height: 100%; position: relative; }
+  .tl .col div { border-radius: 2px; }
+  .tl .col:hover { background: var(--surface-2); }
+  .tlx { display: flex; gap: 4px; font-size: 10.5px; color: var(--ink-3); }
+  .tlx span { flex: 1; text-align: center; }
+  .dactions { display: flex; gap: 8px; }
+  .dactions button { flex: 1; border: 1px solid var(--line); background: var(--surface-2); border-radius: 9px; padding: 8px; }
+  .dactions button:hover { border-color: var(--brand-2); }
+  .tip { position: fixed; pointer-events: none; background: #10192c; color: #fff; font-size: 12px; padding: 6px 9px; border-radius: 7px; z-index: 60; max-width: 300px; display: none; }
+  .vis-tooltip { max-width: 360px; white-space: normal !important; font: 12.5px/1.45 "Segoe UI", system-ui, sans-serif !important; padding: 8px 10px !important; border-radius: 8px !important; border: 1px solid var(--line) !important; background: #fff !important; box-shadow: var(--shadow); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 60vh 70vh; } .chips { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark">🌐</div>
+    <div><h1>DiploGraph</h1><small>Hỏi đáp multi-hop trên mạng lưới ngoại giao (GraphRAG)</small></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="search">
+    <input id="q" placeholder="Tìm nguyên thủ, quốc gia, tổ chức…" autocomplete="off" aria-label="Tìm thực thể">
+    <ul id="qres" role="listbox"></ul>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-label="Hội thoại">
+    <div id="messages">
+      <div class="welcome" id="welcome">
+        <h2>Hỏi về quan hệ ngoại giao</h2>
+        <p>Trả lời dựa trên đồ thị tri thức trích xuất từ báo Guardian, VnExpress và Báo Thế giới &amp; Việt Nam. Mỗi câu trả lời kèm đường suy luận trên đồ thị và câu báo làm bằng chứng.</p>
+        <div class="examples" id="examples"></div>
+      </div>
+    </div>
+    <form id="ask">
+      <textarea id="input" placeholder="Đặt câu hỏi về quan hệ ngoại giao… (Enter để gửi)" aria-label="Câu hỏi"></textarea>
+      <button id="send" type="submit">Gửi</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="Phân tích">
+    <div class="tabs" role="tablist">
+      <button class="on" data-view="v-graph">Đồ thị suy luận</button>
+      <button data-view="v-query">Truy vấn Cypher</button>
+      <button data-view="v-src">Nguồn trích dẫn</button>
+      <span class="grow"></span>
+      <button id="fit" title="Căn giữa đồ thị">⤢</button>
+    </div>
+    <div class="view on" id="v-graph">
+      <div id="net"></div>
+      <div class="empty" id="net-empty">Đồ thị các thực thể và quan hệ dùng để trả lời sẽ hiện ở đây.<br>Bấm vào một nút để xem chân dung toàn cảnh.</div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="view" id="v-query"><div class="scroll" id="query"><div class="empty">Chưa có truy vấn.</div></div></div>
+    <div class="view" id="v-src"><div class="scroll" id="sources"><div class="empty">Chưa có nguồn.</div></div></div>
+  </section>
+</main>
+
+<aside id="drawer" aria-label="Chân dung thực thể"></aside>
+<div class="tip" id="tip"></div>
+
+<script>
+const LABEL = {
+  Person: { color: "var(--person)", hex: "#f47230", vi: "Nhân vật", shape: "dot" },
+  Country: { color: "var(--country)", hex: "#257de0", vi: "Quốc gia", shape: "square" },
+  Organization: { color: "var(--org)", hex: "#6a4ce2", vi: "Tổ chức", shape: "diamond" },
+  Agreement: { color: "var(--agreement)", hex: "#00b894", vi: "Hiệp định", shape: "triangle" },
+  Event: { color: "var(--event)", hex: "#ee7fac", vi: "Sự kiện", shape: "star" },
+};
+const GROUP = { coop: ["#008a17", "Hợp tác"], aid: ["#d28e05", "Viện trợ"], hostile: ["#ec4647", "Đối đầu"], struct: ["#9aa0a6", "Cấu trúc (Wikidata)"] };
+const REL = {
+  MET_WITH: ["Hội đàm / gặp gỡ", 1, "coop"], PHONE_CALL: ["Điện đàm", 1, "coop"], VISITED: ["Thăm chính thức", 0, "coop"],
+  SIGNED_AGREEMENT: ["Ký kết", 1, "coop"], UPGRADED_PARTNERSHIP: ["Nâng cấp quan hệ", 1, "coop"],
+  MILITARY_AID: ["Viện trợ quân sự", 0, "aid"], ECONOMIC_AID: ["Viện trợ kinh tế", 0, "aid"],
+  SANCTIONED: ["Trừng phạt", 0, "hostile"], EXPELLED_DIPLOMAT: ["Trục xuất ngoại giao", 0, "hostile"],
+  CONDEMNED: ["Lên án / chỉ trích", 0, "hostile"], SUPPORTED: ["Ủng hộ", 0, "coop"],
+  PARTY_TO: ["Tham gia hiệp định", 0, "struct"], ATTENDED: ["Dự sự kiện", 0, "struct"],
+  LEADER_OF: ["Lãnh đạo", 0, "struct"], AMBASSADOR_OF: ["Đại sứ", 0, "struct"], MEMBER_OF: ["Thành viên", 0, "struct"],
+};
+const EXAMPLES = [
+  ["2 bước", "Những nước nào vừa trừng phạt Nga vừa viện trợ quân sự cho Ukraine?"],
+  ["3 bước", "Lãnh đạo của các nước thành viên ASEAN đã hội đàm với Tô Lâm là ai?"],
+  ["Đường đi", "Tô Lâm và Volodymyr Zelenskyy được kết nối với nhau như thế nào?"],
+  ["Tổng hợp", "Mỹ đã ký kết hoặc nâng cấp quan hệ với những nước nào trong khu vực Đông Nam Á?"],
+  ["English", "Who did the UN Secretary-General condemn, and what did they say?"],
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("vi-VN");
+const history = [];
+let network = null, current = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail ? (typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail)) : r.statusText);
+  return j;
+}
+
+/* ---------- header, examples, legend ---------- */
+async function loadOverview() {
+  try {
+    const o = await api("/api/overview");
+    const n = o.nodes.reduce((a, x) => a + x.n, 0), e = o.edges.reduce((a, x) => a + x.n, 0);
+    $("#chips").innerHTML = `<span class="chip"><b>${fmt(n)}</b> nút</span><span class="chip"><b>${fmt(e)}</b> cạnh</span>
+      <span class="chip"><b>${o.edges.length}</b> loại quan hệ</span><span class="chip">Mô hình: <b>${esc(o.model)}</b></span>`;
+  } catch (err) {
+    $("#chips").innerHTML = `<span class="chip" title="${esc(err.message)}">⚠ Chưa kết nối được Neo4j</span>`;
+  }
+}
+$("#examples").innerHTML = EXAMPLES.map(([k, q]) => `<button type="button"><span>${k}</span>${esc(q)}</button>`).join("");
+$("#examples").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.lastChild.textContent); });
+$("#legend").innerHTML = Object.entries(LABEL).map(([k, v]) => `<div><span class="dot" style="background:${v.color}"></span>${v.vi}</div>`).join("")
+  + Object.values(GROUP).map(([c, t], i) => `<div><span class="ln" style="border-color:${c};${i === 3 ? "border-top-style:dashed" : ""}"></span>${t}</div>`).join("");
+
+/* ---------- chat ---------- */
+$("#ask").addEventListener("submit", e => { e.preventDefault(); ask($("#input").value); });
+$("#input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask($("#input").value); } });
+
+function addMsg(cls, html) {
+  $("#welcome")?.remove();
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.innerHTML = html;
+  $("#messages").append(d);
+  $("#messages").scrollTop = 1e9;
+  return d;
+}
+
+async function ask(q) {
+  q = (q || "").trim();
+  if (q.length < 2 || $("#send").disabled) return;
+  $("#input").value = "";
+  $("#send").disabled = true;
+  addMsg("user", esc(q));
+  const wait = addMsg("bot", `<div class="typing"><i></i><i></i><i></i><span id="stage">Nhận dạng thực thể…</span></div>`);
+  const stages = ["Sinh truy vấn Cypher nhiều bước…", "Truy xuất đồ thị con và câu bằng chứng…", "Mô hình đang tổng hợp câu trả lời…"];
+  let si = 0;
+  const timer = setInterval(() => { const s = $("#stage", wait); if (s && si < stages.length) s.textContent = stages[si++]; }, 2500);
+  try {
+    const res = await api("/api/chat", { question: q, history });
+    history.push({ question: q, answer: res.answer, entities: res.entities });
+    if (history.length > 6) history.shift();
+    wait.remove();
+    renderBot(res);
+  } catch (err) {
+    wait.classList.add("err");
+    wait.innerHTML = `<b>Không trả lời được.</b><div class="small">${esc(err.message)}</div><div class="small">Kiểm tra Neo4j (docker compose up -d) và Ollama đã chạy chưa.</div>`;
+  } finally {
+    clearInterval(timer);
+    $("#send").disabled = false;
+    $("#input").focus();
+  }
+}
+
+function md(text) {
+  const lines = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(\d+)\]/g, '<sup class="cite" data-n="$1">[$1]</sup>').split("\n");
+  let html = "", list = false;
+  for (const l of lines) {
+    const m = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (m) { if (!list) { html += "<ul>"; list = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (list) { html += "</ul>"; list = false; }
+    if (l.trim()) html += `<p>${l.replace(/^#+\s*/, "")}</p>`;
+  }
+  return html + (list ? "</ul>" : "");
+}
+
+function entChip(e) {
+  return `<button class="ent" data-id="${esc(e.id)}"><span class="dot" style="background:${LABEL[e.label]?.color}"></span>${esc(e.name)}</button>`;
+}
+
+function renderBot(res) {
+  const t = res.timing || {};
+  const d = addMsg("bot", `<div class="answer">${md(res.answer)}</div>
+    <div class="meta">${res.entities.map(entChip).join("")}</div>
+    <div class="meta small">${res.graph.nodes.length} nút · ${res.graph.edges.length} cạnh · ${res.citations.length} nguồn · ${t.answer ?? "?"} giây · ${esc(res.model)}
+      <button class="linkbtn" data-act="show">Xem đồ thị ›</button></div>`);
+  d._res = res;
+  show(d);
+}
+
+$("#messages").addEventListener("click", e => {
+  const ent = e.target.closest(".ent");
+  if (ent) return openPortrait(ent.dataset.id);
+  const msg = e.target.closest(".msg.bot");
+  if (!msg?._res) return;
+  const cite = e.target.closest("sup.cite");
+  show(msg);
+  if (cite) { switchTab("v-src"); const s = $(`#src-${cite.dataset.n}`); if (s) { s.scrollIntoView({ block: "center" }); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 1500); } }
+});
+
+function show(msg) {
+  document.querySelectorAll(".msg.bot.active").forEach(m => m.classList.remove("active"));
+  msg.classList.add("active");
+  current = msg._res;
+  drawGraph(current.graph);
+  renderQuery(current);
+  renderSources(current.citations);
+}
+
+/* ---------- right panel ---------- */
+function switchTab(id) {
+  document.querySelectorAll(".tabs button[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === id));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  if (id === "v-graph" && network) network.fit();
+}
+document.querySelectorAll(".tabs button[data-view]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.view)));
+$("#fit").addEventListener("click", () => network?.fit({ animation: true }));
+
+function renderQuery(res) {
+  const rows = res.rows || [];
+  const cols = rows.length ? Object.keys(rows[0]) : [];
+  const cell = v => esc(typeof v === "object" && v !== null ? (Array.isArray(v) ? v.map(x => typeof x === "object" ? JSON.stringify(x) : x).join(" → ") : JSON.stringify(v)) : v);
+  $("#query").innerHTML = `<h3>Thực thể nhận dạng</h3><div class="meta" style="margin:0 0 14px">${res.entities.map(entChip).join("") || '<span class="small">Không nhận dạng được thực thể nào</span>'}</div>
+    <h3>Truy vấn do mô hình sinh</h3><pre class="cypher">${esc(res.cypher || "(không có)")}</pre>
+    ${res.cypher_error ? `<p class="small" style="color:#b42318">Lỗi: ${esc(res.cypher_error)}</p>` : ""}
+    <h3>Kết quả (${rows.length} dòng)</h3>
+    ${rows.length ? `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${cell(r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : '<p class="small">Truy vấn không trả về kết quả; câu trả lời dựa trên đồ thị con truy xuất.</p>'}`;
+  $("#query").querySelectorAll(".ent").forEach(b => b.onclick = () => openPortrait(b.dataset.id));
+}
+
+function renderSources(cites) {
+  $("#sources").innerHTML = cites.length ? cites.map(c => `<div class="src ${c.used ? "used" : ""}" id="src-${c.n}">
+      <span class="n">${c.n}</span>${esc(c.sentence)}
+      <div class="small" style="margin:4px 0 0 30px">${esc(c.date || "")} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(hostOf(c.url))}</a>${c.used ? " · được trích trong câu trả lời" : ""}</div></div>`).join("")
+    : '<div class="empty">Không có câu bằng chứng.</div>';
+}
+const hostOf = u => { try { return new URL(u).hostname.replace("www.", ""); } catch { return u || ""; } };
+
+function drawGraph(g) {
+  $("#net-empty").style.display = g.nodes.length ? "none" : "grid";
+  const maxDeg = Math.max(1, ...g.nodes.map(n => n.degree || 1));
+  const nodes = g.nodes.map(n => {
+    const L = LABEL[n.label] || LABEL.Person;
+    return {
+      id: n.id, label: n.name, shape: L.shape,
+      size: 9 + 18 * Math.sqrt((n.degree || 1) / maxDeg) + (n.focus ? 6 : 0),
+      color: { background: L.hex, border: n.focus ? "#14284b" : "#ffffff", highlight: { background: L.hex, border: "#14284b" } },
+      borderWidth: n.focus ? 3 : 2,
+      font: { size: n.focus ? 15 : 12, color: "#1b1f2a", strokeWidth: 3, strokeColor: "#ffffff", bold: n.focus },
+      title: tipEl(`<b>${esc(n.name)}</b>${n.name_vi && n.name_vi !== n.name ? ` · ${esc(n.name_vi)}` : ""}<br><span style="color:#5b6275">${LABEL[n.label]?.vi || n.label} · bậc ${n.degree}</span><br><i>Bấm để xem chân dung</i>`),
+    };
+  });
+  const maxW = Math.max(1, ...g.edges.map(e => e.weight || 1));
+  const edges = g.edges.map((e, i) => {
+    const [vi, sym, grp] = REL[e.type] || [e.type, 0, "struct"];
+    return {
+      id: i, from: e.source, to: e.target,
+      arrows: sym ? "" : { to: { enabled: true, scaleFactor: .5 } },
+      color: { color: GROUP[grp][0], opacity: grp === "struct" ? .55 : .85, highlight: GROUP[grp][0] },
+      dashes: grp === "struct", width: 1 + 4 * Math.sqrt((e.weight || 1) / maxW),
+      title: tipEl(`<b>${vi}</b> · ${e.weight || 1} câu báo<br><span style="color:#5b6275">${esc(e.first_date || "")}${e.last_date && e.last_date !== e.first_date ? " → " + esc(e.last_date) : ""}</span>${e.example ? `<br>“${esc(e.example.slice(0, 220))}${e.example.length > 220 ? "…" : ""}”` : ""}`),
+      smooth: { type: "dynamic" },
+    };
+  });
+  const data = { nodes: new vis.DataSet(nodes), edges: new vis.DataSet(edges) };
+  const options = {
+    physics: { solver: "forceAtlas2Based", forceAtlas2Based: { gravitationalConstant: -60, springLength: 110, avoidOverlap: .4 }, stabilization: { iterations: 200 } },
+    interaction: { hover: true, tooltipDelay: 120, navigationButtons: false },
+  };
+  if (network) network.destroy();
+  network = new vis.Network($("#net"), data, options);
+  network.on("click", p => { if (p.nodes.length) openPortrait(p.nodes[0]); });
+  network.once("stabilizationIterationsDone", () => network.fit());
+}
+function tipEl(html) { const d = document.createElement("div"); d.innerHTML = html; return d; }
+
+/* ---------- entity portrait ---------- */
+async function openPortrait(id) {
+  const dr = $("#drawer");
+  dr.classList.add("open");
+  dr.innerHTML = `<div class="dhead"><button class="close" aria-label="Đóng">✕</button><div class="typing"><i></i><i></i><i></i></div></div>`;
+  $(".close", dr).onclick = () => dr.classList.remove("open");
+  let p;
+  try { p = await api("/api/entity/" + encodeURIComponent(id)); }
+  catch (err) { dr.querySelector(".dhead").insertAdjacentHTML("beforeend", `<p>${esc(err.message)}</p>`); return; }
+  const n = p.node, L = LABEL[n.label] || LABEL.Person;
+  const rels = p.relations, maxM = Math.max(1, ...rels.map(r => r.mentions));
+  dr.innerHTML = `<div class="dhead"><button class="close" aria-label="Đóng">✕</button>
+      <span class="badge">${L.vi}</span><h2>${esc(n.name)}</h2>
+      <div class="sub">${[n.name_vi !== n.name && n.name_vi, n.description].filter(Boolean).map(esc).join(" · ")}</div></div>
+    <div class="dbody">
+      <div class="tiles">
+        <div class="tile"><b>${fmt(n.degree)}</b><span>bậc (số cạnh)</span></div>
+        <div class="tile"><b>${p.pr_rank ? "#" + p.pr_rank : "–"}</b><span>hạng PageRank</span></div>
+        <div class="tile"><b>${n.core ?? "–"}</b><span>k-core (hạt nhân)</span></div>
+        <div class="tile"><b>${n.community ?? "–"}</b><span>cộng đồng · ${fmt(p.community_size)} nút</span></div>
+      </div>
+      <div class="dactions"><button data-a="graph">Xem trên đồ thị</button><button data-a="ask">Hỏi về ${esc(n.name.split(" ").slice(-1)[0])}</button></div>
+      <div><h3>Các loại quan hệ (số câu báo)</h3>
+        <div class="bars">${rels.map(r => { const [vi, , grp] = REL[r.type] || [r.type, 0, "struct"];
+          return `<span title="${esc(r.type)}">${vi}</span><div class="bar" style="width:${100 * r.mentions / maxM}%;background:${GROUP[grp][0]}" data-tip="${esc(vi)}: ${r.edges} cạnh, ${r.mentions} câu báo, ${r.outgoing} cạnh đi ra"></div><span class="num">${fmt(r.mentions)}</span>`; }).join("")}</div></div>
+      ${timeline(p.timeline)}
+      <div><h3>Đối tác ngoại giao nổi bật</h3>${p.partners.map(x => `<div class="partner" data-id="${esc(x.id)}">
+          <span class="dot" style="background:${LABEL[x.label]?.color}"></span><span class="pn">${esc(x.name)}</span>
+          <span class="small">${x.types.slice(0, 3).map(t => REL[t]?.[0] || t).join(", ")}</span><span class="num" style="min-width:34px">${x.mentions}</span></div>`).join("") || '<p class="small">Chưa có.</p>'}</div>
+      ${p.roles.length ? `<div><h3>Chức vụ / thành viên (Wikidata)</h3>${p.roles.map(r => `<div class="partner" data-id="${esc(r.id)}"><span class="pn">${esc(r.title || REL[r.type]?.[0])} · ${esc(r.name)}</span><span class="small">${esc((r.first_date || "").slice(0, 4))}${r.first_date ? "–" + esc((r.last_date || "nay").slice(0, 4)) : ""}</span></div>`).join("")}</div>` : ""}
+    </div>`;
+  $(".close", dr).onclick = () => dr.classList.remove("open");
+  dr.querySelectorAll(".partner").forEach(el => el.onclick = () => openPortrait(el.dataset.id));
+  $('[data-a="graph"]', dr).onclick = () => { switchTab("v-graph"); drawGraph(p.graph); };
+  $('[data-a="ask"]', dr).onclick = () => { $("#input").value = `Phân tích quan hệ ngoại giao của ${n.name}: đối tác chính, đối thủ chính và các sự kiện nổi bật?`; $("#input").focus(); dr.classList.remove("open"); };
+  bindTips(dr);
+}
+
+function timeline(rows) {
+  if (!rows.length) return "";
+  const years = [...new Set(rows.map(r => r.year))].sort();
+  const by = {}; rows.forEach(r => { const g = REL[r.type]?.[2] || "struct"; by[r.year] ??= {}; by[r.year][g] = (by[r.year][g] || 0) + r.mentions; });
+  const tot = y => Object.values(by[y]).reduce((a, b) => a + b, 0), max = Math.max(...years.map(tot));
+  return `<div><h3>Hoạt động theo năm (câu báo, theo lần nhắc gần nhất)</h3>
+    <div class="tl">${years.map(y => `<div class="col" data-tip="${y}: ${["coop", "aid", "hostile"].map(g => `${GROUP[g][1]} ${by[y][g] || 0}`).join(" · ")}">${["coop", "aid", "hostile"].filter(g => by[y][g]).map(g => `<div style="height:${100 * by[y][g] / max}%;background:${GROUP[g][0]}"></div>`).join("")}</div>`).join("")}</div>
+    <div class="tlx">${years.map(y => `<span>${years.length > 8 ? "'" + y.slice(2) : y}</span>`).join("")}</div>
+    <div class="meta small">${["coop", "aid", "hostile"].map(g => `<span><span class="dot" style="background:${GROUP[g][0]}"></span> ${GROUP[g][1]}</span>`).join("")}</div></div>`;
+}
+
+function bindTips(root) {
+  const tip = $("#tip");
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    el.onmousemove = e => { tip.textContent = el.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 310) + "px"; tip.style.top = e.clientY + 14 + "px"; };
+    el.onmouseleave = () => tip.style.display = "none";
+  });
+}
+
+/* ---------- search ---------- */
+let sTimer, sIdx = -1;
+$("#q").addEventListener("input", () => {
+  clearTimeout(sTimer);
+  sTimer = setTimeout(async () => {
+    const v = $("#q").value.trim(), ul = $("#qres");
+    if (v.length < 2) { ul.style.display = "none"; return; }
+    const hits = await api("/api/search?q=" + encodeURIComponent(v)).catch(() => []);
+    sIdx = -1;
+    ul.innerHTML = hits.map(h => `<li data-id="${esc(h.id)}" role="option"><span class="dot" style="background:${LABEL[h.label]?.color}"></span>${esc(h.name)}<span class="small">${h.name_vi && h.name_vi !== h.name ? esc(h.name_vi) : LABEL[h.label]?.vi}</span></li>`).join("");
+    ul.style.display = hits.length ? "block" : "none";
+  }, 180);
+});
+$("#q").addEventListener("keydown", e => {
+  const items = [...$("#qres").children];
+  if (!items.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((li, i) => li.classList.toggle("active", i === sIdx)); }
+  if (e.key === "Enter") { (items[sIdx] || items[0]).click(); }
+});
+$("#qres").addEventListener("click", e => { const li = e.target.closest("li"); if (li) { openPortrait(li.dataset.id); $("#qres").style.display = "none"; $("#q").value = ""; } });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) $("#qres").style.display = "none"; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("open"); });
+
+loadOverview();
+</script>
+</body>
+</html>

@@ -545,6 +545,24 @@ Score = share of the 5 strongest gold answers (rankings: 3) found in the chatbot
 because it also credits a leader's action to the country. A path scores 1 if it is as short as the shortest path and
 passes only nodes of shortest paths.
 
+### Step 10 — Second chatbot: Text2Cypher + GraphRAG (`app/`)
+
+A lighter alternative to the step-8 chatbot: the SLM writes the Cypher itself (few-shot Text2Cypher with one repair
+round, read-only guard and timeout), then the answer is grounded in shortest paths, the neighbourhood of the linked
+entities and the evidence sentences closest to the question (bge-m3). One HTML page (`app/static/index.html`) shows the
+chat, the subgraph behind each answer (vis-network), the generated Cypher and the cited news sentences.
+
+```bash
+python src/load_neo4j.py                    # metrics (pagerank, community, core_number) come from node_metrics.csv
+python app/prepare.py                       # evidence vector index -> data/index/evidence.npz (needs Ollama + bge-m3)
+uvicorn app.server:app --app-dir app --port 8001   # -> http://localhost:8001
+python app/evaluate_chat.py                 # linking / Cypher / answer scores on app/eval_questions.json
+python -m pytest tests                      # offline tests (fake Neo4j + fake LLM)
+```
+
+Model: `CHAT_MODEL` (default `qwen3:8b`) served by Ollama; `python app/prepare.py --gds` recomputes the metrics with
+Neo4j GDS instead of using `node_metrics.csv`.
+
 ## Daily commands
 
 ```powershell
