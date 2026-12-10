@@ -14,6 +14,8 @@
   "revised_b_labels": 15,
   "cohen_kappa": 0.2614,
   "agreement": 0.8333,
+  "gwet_ac1": 0.7848,
+  "pabak": 0.6666,
   "disagreements": 18,
   "disagreements_resolved_correct": 10,
   "subset_precision_a": 0.8704,

@@ -21,7 +21,8 @@ news sentence behind every step.
 - Data: 83,232 articles (Guardian 56,395 from 2016 · baoquocte 19,301 and VnExpress 7,536 from 2024), up to Nov 2026,
   239,183 candidate sentences, 65,715 sentences processed by the LLM.
 - Inter-annotator agreement on a blind double-annotated subset of 108: 83.3% raw, Cohen's κ = 0.26
-  (low because ~87% of the labels are positive - the kappa paradox).
+  (low because ~87% of the labels are positive - the kappa paradox); the prevalence-robust measures give
+  Gwet's AC1 = 0.78 and PABAK = 0.67.
 - Nodes added from Wikidata (KB enrichment): 96.7% correct on 60 sampled nodes.
 - Network: one connected component, average degree 9.2, average shortest path 3.06 (exact), 11 Louvain communities
   (modularity 0.40), an innermost core of 35 entities. Statistics: [reports/stats.md](reports/stats.md);
@@ -371,7 +372,7 @@ python src/sna.py      # -> reports/sna.json, sna.md, figures/sna_*.png, data/gr
 python src/evaluate.py sample --n 300       # stratified by relation type (floor 10) -> reports/eval_sample.csv
 python src/evaluate.py sample-kb --n 60     # KB-enriched nodes                    -> reports/eval_kb_sample.csv
 python src/evaluate.py merge-b              # copy annotator B's blind labels into eval_sample.csv
-python src/evaluate.py score                # precision (raw + weighted), Wilson CI, kappa, per type / language
+python src/evaluate.py score                # precision (raw + weighted), Wilson CI, kappa / AC1 / PABAK, per type / language
 python src/evaluate.py score --file reports/eval_kb_sample.csv
 ```
 
@@ -524,7 +525,9 @@ This test found that **"China" was not linked** in English: Wikidata labels the 
 "China" alias, and names of 4 letters are kept only in capitals (acronyms), which drops Cuba, Peru, Laos, Oman and Fiji.
 The chatbot linker now knows these names (`_SHORT` in `src/chatbot/linker.py`). The graph does not: preprocessing used the same
 aliases, so all 213 relations of China come from Vietnamese news, although 5,649 English candidate sentences mention "China"
-or "Beijing", and Iraq is not a node. Fixing it needs the aliases in `seed_wikidata.py` and a new extraction run (API quota);
+or "Beijing", and Iraq is not a node. The missing names (China, Beijing and the 4-letter countries Iraq, Cuba, Peru, Laos,
+Oman, Fiji, Chad, Mali, Togo) are now in `manual_aliases.csv` and the alias files; the graph changes only after `preprocess.py`
+and a new extraction run (`src/enrich/slm.py extract` with the local model needs no API quota);
 until then China is under-ranked in the SNA results.
 
 Both splits were written by the same author as the code, so real users will probably see a lower rate.

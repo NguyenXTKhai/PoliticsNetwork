@@ -13,7 +13,7 @@
 
 2) Score:
        python src/evaluate.py score [--file reports/eval_kb_sample.csv]
-   -> precision overall and per type (Wilson 95% CI), Cohen's kappa between annotators,
+   -> precision overall and per type (Wilson 95% CI), Cohen's kappa, Gwet's AC1 and PABAK between annotators,
       reports/eval_result.json
 """
 from __future__ import annotations
@@ -136,6 +136,15 @@ def kappa(a: list[int], b: list[int]) -> float:
     return round((po - pe) / (1 - pe), 4) if pe < 1 else 1.0
 
 
+def gwet_ac1(a: list[int], b: list[int]) -> float:
+    """Gwet's AC1 for 2 raters, binary labels: robust to the kappa paradox when one label dominates."""
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    q = (sum(a) + sum(b)) / (2 * n)
+    pe = 2 * q * (1 - q)
+    return round((po - pe) / (1 - pe), 4) if pe < 1 else 1.0
+
+
 def score(path: Path, labels: Path | None = None) -> None:
     with path.open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
@@ -183,6 +192,8 @@ def score(path: Path, labels: Path | None = None) -> None:
         la, lb = [int(r["label_a"]) for r in both], [int(r["label_b"]) for r in both]
         res["cohen_kappa"] = kappa(la, lb)
         res["agreement"] = round(sum(x == y for x, y in zip(la, lb)) / len(both), 4)
+        res["gwet_ac1"] = gwet_ac1(la, lb)
+        res["pabak"] = round(2 * res["agreement"] - 1, 4)  # prevalence- and bias-adjusted kappa
         dis = [r for r in both if r["label_a"].strip() != r["label_b"].strip()]
         res["disagreements"] = len(dis)
         res["disagreements_resolved_correct"] = sum(gold_of[r["eid"]] for r in dis)  # final (adjudicated) label
