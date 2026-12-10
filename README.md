@@ -21,7 +21,8 @@ news sentence behind every step.
 - Data: 83,232 articles (Guardian 56,395 from 2016 · baoquocte 19,301 and VnExpress 7,536 from 2024), up to Nov 2026,
   239,183 candidate sentences, 65,715 sentences processed by the LLM.
 - Inter-annotator agreement on a blind double-annotated subset of 108: 83.3% raw, Cohen's κ = 0.26
-  (low because ~87% of the labels are positive - the kappa paradox).
+  (low because ~87% of the labels are positive - the kappa paradox); the prevalence-robust measures give
+  Gwet's AC1 = 0.78 and PABAK = 0.67.
 - Nodes added from Wikidata (KB enrichment): 96.7% correct on 60 sampled nodes.
 - Network: one connected component, average degree 9.2, average shortest path 3.06 (exact), 11 Louvain communities
   (modularity 0.40), an innermost core of 35 entities. Statistics: [reports/stats.md](reports/stats.md);
@@ -371,7 +372,7 @@ python src/sna.py      # -> reports/sna.json, sna.md, figures/sna_*.png, data/gr
 python src/evaluate.py sample --n 300       # stratified by relation type (floor 10) -> reports/eval_sample.csv
 python src/evaluate.py sample-kb --n 60     # KB-enriched nodes                    -> reports/eval_kb_sample.csv
 python src/evaluate.py merge-b              # copy annotator B's blind labels into eval_sample.csv
-python src/evaluate.py score                # precision (raw + weighted), Wilson CI, kappa, per type / language
+python src/evaluate.py score                # precision (raw + weighted), Wilson CI, kappa / AC1 / PABAK, per type / language
 python src/evaluate.py score --file reports/eval_kb_sample.csv
 ```
 
@@ -524,7 +525,9 @@ This test found that **"China" was not linked** in English: Wikidata labels the 
 "China" alias, and names of 4 letters are kept only in capitals (acronyms), which drops Cuba, Peru, Laos, Oman and Fiji.
 The chatbot linker now knows these names (`_SHORT` in `src/chatbot/linker.py`). The graph does not: preprocessing used the same
 aliases, so all 213 relations of China come from Vietnamese news, although 5,649 English candidate sentences mention "China"
-or "Beijing", and Iraq is not a node. Fixing it needs the aliases in `seed_wikidata.py` and a new extraction run (API quota);
+or "Beijing", and Iraq is not a node. The missing names (China, Beijing and the 4-letter countries Iraq, Cuba, Peru, Laos,
+Oman, Fiji, Chad, Mali, Togo) are now in `manual_aliases.csv` and the alias files; the graph changes only after `preprocess.py`
+and a new extraction run (`src/enrich/slm.py extract` with the local model needs no API quota);
 until then China is under-ranked in the SNA results.
 
 Both splits were written by the same author as the code, so real users will probably see a lower rate.
@@ -544,6 +547,24 @@ python src/eval_chatbot.py --gold-answers   # -> reports/chatbot_eval_gold.json,
 Score = share of the 5 strongest gold answers (rankings: 3) found in the chatbot's answer list; the chatbot may list more,
 because it also credits a leader's action to the country. A path scores 1 if it is as short as the shortest path and
 passes only nodes of shortest paths.
+
+### Step 10 — Second chatbot: Text2Cypher + GraphRAG (`app/`)
+
+A lighter alternative to the step-8 chatbot: the SLM writes the Cypher itself (few-shot Text2Cypher with one repair
+round, read-only guard and timeout), then the answer is grounded in shortest paths, the neighbourhood of the linked
+entities and the evidence sentences closest to the question (bge-m3). One HTML page (`app/static/index.html`) shows the
+chat, the subgraph behind each answer (vis-network), the generated Cypher and the cited news sentences.
+
+```bash
+python src/load_neo4j.py                    # metrics (pagerank, community, core_number) come from node_metrics.csv
+python app/prepare.py                       # evidence vector index -> data/index/evidence.npz (needs Ollama + bge-m3)
+uvicorn app.server:app --app-dir app --port 8001   # -> http://localhost:8001
+python app/evaluate_chat.py                 # linking / Cypher / answer scores on app/eval_questions.json
+python -m pytest tests                      # offline tests (fake Neo4j + fake LLM)
+```
+
+Model: `CHAT_MODEL` (default `qwen3:8b`) served by Ollama; `python app/prepare.py --gds` recomputes the metrics with
+Neo4j GDS instead of using `node_metrics.csv`.
 
 ## Daily commands
 
