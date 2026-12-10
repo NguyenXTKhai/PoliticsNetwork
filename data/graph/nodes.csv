@@ -117,7 +117,7 @@ Q115,Country,Ethiopia,Ethiopia,,ETH,23,news
 Q115005935,Person,Amichai Eliyahu,Amichai Eliyahu,Minister of Heritage of Israel,,2,news
 Q11509,Person,Xanana Gusmão,Xanana Gusmão,Prime Minister and former President of East Timor,,9,news
 Q115237652,Person,Lee Chang-dae,Lee Chang-dae,North Korean politician,,2,news
-Q11523819,Organization,Regional Comprehensive Economic Partnership,Hiệp định Đối tác Kinh tế Toàn diện Khu vực,,,2,news
+Q11523819,Organization,Regional Comprehensive Economic Partnership,Hiệp định Đối tác Kinh tế Toàn diện Khu vực,,,17,news
 Q115604300,Person,Andris Kulbergs,Andris Kulbergs,Prime Minister of Latvia since 2026,,2,news
 Q115881,Person,Karin Keller-Sutter,Karin Keller-Sutter,Swiss politician,,5,news
 Q115902929,Person,Dennis Francis,Dennis Francis,Trinidad and Tobago diplomat (born 1956),,4,news
@@ -246,11 +246,11 @@ Q142,Country,France,Pháp,,FRA,185,news
 Q14342,Person,Lee Myung-bak,Lee Myung-bak,President of South Korea from 2008 to 2013,,2,news
 Q14345,Person,Roh Moo-hyun,Roh Moo-hyun,16th President of the Republic of Korea (1946–2009),,1,kb
 Q1449483,Person,Tony Burke,Tony Burke,Australian politician (born 1969),,4,news
-Q145,Country,United Kingdom,Vương quốc Liên hiệp Anh và Bắc Ireland,,GBR,309,news
+Q145,Country,United Kingdom,Vương quốc Liên hiệp Anh và Bắc Ireland,,GBR,310,news
 Q145193,Person,Zalmay Khalilzad,Zalmay Khalilzad,Afghan-American diplomat (born 1951),,2,news
 Q1459658,Person,Viktor Yanukovych,Viktor Fedorovych Yanukovych,President of Ukraine from 2010 to 2014,,3,news
 Q1459699,Person,Viktor Yushchenko,Viktor Andriyovych Yushchenko,3rd President of Ukraine,,2,kb
-Q148,Country,People's Republic of China,Trung Quốc,,CHN,194,news
+Q148,Country,People's Republic of China,Trung Quốc,,CHN,195,news
 Q1491004,Person,Sara Duterte,Sara Duterte,Vice President of the Philippines since 2022,,2,news
 Q14946900,Person,Anwar Mohammed Gargash,Anwar Mohammed Gargash,Emirati politician and Minister of State of Foreign Affairs,,2,kb
 Q1502209,Person,Robert Kaliňák,Robert Kaliňák,"Slovak politician, Minister of the Interior of Slovakia (*1971)",,2,kb
@@ -287,7 +287,7 @@ Q15842341,Person,Ricardo Cabrisas,Ricardo Cabrisas,Cuban politician,,4,news
 Q15849,Person,José Manuel Durão Barroso,José Manuel Durão Barroso,Portuguese politician (born 1956),,6,news
 Q158813,Person,Mike Huckabee,Mike Huckabee,Governor of Arkansas from 1996 to 2007,,3,news
 Q159,Country,Russia,Nga,,RUS,386,news
-Q16,Country,Canada,Canada,,CAN,107,news
+Q16,Country,Canada,Canada,,CAN,108,news
 Q16019,Person,Wolfgang Schäuble,Wolfgang Schäuble,German politician and statesman (1942–2023),,3,news
 Q1602354,Person,Helge Braun,Helge Braun,German politician,,1,kb
 Q160318,Person,Norodom Sihanouk,Norodom Sihanouk,Cambodian monarch and politician (1922–2012),,2,news
@@ -346,7 +346,7 @@ Q16855164,Person,Umaro Sissoco Embaló,Umaro Sissoco Embaló,President of Guinea
 Q16866539,Person,Simon Khaya-Moyo,Simon Khaya-Moyo,Zimbabwean politician,,2,news
 Q16972528,Person,Chris Philp,Chris Philp,British politician (born 1976),,1,kb
 Q16986436,Person,Sanna Marin,Sanna Marin,Prime Minister of Finland from 2019 to 2023,,5,news
-Q17,Country,Japan,Nhật Bản,,JPN,141,news
+Q17,Country,Japan,Nhật Bản,,JPN,144,news
 Q17045790,Person,Hulusi Akar,Hulûsi Akar,Turkish military officer and politician (born 1952),,3,news
 Q170481,Organization,Asia-Pacific Economic Cooperation,Diễn đàn Hợp tác Kinh tế châu Á - Thái Bình Dương,,,23,news
 Q1705028,Person,Sanae Takaichi,Takaichi Sanae,"Japanese politician, Prime Minister of Japan since 2025",,16,news
@@ -397,7 +397,7 @@ Q18243775,Person,Ann Linde,Ann Linde,Swedish politician,,3,news
 Q183,Country,Germany,Đức,,DEU,131,news
 Q18342668,Person,Retno Marsudi,Retno Marsudi,"Indonesian ambassador, minister",,7,news
 Q18342893,Person,Gibran Rakabuming Raka,Gibran Rakabuming Raka,14th vice-president of Indonesia (since 2024),,1,kb
-Q184,Country,Belarus,Belarus,,BLR,48,news
+Q184,Country,Belarus,Belarus,,BLR,49,news
 Q18421248,Person,Siti Nurbaya Bakar,Siti Nurbaya Bakar,Indonesian politician,,2,news
 Q18434995,Person,Sophie Wilmès,Sophie Wilmès,Belgian politician,,4,news
 Q18459548,Person,Lương Cường,Lương Cường,President of Vietnam from 2024 to 2026,,51,news
@@ -497,7 +497,7 @@ Q216594,Person,Ed Miliband,Ed Miliband,British politician (born 1969),,5,news
 Q217,Country,Moldova,Moldova,,MDA,30,news
 Q217070,Person,Laurent Fabius,Laurent Fabius,87th Prime Minister of France (born 1946),,2,news
 Q217096,Person,Naruhito,Hoàng thái tử Naruhito,Emperor of Japan (born 1960),,2,news
-Q217172,Organization,Cooperation Council for the Arab States of the Persian Gulf,Hội đồng Hợp tác vùng Vịnh,,,9,news
+Q217172,Organization,Cooperation Council for the Arab States of the Persian Gulf,Hội đồng Hợp tác vùng Vịnh,,,12,news
 Q217566,Person,Anerood Jugnauth,Anerood Jugnauth,Mauritian politician (1930–2021),,3,news
 Q21794010,Person,Amir Ohana,Amir Ohana,"Israeli politician, former Minister of National Security of Israel (2020–2021) and Speaker of the Knesset since 2022",,3,news
 Q218,Country,Romania,România,,ROU,40,news
@@ -575,7 +575,7 @@ Q24953723,Person,Nguyễn Hồng Diên,Nguyễn Hồng Diên,Vietnamese politici
 Q24957799,Person,Võ Thị Ánh Xuân,Võ Thị Ánh Xuân,Vietnamese politician,,37,news
 Q24958645,Person,Phạm Thị Thanh Trà,Phạm Thị Thanh Trà,Vietnamese politician,,1,kb
 Q25035961,Person,Kim Tok-hun,Kim Tok-hun,Vice President of the State Affairs of North Korea since 2021,,4,news
-Q252,Country,Indonesia,Indonesia,,IDN,71,news
+Q252,Country,Indonesia,Indonesia,,IDN,72,news
 Q2530,Person,Gerhard Schröder,Gerhard Schröder,Chancellor of West Germany (1998–2005),,4,news
 Q2538,Person,Joachim Gauck,Joachim Gauck,"German Protestant pastor and politician, Federal President of Germnay 2012–2017 (born 1940)",,1,kb
 Q25417952,Person,Nguyễn Văn Hùng,Nguyễn Văn Hùng,Vietnamese politician,,1,kb
@@ -664,10 +664,10 @@ Q29512679,Person,Omar Razzaz,Omar Razzaz,Jordanian politician,,1,kb
 Q29587228,Person,Erlan Qoshanov,Erlan Qoshanov,Kazakh politician (born 1962),,2,news
 Q296741,Person,Enrique Peña Nieto,Enrique Peña Nieto,64th President of Mexico,,4,news
 Q296771,Person,Saad Harirị,Saad Hariri,Saudi Lebanese and france politician,,2,news
-Q298,Country,Chile,Chile,,CHL,37,news
+Q298,Country,Chile,Chile,,CHL,38,news
 Q299574,Person,Anwar Ibrahim,Anwar Ibrahim,Prime Minister of Malaysia since 2022,,20,news
-Q29999,Country,Kingdom of the Netherlands,Vương quốc Hà Lan,,NLD,42,news
-Q30,Country,United States,Hoa Kỳ,,USA,612,news
+Q29999,Country,Kingdom of the Netherlands,Vương quốc Hà Lan,,NLD,50,news
+Q30,Country,United States,Hoa Kỳ,,USA,613,news
 Q30091555,Person,Henrik Frandsen,Henrik Frandsen,Danish politician,,3,news
 Q30111243,Person,Marija Pejčinović Burić,Marija Pejčinović Burić,politician of Croatia,,3,news
 Q30130489,Person,Roland Lescure,Roland Lescure,French politician,,1,kb
@@ -742,7 +742,7 @@ Q333261,Person,Andrew Mitchell,Andrew Mitchell,British politician (born 1956),,4
 Q3332699,Person,Olivier Véran,Olivier Véran,French neurologist and politician,,4,news
 Q333533,Person,Jeremy Hunt,Jeremy Hunt,British politician,,23,news
 Q333937,Person,Michael Gove,Michael Gove,British politician (born 1967),,4,news
-Q334,Country,Singapore,Singapore,,SGP,61,news
+Q334,Country,Singapore,Singapore,,SGP,63,news
 Q334261,Person,Maria Miller,Maria Miller,British politician,,1,kb
 Q335697,Person,Anthony Albanese,Anthony Albanese,31st prime minister of Australia,,50,news
 Q336363,Person,Ali Larijani,Ali Larijani,Iranian politician and military officer (1958–2026),,7,news
@@ -794,7 +794,7 @@ Q3736499,Person,Krišjānis Kariņš,Krišjānis Kariņš,Latvian politician (bo
 Q3741557,Person,Federica Mogherini,Federica Mogherini,"Italian politician, former High Representative of the Union for Foreign Affairs",,4,news
 Q374481,Person,Manouchehr Mottaki,Manouchehr Mottaki,Iranian politician and diplomat (born 1953),,2,news
 Q37470,Organization,United Nations Security Council,Hội đồng Bảo an Liên Hợp Quốc,,,13,news
-Q376150,Organization,International Telecommunication Union,Liên minh Viễn thông Quốc tế,,,175,news
+Q376150,Organization,International Telecommunication Union,Liên minh Viễn thông Quốc tế,,,176,news
 Q3764667,Person,Muppavarapu Venkaiah Naidu,Muppavarapu Venkaiah Naidu,Vice President of India from 2017 to 2022,,3,news
 Q3776268,Person,Luis Almagro,Luis Almagro,"Uruguayan lawyer, diplomat, and politician",,4,news
 Q378027,Person,Igor Ivanov,Igor Sergeevich Ivanov,Russian diplomat,,2,news
@@ -828,7 +828,7 @@ Q403,Country,Serbia,Serbia,,SRB,29,news
 Q40495,Person,Pervez Musharraf,Pervez Musharraf,Pakistani soldier and politician (1943-2023),,2,kb
 Q40649,Person,Cristina Fernández de Kirchner,Cristina Fernández de Kirchner,president of Argentina from 2007 to 2015,,4,news
 Q40722,Person,Dilma Rousseff,Dilma Rousseff,"36th President of Brazil (2011-2016), 3rd President of the New Development Bank (BRICS)",,4,news
-Q408,Country,Australia,Úc,,AUS,193,news
+Q408,Country,Australia,Úc,,AUS,195,news
 Q4082839,Person,Andrei Belousov,Andrei Removich Belousov,Minister of Defense of the Russian Federation,,3,news
 Q40970,Organization,International Olympic Committee,Ủy ban Olympic Quốc tế,,,12,news
 Q41,Country,Greece,Hy Lạp,,GRC,53,news
@@ -836,19 +836,19 @@ Q41053,Organization,Hezbollah,Hezbollah,,,36,news
 Q4132780,Person,Mikhail Galuzin,Mikhail Galuzin,Russian diplomat,,7,news
 Q41395,Person,José Luis Rodríguez Zapatero,José Luis Rodríguez Zapatero,Spanish politician,,2,news
 Q414,Country,Argentina,Argentina,,ARG,48,news
-Q41550,Organization,Organization for Economic Cooperation and Development,Tổ chức Hợp tác và Phát triển Kinh tế,,,39,news
+Q41550,Organization,Organization for Economic Cooperation and Development,Tổ chức Hợp tác và Phát triển Kinh tế,,,40,news
 Q41563,Person,Julia Gillard,Julia Gillard,Prime Minister of Australia from 2010 to 2013,,3,news
 Q4157031,Person,François Delattre,François Delattre,French diplomat,,1,kb
 Q4163528,Person,Alexandre Padilha,Alexandre Padilha,Brazilian politician and Minister of Health of Brazil since 2025,,1,kb
 Q4164146,Person,Igor Dodon,Igor Dodon,5th President of Moldova from 2016 until 2020,,2,news
 Q41644,Organization,Warsaw Pact,Khối Warszawa,,,2,news
 Q4173083,Organization,Eurasian Economic Union,Liên minh Âu Á,,,6,news
-Q419,Country,Peru,Perú,,PER,17,news
+Q419,Country,Peru,Perú,,PER,18,news
 Q41914,Person,Manmohan Singh,Manmohan Singh,"Indian economist, bureaucrat, academician and politician",,3,kb
 Q41984,Organization,International Atomic Energy Agency,Cơ quan Năng lượng Nguyên tử Quốc tế,,,18,news
 Q423,Country,North Korea,Cộng hòa Dân chủ Nhân dân Triều Tiên,,PRK,87,news
 Q4230,Organization,Union of South American Nations,Liên minh các Quốc gia Nam Mỹ,,,12,news
-Q424,Country,Cambodia,Campuchia,,KHM,48,news
+Q424,Country,Cambodia,Campuchia,,KHM,49,news
 Q42402111,Person,Jan Lipavský,Jan Lipavský,"Czech data analyst, manager and politician",,2,news
 Q42410,Person,Evo Morales,Evo Morales,president of Bolivia from 2006 to 2019,,4,news
 Q42418,Organization,Taliban,Taliban,,,50,news
@@ -897,7 +897,7 @@ Q456759,Person,Penny Wong,Penny Wong,Australian politician,,32,news
 Q457757,Person,Gleisi Hoffmann,Gleisi Hoffmann,Brazilian politician and lawyer,,2,news
 Q457786,Person,Rodrigo Duterte,Rodrigo Duterte,President of the Philippines from 2016 to 2022 (born 1945),,13,news
 Q45785,Person,Kim Dae-jung,Kim Dae-jung,8th President of the Republic of Korea (1924–2009),,1,kb
-Q458,Organization,European Union,Liên minh châu Âu,,,233,news
+Q458,Organization,European Union,Liên minh châu Âu,,,235,news
 Q46052,Person,Anders Fogh Rasmussen,Anders Fogh Rasmussen,former Prime Minister of Denmark and former Secretary General of NATO,,4,news
 Q461710,Person,Asha-Rose Migiro,Asha-Rose Migiro,Tanzanian politician and UN Deputy-Secretary General,,1,kb
 Q46227987,Person,Eduard Heger,Eduard Heger,Slovak politician,,1,kb
@@ -941,11 +941,11 @@ Q48321355,Person,Stéphane Séjourné,Stéphane Séjourné,French politician (bo
 Q483672,Person,Ali Abdullah Saleh,Ali Abdullah Saleh,President of North Yemen (1978–1990) and Yemen (1990–2012),,2,news
 Q48405,Person,Han Zheng,Hàn Chính,Vice President of the People's Republic of China,,9,news
 Q484605,Person,Christine Lagarde,Christine Lagarde,President of the European Central Bank,,2,news
-Q485207,Organization,Shanghai Cooperation Organisation,Tổ chức Hợp tác Thượng Hải,,,11,news
+Q485207,Organization,Shanghai Cooperation Organisation,Tổ chức Hợp tác Thượng Hải,,,13,news
 Q4866775,Person,Bashar Jaafari,Bashar Jaafari,Syrian diplomat,,2,news
 Q487304,Person,Israel Katz,Israel Katz,"Israeli politician, Minister of Defense of Israel",,19,news
 Q4877021,Person,Beata Szydło,Beata Szydło,"Polish politician, former Prime Minister of Poland, member of European Parliament",,4,news
-Q48852287,Organization,Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương,,,6,news
+Q48852287,Organization,Comprehensive and Progressive Agreement for Trans-Pacific Partnership,Hiệp định Đối tác Toàn diện và Tiến bộ xuyên Thái Bình Dương,,,18,news
 Q488981,Organization,European Bank for Reconstruction and Development,Ngân hàng Tái thiết và Phát triển châu Âu,,,5,news
 Q48905549,Person,Nicos Christodoulides,Nicos Christodoulides,"Cypriot politician, 8th and current President of Cyprus (2023–)",,4,news
 Q49067,Person,Gabi Ashkenazi,Gabi Ashkenazi,Israeli military officer and politician,,3,news
@@ -1239,9 +1239,9 @@ Q65539,Person,Peter Altmaier,Peter Altmaier,German politician,,1,kb
 Q65640221,Person,Nicu Popescu,Nicu Popescu,"Moldovan politician, former Minister of Foreign Affairs",,3,news
 Q66094865,Person,Denys Shmyhal,Denys Shmyhal,"Ukrainian politician, former Prime Minister of Ukraine (2020–2025)",,24,news
 Q6623799,Person,Jorge Arreaza,Jorge Arreaza,Venezuelan politician (born 1973),,7,news
-Q664,Country,New Zealand,New Zealand,,NZL,88,news
+Q664,Country,New Zealand,New Zealand,,NZL,90,news
 Q6659788,Person,Liviu Dragnea,Liviu Dragnea,Romanian politician (born 1962),,2,news
-Q668,Country,India,Ấn Độ,,IND,148,news
+Q668,Country,India,Ấn Độ,,IND,149,news
 Q66809451,Person,Oleksandr Kubrakov,Oleksandr Kubrakov,Ukrainian politician,,1,kb
 Q66973646,Person,Bridget Brink,Bridget Brink,American diplomat,,4,news
 Q672,Country,Tuvalu,Tuvalu,,TUV,21,news
@@ -1298,7 +1298,7 @@ Q7172,Organization,Arab League,Liên đoàn Ả Rập,,,27,news
 Q7173778,Person,Peter Dutton,Peter Dutton,Australian former politician (born 1970),,5,news
 Q7178,Organization,International Red Cross and Red Crescent Movement,Phong trào Chữ thập đỏ và Trăng lưỡi liềm đỏ quốc tế,,,7,news
 Q7183082,Person,"Philip ""Brave"" Davis","Philip ""Brave"" Davis",Bahamian politician (born 1951),,3,kb
-Q7184,Organization,NATO,NATO,,,60,news
+Q7184,Organization,NATO,NATO,,,61,news
 Q718601,Person,Nana Akufo-Addo,Nana Akufo-Addo,President of Ghana from 2017 to 2025,,3,news
 Q7199798,Person,Piyush Goyal,Piyush Goyal,Indian politician,,5,kb
 Q72099398,Person,Faisal bin Farhan,Faisal bin Farhan,Saudi Foreign Minister (2019–present),,13,news
@@ -1306,7 +1306,7 @@ Q7216297,Person,Qin Gang,Tần Cương,former Foreign Affairs Minister of China,
 Q72245,Person,Thomas Bach,Thomas Bach,"German fencer, lawyer and sports official; 9th president of the International Olympic Committee since 2013",,6,news
 Q723506,Person,Yoav Gallant,Yoav Gallant,Israeli politician and former military officer (born 1958),,14,news
 Q72409737,Person,Tan See Leng,Tan See Leng,"Singaporean politician, businessman, medical practitioner and entrepreneur",,2,news
-Q7268405,Organization,The Quad,Đối thoại Tứ giác An ninh,,,4,news
+Q7268405,Organization,The Quad,Đối thoại Tứ giác An ninh,,,8,news
 Q727798,Person,Sajid Javid,Sajid Javid,British politician (born 1969),,3,news
 Q730,Country,Suriname,Suriname,,SUR,14,news
 Q7308461,Person,Regina Doherty,Regina Doherty,Irish Fine Gael politician (b. 1971),,1,kb
@@ -1333,7 +1333,7 @@ Q750,Country,Bolivia,Bolivia,,BOL,29,news
 Q7518284,Person,Simon Birmingham,Simon Birmingham,Australian politician,,2,news
 Q7518922,Person,Simon Harris,Simon Harris,Tánaiste (Deputy Prime Minister) of Ireland (born 1986),,14,news
 Q754,Country,Trinidad and Tobago,Trinidad và Tobago,,TTO,14,news
-Q756617,Country,Kingdom of Denmark,Vương quốc Đan Mạch,,,49,news
+Q756617,Country,Kingdom of Denmark,Vương quốc Đan Mạch,,,50,news
 Q757,Country,Saint Vincent and the Grenadines,Saint Vincent và Grenadines,,VCT,16,news
 Q75967824,Person,Hamish Falconer,Hamish Falconer,"British politician, from 2024, Member of Parliament for Lincoln",,2,news
 Q76,Person,Barack Obama,Barack Obama,44th President of the United States (2009–2017),,32,news
@@ -1351,16 +1351,16 @@ Q77,Country,Uruguay,Uruguay,,URY,21,news
 Q7711,Person,Jean-Marc Ayrault,Jean-Marc Ayrault,Prime Minister of France (2012-2014),,4,news
 Q774,Country,Guatemala,Guatemala,,GTM,15,news
 Q7747,Person,Vladimir Putin,Vladimir Vladimirovich Putin,President of the Russian Federation,,252,news
-Q7768,Organization,ASEAN,Hiệp hội các quốc gia Đông Nam Á,,,63,news
+Q7768,Organization,ASEAN,Hiệp hội các quốc gia Đông Nam Á,,,62,news
 Q7779,Organization,Commonwealth of Independent States,Cộng đồng các Quốc gia Độc lập,,,12,news
 Q778,Country,The Bahamas,Bahamas,,BHS,15,news
 Q7785,Organization,Commonwealth of Nations,Khối Thịnh vượng chung Anh,,,54,news
 Q77897101,Person,Vinay Mohan Kwatra,Vinay Mohan Kwatra,Indian diplomat,,2,news
-Q7795,Organization,Organization of the Petroleum Exporting Countries,Tổ chức các nước xuất khẩu dầu lửa,,,14,news
+Q7795,Organization,Organization of the Petroleum Exporting Countries,Tổ chức các nước xuất khẩu dầu lửa,,,13,news
 Q7801,Organization,International Court of Justice,Tòa án Công lý Quốc tế,,,8,news
 Q7804,Organization,International Monetary Fund,Quỹ Tiền tệ Quốc tế,,,29,news
-Q7809,Organization,UNESCO,"Tổ chức Giáo dục, Khoa học và Văn hóa Liên Hợp Quốc",,,180,news
-Q7817,Organization,World Health Organization,Tổ chức Y tế Thế giới,,,205,news
+Q7809,Organization,UNESCO,"Tổ chức Giáo dục, Khoa học và Văn hóa Liên Hợp Quốc",,,181,news
+Q7817,Organization,World Health Organization,Tổ chức Y tế Thế giới,,,206,news
 Q78170311,Person,David Lipton,David Lipton,American economist,,2,news
 Q7821917,Person,Antony Blinken,Antony Blinken,American lawyer and diplomat (born 1962) and former United States Secretary of State (2021–2025),,126,news
 Q7825,Organization,World Trade Organization,Tổ chức Thương mại Thế giới,,,150,news
@@ -1379,7 +1379,7 @@ Q79291635,Person,Mykola Solsky,Mykola Solsky,"Ukrainian politician, lawyer",,1,k
 Q7934206,Person,Ahmed al-Sharaa,Ahmed al-Sharaa,President of Syria since 2025,,15,news
 Q79358625,Person,Manuel Marrero Cruz,Manuel Marrero Cruz,Prime Minister of the Republic of Cuba,,5,news
 Q7937671,Person,Vivian Balakrishnan,Vivian Balakrishnan,Singaporean politician,,3,news
-Q794,Country,Iran,Iran,,IRN,222,news
+Q794,Country,Iran,Iran,,IRN,223,news
 Q7984081,Person,Wesley Simina,Wesley Simina,Federated States of Micronesia politician,,2,news
 Q799556,Person,Cilia Flores,Cilia Flores,First Lady of Venezuela from 2013 to 2026,,2,news
 Q800,Country,Costa Rica,Costa Rica,,CRI,14,news
@@ -1394,26 +1394,26 @@ Q8077259,Person,Åsmund Grøver Aukrust,Åsmund Grøver Aukrust,Norwegian politi
 Q808173,Person,Barham Salih,Barham Salih,President of Iraq (2018-2022),,2,news
 Q810,Country,Jordan,Jordan,,JOR,41,news
 Q811,Country,Nicaragua,Nicaragua,,NIC,18,news
-Q81299,Organization,Organization for Security and Co-operation in Europe,Tổ chức An ninh và Hợp tác châu Âu,,,58,news
+Q81299,Organization,Organization for Security and Co-operation in Europe,Tổ chức An ninh và Hợp tác châu Âu,,,59,news
 Q813,Country,Kyrgyzstan,Kyrgyzstan,,KGZ,27,news
 Q813067,Person,Beat Jans,Beat Jans,Swiss politician and Federal Councillor,,2,news
-Q817,Country,Kuwait,Kuwait,,KWT,24,news
-Q819,Country,Laos,Lào,,LAO,25,news
+Q817,Country,Kuwait,Kuwait,,KWT,25,news
+Q819,Country,Laos,Lào,,LAO,26,news
 Q82151,Organization,Food and Agriculture Organization of the United Nations,Tổ chức Lương thực và Nông nghiệp Liên Hợp Quốc,,,8,news
 Q822,Country,Lebanon,Liban,,LBN,60,news
 Q826,Country,Maldives,Maldives,,MDV,17,news
 Q826700,Organization,International Energy Agency,Cơ quan Năng lượng Quốc tế,,,30,news
 Q8291839,Person,He Lifeng,Hà Lập Phong,Vice Premier of the People's Republic of China,,3,news
 Q83201,Organization,Non-Aligned Movement,Phong trào không liên kết,,,7,news
-Q833,Country,Malaysia,Malaysia,,MYS,61,news
+Q833,Country,Malaysia,Malaysia,,MYS,63,news
 Q83375533,Person,Olga Lyubimova,Olga Lyubimova,Russian politician and current Minister of Culture for the Russian Federation,,2,news
 Q83380758,Person,Dmitry Grigorenko,Dmitry Grigorenko,Chief of Staff for the Government of Russian Federation,,2,news
 Q8340313,Person,Chen Wenqing,Trần Văn Thanh,Member of the 20th Politburo of the Chinese Communist Party,,1,kb
-Q836,Country,Myanmar,Myanma,,MMR,51,news
+Q836,Country,Myanmar,Myanma,,MMR,52,news
 Q837,Country,Nepal,Nepal,,NPL,21,news
 Q843,Country,Pakistan,Pakistan,,PAK,76,news
 Q8440,Person,Hugo Chávez,Hugo Chávez,30th and 33rd President of Venezuela,,2,news
-Q846,Country,Qatar,Qatar,,QAT,75,news
+Q846,Country,Qatar,Qatar,,QAT,76,news
 Q846656,Organization,United Nations Relief and Works Agency for Palestine Refugees in the Near East,UNRWA,,,11,news
 Q851,Country,Saudi Arabia,Ả Rập Xê Út,,SAU,120,news
 Q854,Country,Sri Lanka,Sri Lanka,,LKA,33,news
@@ -1423,30 +1423,30 @@ Q85991458,Person,Justin Tkachenko,Justin Tkachenko,Papua New Guinean politician,
 Q863,Country,Tajikistan,Tajikistan,,TJK,17,news
 Q863496,Person,Binali Yıldırım,Binali Yıldırım,Prime Minister of Turkey (born 1955),,5,news
 Q865,Country,Taiwan,Đài Loan,,TWN,35,news
-Q869,Country,Thailand,Thái Lan,,THA,65,news
+Q869,Country,Thailand,Thái Lan,,THA,66,news
 Q874,Country,Turkmenistan,Turkmenistan,,TKM,16,news
-Q878,Country,United Arab Emirates,các Tiểu vương quốc Ả Rập Thống nhất,,ARE,97,news
-Q881,Country,Vietnam,Việt Nam,,VNM,456,news
+Q878,Country,United Arab Emirates,các Tiểu vương quốc Ả Rập Thống nhất,,ARE,98,news
+Q881,Country,Vietnam,Việt Nam,,VNM,458,news
 Q88158,Person,Julia Klöckner,Julia Klöckner,German politician,,1,kb
-Q884,Country,South Korea,Hàn Quốc,,KOR,118,news
+Q884,Country,South Korea,Hàn Quốc,,KOR,119,news
 Q8880,Organization,European Commission,Ủy ban châu Âu,,,36,news
 Q8886,Organization,European Council,Hội đồng châu Âu,,,13,news
 Q8889,Organization,European Parliament,Nghị viện châu Âu,,,26,news
 Q889,Country,Afghanistan,Afghanistan,,AFG,28,news
-Q8908,Organization,Council of Europe,Ủy hội châu Âu,,,50,news
+Q8908,Organization,Council of Europe,Ủy hội châu Âu,,,51,news
 Q890971,Person,Bohuslav Sobotka,Bohuslav Sobotka,Czech politician,,4,news
 Q902,Country,Bangladesh,Bangladesh,,BGD,30,news
 Q9056861,Person,Patricia Bullrich,Patricia Bullrich,Argentine politician,,2,news
 Q9094,Person,José Mujica,José Mujica,Uruguayan guerrilla fighter and politician,,6,news
 Q9151911,Person,Andrzej Duda,Andrzej Duda,"politician and lawyer, president of Poland from 2015 to 2025",,33,news
-Q916,Country,Angola,Angola,,AGO,18,news
+Q916,Country,Angola,Angola,,AGO,17,news
 Q917,Country,Bhutan,Bhutan,,BTN,9,news
 Q920403,Person,Micheál Martin,Micheál Martin,"Taoiseach (Prime Minister) of Ireland (2020–2022, 2025–present)",,13,news
-Q921,Country,Brunei,Brunei,,BRN,17,news
+Q921,Country,Brunei,Brunei,,BRN,19,news
 Q924,Country,Tanzania,Tanzania,,TZA,19,news
 Q9268379,Person,Gitanas Nausėda,Gitanas Nausėda,President of Lithuania since 2019,,13,news
 Q927550,Person,Malcolm Turnbull,Malcolm Turnbull,Prime Minister of Australia from 2015 to 2018,,19,news
-Q928,Country,Philippines,Philippines,,PHL,55,news
+Q928,Country,Philippines,Philippines,,PHL,56,news
 Q929,Country,Central African Republic,Cộng hòa Trung Phi,,CAF,13,news
 Q929248,Person,Dacian Cioloș,Dacian Cioloș,64th Prime Minister of Romania (2015-2017),,3,news
 Q93181,Person,Ehud Olmert,Ehud Olmert,Prime Minister of Israel from 2006 to 2009,,1,kb
@@ -1466,7 +1466,7 @@ Q954,Country,Zimbabwe,Zimbabwe,,ZWE,31,news
 Q9545,Person,Tony Blair,Tony Blair,Prime Minister of the United Kingdom from 1997 to 2007,,7,news
 Q958,Country,South Sudan,Nam Sudan,,SSD,15,news
 Q95984587,Person,Simona Halperin,Simona Halperin,Israeli Ambassador to Singapore and East Timor,,2,news
-Q96,Country,Mexico,México,,MEX,54,news
+Q96,Country,Mexico,México,,MEX,55,news
 Q96058561,Person,Olha Stefanishyna,Olha Stefanishyna,Deputy Prime Minister for European and Euro-Atlantic Integration of Ukraine,,3,news
 Q962,Country,Benin,Bénin,,BEN,15,news
 Q963,Country,Botswana,Botswana,,BWA,15,news

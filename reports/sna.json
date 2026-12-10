@@ -2,57 +2,58 @@
  "small_world": {
   "full": {
    "nodes": 2130,
-   "edges": 9734,
-   "avg_degree": 9.14,
-   "L": 3.0583,
+   "edges": 9773,
+   "avg_degree": 9.177,
+   "L": 3.0575,
    "diameter": 6,
-   "C": 0.5087,
-   "ln_n_over_ln_k": 3.464,
-   "share_within_3_hops": 0.7849,
+   "C": 0.5088,
+   "ln_n_over_ln_k": 3.457,
+   "share_within_3_hops": 0.7853,
    "distance_hist": {
-    "1": 9734,
-    "2": 345321,
-    "3": 1424718,
-    "4": 478190,
-    "5": 9371,
+    "1": 9773,
+    "2": 346452,
+    "3": 1424266,
+    "4": 477477,
+    "5": 9366,
     "6": 51
    },
    "erdos_renyi": {
-    "L": 3.7077,
+    "L": 3.7019,
     "L_sd": 0.002,
     "C": 0.0043,
     "C_sd": 0.0004,
-    "L_ratio": 0.825,
-    "C_ratio": 117.8,
-    "sigma": 142.81,
+    "L_ratio": 0.826,
+    "C_ratio": 117.55,
+    "sigma": 142.33,
     "distance_hist": {
-     "1": 9734.0,
-     "2": 86764.4,
-     "3": 628301.2,
-     "4": 1374421.0,
-     "5": 167136.25,
-     "6": 602.05,
-     "7": 0.35
+     "1": 9773.0,
+     "2": 87455.2,
+     "3": 634376.95,
+     "4": 1372983.15,
+     "5": 161806.4,
+     "6": 564.25,
+     "7": 0.3
     }
    },
    "same_degrees": {
-    "L": 3.0578,
-    "L_sd": 0.0088,
-    "C": 0.2269,
-    "C_sd": 0.0037,
-    "L_ratio": 1.0,
-    "C_ratio": 2.24,
-    "sigma": 2.24,
+    "L": 3.0553,
+    "L_sd": 0.0079,
+    "C": 0.2257,
+    "C_sd": 0.0053,
+    "L_ratio": 1.001,
+    "C_ratio": 2.25,
+    "sigma": 2.25,
     "distance_hist": {
-     "1": 9731.85,
-     "2": 365646.15,
-     "3": 1405321.15,
-     "4": 443177.2,
-     "5": 31923.75,
-     "6": 2486.15,
-     "7": 260.2,
-     "8": 11.8,
-     "9": 0.5
+     "1": 9771.55,
+     "2": 366627.35,
+     "3": 1409170.95,
+     "4": 442493.3,
+     "5": 31201.8,
+     "6": 1885.75,
+     "7": 153.85,
+     "8": 17.0,
+     "9": 0.35,
+     "10": 0.05
     }
    }
   },
@@ -943,50 +944,76 @@
  },
  "communities": {
   "runs": 20,
-  "modularity_best": 0.4029,
-  "modularity_mean": 0.3954,
+  "modularity_best": 0.4004,
+  "modularity_mean": 0.3945,
   "n_communities_range": [
-   7,
-   11
+   8,
+   13
   ],
-  "ari_mean": 0.534,
-  "ari_min": 0.312,
+  "ari_mean": 0.526,
+  "ari_min": 0.294,
   "label_propagation": {
-   "n_communities": 13,
-   "largest": 2104,
-   "modularity": 0.0033
+   "n_communities": 14,
+   "largest": 2101,
+   "modularity": 0.0035
   },
   "communities": [
    {
     "id": 1,
-    "size": 503,
-    "internal_weight_share": 0.612,
-    "in_network_core": 5,
+    "size": 548,
+    "internal_weight_share": 0.631,
+    "in_network_core": 6,
     "nucleus": [
      "Vietnam",
      "Tô Lâm",
      "Phạm Minh Chính",
-     "People's Republic of China",
-     "Japan"
+     "Australia",
+     "People's Republic of China"
     ]
    },
    {
     "id": 2,
-    "size": 373,
-    "internal_weight_share": 0.642,
-    "in_network_core": 12,
+    "size": 465,
+    "internal_weight_share": 0.539,
+    "in_network_core": 8,
     "nucleus": [
-     "Israel",
-     "Hamas",
-     "United States",
-     "Iran",
-     "Antony Blinken"
+     "Ukraine",
+     "Russia",
+     "United Kingdom",
+     "European Union",
+     "France"
     ]
    },
    {
     "id": 3,
-    "size": 348,
-    "internal_weight_share": 0.611,
+    "size": 298,
+    "internal_weight_share": 0.596,
+    "in_network_core": 9,
+    "nucleus": [
+     "Israel",
+     "United States",
+     "Hamas",
+     "Iran",
+     "Hezbollah"
+    ]
+   },
+   {
+    "id": 4,
+    "size": 289,
+    "internal_weight_share": 0.582,
+    "in_network_core": 10,
+    "nucleus": [
+     "Vladimir Putin",
+     "Volodymyr Zelenskyy",
+     "Donald Trump",
+     "Joe Biden",
+     "Emmanuel Macron"
+    ]
+   },
+   {
+    "id": 5,
+    "size": 274,
+    "internal_weight_share": 0.591,
     "in_network_core": 0,
     "nucleus": [
      "United Nations",
@@ -997,74 +1024,48 @@
     ]
    },
    {
-    "id": 4,
-    "size": 265,
-    "internal_weight_share": 0.482,
-    "in_network_core": 5,
-    "nucleus": [
-     "Ukraine",
-     "France",
-     "Germany",
-     "Canada",
-     "Italy"
-    ]
-   },
-   {
-    "id": 5,
-    "size": 262,
-    "internal_weight_share": 0.566,
-    "in_network_core": 9,
-    "nucleus": [
-     "Volodymyr Zelenskyy",
-     "Vladimir Putin",
-     "Donald Trump",
-     "Joe Biden",
-     "Emmanuel Macron"
-    ]
-   },
-   {
     "id": 6,
-    "size": 195,
-    "internal_weight_share": 0.391,
-    "in_network_core": 3,
+    "size": 126,
+    "internal_weight_share": 0.437,
+    "in_network_core": 2,
     "nucleus": [
-     "Russia",
-     "United Kingdom",
-     "European Union",
-     "North Korea",
-     "Mauritius"
+     "Antony Blinken",
+     "Sergey Lavrov",
+     "Wang Yi",
+     "Marco Rubio",
+     "Dmytro Kuleba"
     ]
    },
    {
     "id": 7,
-    "size": 86,
-    "internal_weight_share": 0.496,
-    "in_network_core": 1,
-    "nucleus": [
-     "Australia",
-     "Anthony Albanese",
-     "Scott Morrison",
-     "Mike Pompeo",
-     "Manasseh Sogavare"
-    ]
-   },
-   {
-    "id": 8,
-    "size": 50,
-    "internal_weight_share": 0.485,
+    "size": 41,
+    "internal_weight_share": 0.489,
     "in_network_core": 0,
     "nucleus": [
      "Ireland",
      "Slovenia",
-     "Bangladesh",
-     "Kosovo",
-     "Aleksandar Vučić"
+     "European Council summit",
+     "Aleksandar Vučić",
+     "Kosovo"
+    ]
+   },
+   {
+    "id": 8,
+    "size": 37,
+    "internal_weight_share": 0.424,
+    "in_network_core": 0,
+    "nucleus": [
+     "Lương Cường",
+     "Chile",
+     "Argentina",
+     "Peru",
+     "International Monetary Fund"
     ]
    },
    {
     "id": 9,
     "size": 30,
-    "internal_weight_share": 0.439,
+    "internal_weight_share": 0.447,
     "in_network_core": 0,
     "nucleus": [
      "Azerbaijan",
@@ -1076,15 +1077,25 @@
    },
    {
     "id": 10,
-    "size": 18,
-    "internal_weight_share": 0.396,
+    "size": 20,
+    "internal_weight_share": 0.41,
     "in_network_core": 0,
     "nucleus": [
-     "Lương Cường",
-     "Chile",
-     "Peru",
-     "Dina Boluarte",
-     "Gabriel Boric"
+     "Bangladesh",
+     "Myanmar",
+     "Aung San Suu Kyi",
+     "Muhammad Hasan Mahmud",
+     "Abul Hassan Mahmood Ali"
+    ]
+   },
+   {
+    "id": 11,
+    "size": 2,
+    "internal_weight_share": 0.667,
+    "in_network_core": 0,
+    "nucleus": [
+     "Wiliame Katonivere",
+     "Frank Bainimarama"
     ]
    }
   ]

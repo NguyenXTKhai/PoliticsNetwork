@@ -11,7 +11,7 @@ data/processed/relations.jsonl + data/entities/*  ->  data/graph/{nodes,edges}.j
   (Entity)-[:PARTY_TO]->(Agreement), (Entity)-[:ATTENDED]->(Event).
 * Structural edges from Wikidata, only between nodes already in the graph:
   (Person)-[:LEADER_OF {role, title, start, end}]->(Country|Organization),
-  (Country)-[:MEMBER_OF]->(Organization).
+  (Country)-[:MEMBER_OF]->(Organization), corrected by data/entities/manual_memberships.csv.
 * KB enrichment (--kb-min-mentions N, 0 = off): a person who is linked by full name in >= N news
   sentences and holds a Wikidata position at a node already in the graph is added with that
   structural edge (node origin = "kb"; all other nodes have origin = "news").
@@ -282,11 +282,19 @@ def main() -> None:
                       "last_date": "" if open_term else max(e for _, e in terms),
                       "sources": {"wikidata": 1}, "langs": {}, "evidence": []})
         n_struct[typ] += 1
-    for m in read_csv("memberships.csv"):
-        if m["country"] in in_graph and m["org"] in in_graph:
-            edges.append({"source": m["country"], "target": m["org"], "type": "MEMBER_OF", "weight": 1,
+    # Wikidata misses some memberships (it puts the Netherlands / Denmark in the EU, not the Kingdom of ...)
+    # and has stale ones (Australia in ASEAN): manual_memberships.csv adds / removes them
+    members = {(m["country"], m["org"]): "wikidata" for m in read_csv("memberships.csv")}
+    for m in read_csv("manual_memberships.csv"):
+        if m["action"] == "add":
+            members[(m["country"], m["org"])] = "manual"
+        else:
+            members.pop((m["country"], m["org"]), None)
+    for (country, org), src in members.items():
+        if country in in_graph and org in in_graph:
+            edges.append({"source": country, "target": org, "type": "MEMBER_OF", "weight": 1,
                           "confidence": 1.0, "directed": True, "first_date": "", "last_date": "",
-                          "sources": {"wikidata": 1}, "langs": {}, "evidence": []})
+                          "sources": {src: 1}, "langs": {}, "evidence": []})
             n_struct["MEMBER_OF"] += 1
 
     nodes = [info[q] for q in sorted(in_graph) if q in info] + extra_nodes

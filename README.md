@@ -14,7 +14,7 @@ news sentence behind every step.
 | | Requirement | Result |
 |---|---|---|
 | Nodes | ≥ 2,000 | **2,130** (1,822 extracted from news, 308 added from Wikidata) |
-| Edges | ≥ 5,000 | **11,644** |
+| Edges | ≥ 5,000 | **11,687** |
 | Relation types | ≥ 10 | **16** (11 extracted from text + 5 structural) |
 | Precision | > 90% | **92.7%** raw (Wilson 95% CI 89.2–95.1%), **93.4%** weighted by relation type (CI 90.8–96.0%), on 314 manually labelled relations |
 
@@ -23,7 +23,7 @@ news sentence behind every step.
 - Inter-annotator agreement on a blind double-annotated subset of 108: 83.3% raw, Cohen's κ = 0.26
   (low because ~87% of the labels are positive - the kappa paradox).
 - Nodes added from Wikidata (KB enrichment): 96.7% correct on 60 sampled nodes.
-- Network: one connected component, average degree 9.1, average shortest path 3.06 (exact), 10 Louvain communities
+- Network: one connected component, average degree 9.2, average shortest path 3.06 (exact), 11 Louvain communities
   (modularity 0.40), an innermost core of 35 entities. Statistics: [reports/stats.md](reports/stats.md);
   small world, ranking, communities and core: [reports/sna.md](reports/sna.md).
 - Small world (diplomatic relations, 1,157 nodes): two nodes are 3.05 steps apart on average, 76% of the pairs at most 3 steps,
@@ -90,11 +90,13 @@ PoliticsNetwork/
 │   ├── chatbot/                   # step 8: linker.py, plan.py, graph.py, llm.py, engine.py
 │   ├── ask.py                     # step 8: ask a question on the command line
 │   ├── webapp/                    # step 8: server.py (FastAPI), record_demo.py and static/ (the built page, do not edit)
-│   └── eval_chatbot.py            # step 9: question understanding on data/eval/chatbot_questions.jsonl
+│   ├── eval_chatbot.py            # step 9: question understanding on data/eval/chatbot_questions.jsonl
+│   └── eval_gold.py               # step 9: gold answers computed without the chatbot (end-to-end test)
 ├── web/                           # step 8: React sources of the web interface (chat, reasoning graph, explorer, SNA);
 │                                  #   src/ui.jsx = UI components, src/style.css = Tailwind theme and graph styles
 ├── data/eval/chatbot_questions.jsonl  # 90 test questions with gold plans (step 9)
 ├── data/eval/chatbot_questions_en.jsonl  # English translations of the 34 test questions (step 9, --english)
+├── data/eval/chatbot_gold_answers.jsonl  # 31 questions with gold answers from src/eval_gold.py (step 9, --gold-answers)
 ├── data/demo/                     # questions recorded for the demo and their answers (step 8)
 ├── docker-compose.yml             # Neo4j 5.26 + APOC + GDS; Ollama (profile "chatbot")
 ├── environment.yml                # conda environment (Python 3.12 + requirements.txt)
@@ -140,7 +142,7 @@ Properties: `name`, `name_vi`, `description`, `iso3` (countries), `degree`, `fir
 | `ATTENDED` | 792 | text | attended an `Event` node |
 | `LEADER_OF` | 1,604 | Wikidata | Person → Country / Organization (one edge per position title; `terms` list) |
 | `AMBASSADOR_OF` | 111 | Wikidata | Person → Country |
-| `MEMBER_OF` | 1,895 | Wikidata | Country → Organization |
+| `MEMBER_OF` | 1,938 | Wikidata (+ manual fixes) | Country → Organization |
 
 Edge properties: `weight` (number of supporting sentences, or number of terms for `LEADER_OF`), `confidence`,
 `directed`, `first_date`, `last_date`, `sources` / `langs` (JSON counts), `evidence` (JSON list of up to 3
@@ -228,7 +230,7 @@ The repository freezes every non-deterministic input, so the graph and all numbe
 
 ```powershell
 docker compose up -d
-python src/build_graph.py      # -> data/graph/ (2,130 nodes, 11,644 edges, 16 types)
+python src/build_graph.py      # -> data/graph/ (2,130 nodes, 11,687 edges, 16 types)
 python src/load_neo4j.py       # -> Neo4j (wipes and reloads)
 python src/stats.py            # -> reports/stats.*, reports/figures/, data/graph/network.graphml
 python src/sna.py              # -> reports/sna.*, reports/figures/sna_*.png, data/graph/node_metrics.csv (~3 min)
@@ -267,7 +269,10 @@ two alias dictionaries:
 - `aliases_cs.json` — short names / acronyms, matched case-sensitively (`"Anh"`, `"Mỹ"`, `"NATO"`, `"LHQ"`)
 
 Vietnamese press names are added in `manual_aliases.csv` (`alias,enwiki`). Wrong (vandalised) Wikidata
-labels are corrected in `LABEL_FIX` / `BAD_ALIAS` inside `seed_wikidata.py`.
+labels are corrected in `LABEL_FIX` / `BAD_ALIAS` inside `seed_wikidata.py`. Wikidata membership gaps are
+corrected in `manual_memberships.csv` (applied by `build_graph.py`): it records the Netherlands / Denmark
+memberships on the constituent country, not on the *Kingdom of …* used in the graph (EU, NATO, OECD, WHO …), still lists
+Australia in ASEAN and Angola in OPEC, and lacks the members of the Quad, CPTPP and RCEP and some of the GCC and SCO.
 Re-running fetches a newer Wikidata snapshot, so ids, positions and aliases may differ.
 
 ### Step 2 — Crawl news articles (resumable)
@@ -524,6 +529,21 @@ until then China is under-ranked in the SNA results.
 
 Both splits were written by the same author as the code, so real users will probably see a lower rate.
 It measures question understanding, not the correctness of the graph (step 7).
+
+**End to end, against gold answers computed without the chatbot.** The gold plans above run on the same engine and graph
+as the chatbot, so an error in either stays invisible (the missing EU / NATO memberships of the Netherlands and Denmark,
+see step 1, did). `src/eval_gold.py` computes the answers of 31 more questions (8 one-hop, 4 with two conditions,
+5 two-hop and 4 three-hop through memberships and offices, 4 paths, 3 rankings, 3 with a date filter) directly from
+`data/graph/edges.json` in plain Python; `--gold-answers` asks the whole chatbot and scores the answers it returns:
+
+```powershell
+python src/eval_gold.py                     # -> data/eval/chatbot_gold_answers.jsonl (re-run after build_graph.py)
+python src/eval_chatbot.py --gold-answers   # -> reports/chatbot_eval_gold.json, .md
+```
+
+Score = share of the 5 strongest gold answers (rankings: 3) found in the chatbot's answer list; the chatbot may list more,
+because it also credits a leader's action to the country. A path scores 1 if it is as short as the shortest path and
+passes only nodes of shortest paths.
 
 ## Daily commands
 

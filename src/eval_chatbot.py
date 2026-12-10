@@ -8,6 +8,8 @@ Usage:
     python src/eval_chatbot.py                 # keyword planner, plus the model if it is available
     python src/eval_chatbot.py --answers       # also let the model write the answers and count rejected ones
     python src/eval_chatbot.py --split test --english   # the test questions translated to English, same gold plans
+    python src/eval_chatbot.py --gold-answers  # end to end: the answers the chatbot returns against gold answers
+                                               # computed without the chatbot (src/eval_gold.py)
 """
 from __future__ import annotations
 
@@ -38,6 +40,51 @@ def f1(gold: set, pred: set) -> float:
     return 2 * len(gold & pred) / (len(gold) + len(pred))
 
 
+def predicted(r: dict, metric: str) -> list[str]:
+    """Node ids the chatbot answered: the answer list, the ranking table, or the nodes of its first path."""
+    if metric == "path":
+        return r["answers"][0]["id"].split("|") if r["answers"] else []
+    return [a["id"] for a in r["answers"]] or [t["id"] for t in r["table"] if "id" in t]
+
+
+def score(q: dict, got: list[str]) -> float:
+    """recall of the gold answers; a path counts when it is as short as the gold one and passes only gold nodes."""
+    if q["metric"] == "path":
+        return float(len(got) - 1 == q["hops"] and set(got[1:-1]) <= set(q["gold"]))
+    return len(set(q["gold"]) & set(got)) / len(q["gold"])
+
+
+def gold_answers(bot: Chatbot, by_name: dict) -> None:
+    qs = [json.loads(x) for x in (ROOT / "data/eval/chatbot_gold_answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows = []
+    for q in qs:
+        r = bot.ask(q["question"])
+        got, linked = predicted(r, q["metric"]), {e["id"] for e in r["entities"]}
+        rows.append({"id": q["id"], "kind": q["kind"], "question": q["question"], "score": round(score(q, got), 3),
+                     "entities_ok": {by_name[n][0] for n in q["entities"]} <= linked, "planner": r["planner"],
+                     "writer": r["writer"], "seconds": round(sum(r["seconds"].values()), 1),
+                     "gold": q["gold_names"], "answered": [bot.lk.name(x) for x in got[:10]]})
+        print(f"{q['id']:>4} {q['kind']:<12} {rows[-1]['score']:.2f} {r['planner']:<5} {q['question']}")
+    kinds = list(dict.fromkeys(r["kind"] for r in rows))
+    mean = lambda rs, k: sum(r[k] for r in rs) / len(rs)  # noqa: E731
+    model = bot.llm.model if bot.has_llm else "none (keyword planner only)"
+    md = ["# Chatbot: end-to-end answers", "",
+          f"{len(rows)} questions, model: {model}. Gold answers computed from data/graph/edges.json without the chatbot "
+          f"(src/eval_gold.py). Score = share of the strongest gold answers (top 5, rankings top 3) found in the chatbot's "
+          f"answer list; a path scores 1 if it is as short as the shortest one and passes only nodes of shortest paths.", "",
+          "| Kind | n | score | entities linked | planned by the model |", "|---|---|---|---|---|"]
+    for k in ["all"] + kinds:
+        rs = rows if k == "all" else [r for r in rows if r["kind"] == k]
+        md.append(f"| {k} | {len(rs)} | {mean(rs, 'score'):.0%} | {mean(rs, 'entities_ok'):.0%} | "
+                  f"{sum(r['planner'] == 'llm' for r in rs) / len(rs):.0%} |")
+    md += ["", "| # | Question | Score | Gold | Chatbot |", "|---|---|---|---|---|"]
+    md += [f"| {r['id']} | {r['question']} | {r['score']:.2f} | {', '.join(r['gold'])} | {', '.join(r['answered'][:6])} |" for r in rows]
+    (ROOT / "reports" / "chatbot_eval_gold.json").write_text(json.dumps({"model": model, "rows": rows}, ensure_ascii=False, indent=1),
+                                                             encoding="utf-8")
+    (ROOT / "reports" / "chatbot_eval_gold.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md[2:5 + len(kinds) + 2]))
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -46,12 +93,15 @@ def main() -> None:
     ap.add_argument("--split", choices=["dev", "test"], default="dev", help="dev: used to tune the prompt; test: held out")
     ap.add_argument("--english", action="store_true",
                     help="ask the English translations in data/eval/chatbot_questions_en.jsonl (only questions that have one)")
+    ap.add_argument("--gold-answers", action="store_true", help="end to end on data/eval/chatbot_gold_answers.jsonl")
     args = ap.parse_args()
     bot = Chatbot()
     bot.strict = not args.loose
     by_name = defaultdict(list)
     for q, n in bot.lk.nodes.items():
         by_name[n["name"]].append(q)
+    if args.gold_answers:
+        return gold_answers(bot, by_name)
     qs = [json.loads(x) for x in (ROOT / "data/eval/chatbot_questions.jsonl").read_text(encoding="utf-8").splitlines()]
     qs = [q for q in qs if q["split"] == args.split]
     if args.english:

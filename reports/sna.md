@@ -4,7 +4,7 @@
 
 | Network | n | m | L (exact) | Diameter | C | L random | C random | sigma | L same degrees | C same degrees |
 |---|---|---|---|---|---|---|---|---|---|---|
-| full | 2130 | 9734 | 3.0583 | 6 | 0.5087 | 3.7077 | 0.0043 | 142.81 | 3.0578 | 0.2269 |
+| full | 2130 | 9773 | 3.0575 | 6 | 0.5088 | 3.7019 | 0.0043 | 142.33 | 3.0553 | 0.2257 |
 | diplomatic | 1157 | 4981 | 3.0473 | 7 | 0.2151 | 3.5194 | 0.0075 | 33.22 | 2.9784 | 0.2137 |
 
 sigma = (C / C random) / (L / L random) > 1 means small world. Use the diplomatic row as the main evidence: in the full graph most Agreement / Event nodes have exactly two parties that are also linked to each other, so their clustering is 1 by construction and C is inflated. In the diplomatic graph C is about the same as in random graphs with the same degrees, i.e. the clustering comes from the hubs.
@@ -46,20 +46,21 @@ Closest to Vietnam (personalized PageRank): United States, Russia, Israel, Peopl
 
 ## Communities (full graph, Louvain)
 
-Best of 20 runs: modularity 0.4029; agreement between runs: ARI 0.534 (min 0.312).
+Best of 20 runs: modularity 0.4004; agreement between runs: ARI 0.526 (min 0.294).
 
 | Community | Size | Internal links | In network core | Nucleus |
 |---|---|---|---|---|
-| C1 | 503 | 61% | 5 | Vietnam, Tô Lâm, Phạm Minh Chính, People's Republic of China, Japan |
-| C2 | 373 | 64% | 12 | Israel, Hamas, United States, Iran, Antony Blinken |
-| C3 | 348 | 61% | 0 | United Nations, World Health Organization, UNESCO, International Telecommunication Union, International Bank for Reconstruction and Development |
-| C4 | 265 | 48% | 5 | Ukraine, France, Germany, Canada, Italy |
-| C5 | 262 | 57% | 9 | Volodymyr Zelenskyy, Vladimir Putin, Donald Trump, Joe Biden, Emmanuel Macron |
-| C6 | 195 | 39% | 3 | Russia, United Kingdom, European Union, North Korea, Mauritius |
-| C7 | 86 | 50% | 1 | Australia, Anthony Albanese, Scott Morrison, Mike Pompeo, Manasseh Sogavare |
-| C8 | 50 | 48% | 0 | Ireland, Slovenia, Bangladesh, Kosovo, Aleksandar Vučić |
-| C9 | 30 | 44% | 0 | Azerbaijan, Georgia, European Parliament, Tony Blair, Muammar Gaddafi |
-| C10 | 18 | 40% | 0 | Lương Cường, Chile, Peru, Dina Boluarte, Gabriel Boric |
+| C1 | 548 | 63% | 6 | Vietnam, Tô Lâm, Phạm Minh Chính, Australia, People's Republic of China |
+| C2 | 465 | 54% | 8 | Ukraine, Russia, United Kingdom, European Union, France |
+| C3 | 298 | 60% | 9 | Israel, United States, Hamas, Iran, Hezbollah |
+| C4 | 289 | 58% | 10 | Vladimir Putin, Volodymyr Zelenskyy, Donald Trump, Joe Biden, Emmanuel Macron |
+| C5 | 274 | 59% | 0 | United Nations, World Health Organization, UNESCO, International Telecommunication Union, International Bank for Reconstruction and Development |
+| C6 | 126 | 44% | 2 | Antony Blinken, Sergey Lavrov, Wang Yi, Marco Rubio, Dmytro Kuleba |
+| C7 | 41 | 49% | 0 | Ireland, Slovenia, European Council summit, Aleksandar Vučić, Kosovo |
+| C8 | 37 | 42% | 0 | Lương Cường, Chile, Argentina, Peru, International Monetary Fund |
+| C9 | 30 | 45% | 0 | Azerbaijan, Georgia, European Parliament, Tony Blair, Muammar Gaddafi |
+| C10 | 20 | 41% | 0 | Bangladesh, Myanmar, Aung San Suu Kyi, Muhammad Hasan Mahmud, Abul Hassan Mahmood Ali |
+| C11 | 2 | 67% | 0 | Wiliame Katonivere, Frank Bainimarama |
 
 ## Network core (k-core of the diplomatic graph)
 
