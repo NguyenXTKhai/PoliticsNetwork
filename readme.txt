@@ -1,8 +1,10 @@
 MẠNG LƯỚI NGOẠI GIAO TỪ CÁC BẢN TIN QUỐC TẾ
-Đồ thị tri thức, phân tích mạng và hỏi đáp nhiều bước bằng GraphRAG với mô hình 4 tỉ tham số
+Xây dựng đồ thị tri thức, phân tích mạng và hỏi đáp nhiều bước bằng GraphRAG
+với mô hình ngôn ngữ 4 tỷ tham số
 
 Học phần : Phân tích mạng phương tiện xã hội trong kinh doanh (INT3235E 1)
-Nhóm 11     : Nguyễn Xuân Trường Khải (23020544), Vũ Thanh Tùng (23020572)
+Nhóm 11  : Nguyễn Xuân Trường Khải (23020544)
+           Vũ Thanh Tùng (23020572)
 
 
 1. LINK
@@ -64,6 +66,7 @@ ghi 11.687 cạnh và 11 cộng đồng; báo cáo dùng số liệu trước l�
   conda env create -f environment.yml && conda activate politics-network
   docker compose --profile chatbot up -d                 # Neo4j + Ollama
   docker exec ollama-diplomacy ollama pull qwen3.5:4b    # một lần, ~3 GB
-  python src/build_graph.py && python src/load_neo4j.py
+  python src/build_graph.py && python src/load_neo4j.py  # đồ thị -> Neo4j
+  python src/sna.py && python src/load_neo4j.py          # phân tích mạng, ghi chỉ số vào nút
   python src/webapp/server.py                            # http://127.0.0.1:8000
   python src/webapp/server.py --host 0.0.0.0 --demo      # phát lại 30 câu demo ghi sẵn
